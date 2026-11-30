@@ -179,3 +179,5 @@ INDEX only. Original bodies/paths unchanged; no A1/A2 additions or new audit cre
 - This forward correction only restores navigation and resolves the earlier delivery statement. Original bodies and paths are unchanged; no new task receipt or A1/A2 line credit. Whole-corpus semantic review remains PARTIAL; native reruns and independent human review NOT_EXECUTED here.
 
 - [2026-11-30 periodic delivery and cutoff reconciliation](01-corrections-and-errata/2026-11-30--periodic-delivery-and-cutoff--reconciliation.md) — verified November D7/D10/D14 original PR delivery and exact retained report blobs; October D14 identity accounting; historical AS_OF and original audit limits preserved.
+
+- [October D14 field-extraction correction, reviewed locally on November 30](01-corrections-and-errata/2026-11-30--periodic-delivery-and-cutoff--reconciliation.md#local-semantic-correction--2026-11-30--october-d14-field-extraction) — restores recorded A2/KL/A3 fields from the original D14 base; retains producer-claim limits and both historical D14 bodies, without replay or new task credit
