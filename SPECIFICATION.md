@@ -159,7 +159,7 @@ Not supported:
 
 The returned run ID is a local event-trace identifier: its SHA-256 input includes wall-clock `observed_at` event timestamps. It is not a stable digest of the raw caller input, not a distributed idempotency key, and not a durable transaction identifier. For canonical caller input identity use the separately emitted `input_digest`.
 
-T-09 invokes `kl_divergence` on the internal state distribution and its fixed baseline, but `_dehydration_pipeline` does not copy any caller-supplied distribution into that state. In the current implementation T-09 therefore uses the fixed fallback vectors and cannot demonstrate caller-distribution coherence; the independent numerical API must be evaluated separately.
+Mapping inputs may supply `distribution` as a list/tuple of three finite non-negative numeric weights with positive total mass; booleans are rejected. The vector is normalized before any stage and reaches T-09, which compares it with `[0.1, 0.2, 0.7]`. Omitting the field retains the default fixture. `divergence_limit` must be finite, numeric, non-boolean and non-negative. Exceeding it raises `RuntimeError` and does not return a successful run.
 
 ## Daily / Weekly / Monthly evidence SOP
 
@@ -224,7 +224,7 @@ The current August stage authority is `RESEARCH/monthly/2026-08-through-27-stage
 
 ## Error and ownership boundary
 
-Invalid caller data raises `TypeError` or `ValueError` where explicit input validation applies. The reference orchestrator contains a `RuntimeError` branch for a T-09 computed divergence greater than `divergence_limit`; however its **current** T-09 vectors are both the fixed default `[0.1, 0.2, 0.7]` because no earlier branch populates `state["distribution"]`. This branch cannot currently be triggered merely by changing the caller's supplied payload distribution. Describing the branch is not evidence that an input-sensitive coherence guard is implemented.
+Invalid explicit distributions raise `TypeError` or `ValueError` before stage execution. T-09 raises `RuntimeError` when the supplied normalized distribution exceeds the configured KL limit. This numeric guard does not validate source truth, semantic coherence, authorization or safety. No durable rollback of earlier stages is implied.
 
 The library does not establish authentication, authorization, isolation, secret management, network policy, quotas, durable retries, or incident handling.
 
@@ -248,6 +248,8 @@ File presence alone is not execution evidence. Later success does not erase earl
 Python-version compatibility is revision/environment-specific and is asserted only when the relevant executable behavior was actually observed and retained.
 
 ## 2026-11-15 source-path calibration: T-09 and run identity
+
+> Historical source inspection retained below. The current implementation now propagates an explicit three-weight input distribution as defined above; the old wiring limitation is superseded for current interpretation, not retroactively repaired in historical runs.
 
 This section describes the checked source path, **not** a newly executed test. At the inspected main revision `555ed4ea5c2a7bec99e86e595147c1c53f1d9086`:
 
