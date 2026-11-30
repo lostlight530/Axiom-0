@@ -11,6 +11,8 @@
 
 # Ordered T-01 to T-10 reference-pipeline inspection
 
+> Current integration: explicit mapping input `distribution` now accepts three validated, normalized weights and reaches T-09; omitted fields retain the default fixture. Pre-repair, revision-scoped observations below remain historical and do not describe the repaired path. This is numerical divergence gating, not semantic coherence or safety validation. See [SPECIFICATION](../SPECIFICATION.md).
+
 ## 中文方法正文导读 / Chinese method counterpart
 
 **准确研究对象 / Actual method:** T-01 到 T-10 是参考流水线的有序记录与检查方法，不是全局任务图持久性证明

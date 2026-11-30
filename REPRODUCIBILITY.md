@@ -62,7 +62,9 @@ Passing evidence does not establish performance, security, or correctness outsid
 
 This section describes the source currently on merged `main` at the inspection cut. It is a forward interpretation of the reference implementation, **not** a restatement of an August execution result or a new scanner run.
 
-### The T-09 data path is narrower than its name
+### Historical T-09 data-path inspection
+
+The source inspection below describes the pre-repair path. Current mapping inputs may explicitly supply a validated three-weight `distribution`, normalized before stage execution and compared against `[0.1, 0.2, 0.7]` at T-09. Omitted fields retain the default fixture. Record whether the field was supplied, its values, limit, current code diff/revision and observed outcome; neither historical success nor this input-sensitive numerical guard establishes semantic coherence.
 
 In `CODE/nexus_core.py`, `AxiomOrchestrator._dehydration_pipeline(raw_input)` returns `canonical_payload` and `input_digest`. It does **not** insert a `distribution` field into the returned state. The T-09 branch then obtains `state.get("distribution", [0.1, 0.2, 0.7])`, compares it with `[0.1, 0.2, 0.7]`, and records the resulting KL value.
 

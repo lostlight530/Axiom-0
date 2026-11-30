@@ -11,6 +11,8 @@
 
 # Threshold interpretation is surface-specific
 
+> Current input contract: mapping payloads may supply three finite non-negative distribution weights with positive mass; normalization occurs before stage execution, and T-09 compares them against the fixed baseline with a finite non-negative limit. Omitted fields retain the default fixture. Revision-scoped pre-repair observations remain historical, not current wiring. Numeric threshold enforcement does not establish semantic truth or safety.
+
 ## 中文方法正文导读 / Chinese method counterpart
 
 **准确研究对象 / Actual method:** KL 数值阈值和液态 morphing 的启发式判据不能共用同一个未经定义的指标

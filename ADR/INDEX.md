@@ -95,6 +95,8 @@ later main presence != earlier branch visibility
 
 ## 2026-11-15 code-grounded decision cross-reference
 
+> Historical source interpretation below is retained for its named revision. The current repaired path accepts and validates an explicit three-weight mapping distribution before T-09; only omitted fields use the default fixture. This supersedes the old wiring observation for current implementation without changing the historical run/evidence state.
+
 The existing ADR membership and decision statuses are preserved. The current-source interpretation of **ADR-001, ADR-002, ADR-003, ADR-004, ADR-005, ADR-009, ADR-013 and ADR-015** is sharpened in place:
 
 - The KL numeric function is real and input-sensitive, but T-09's current pipeline data path takes a fixed fallback because the freshly constructed state never receives caller distribution vectors.

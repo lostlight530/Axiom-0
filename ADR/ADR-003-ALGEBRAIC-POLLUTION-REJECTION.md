@@ -11,6 +11,8 @@
 
 # Fail-closed probability and KL input contracts
 
+> Current integration: explicit mapping input `distribution` now accepts three validated, normalized weights and reaches T-09; omitted fields retain the default fixture. Pre-repair, revision-scoped observations below remain historical and do not describe the repaired path. This is numerical divergence gating, not semantic coherence or safety validation. See [SPECIFICATION](../SPECIFICATION.md).
+
 ## 中文专业对照 / Chinese technical counterpart
 
 **本 ADR 的可核对命题 / Auditable proposition:** 概率与 KL 输入的有限性、归一化和异常处理必须显式判别
