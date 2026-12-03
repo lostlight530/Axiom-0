@@ -1,5 +1,7 @@
 # Independent A2 preview — Axiom-0 December month-to-date relations
 
+> Reader clarification — 2026-12-03: the preview/pending wording below describes original authoring time. The same original [A2 PR #590](https://github.com/lostlight530/Axiom-0/pull/590) subsequently merged at 2026-12-01T05:19:21Z, merge `b3856613b808d18c84d167f570c1dbeae16e2ace`. Its retained post-A1 reconciliation governs the later dependency state; merge is not scientific reproduction or independent Human Review. Filename, original text and earlier execution limits are retained.
+
 - Repository: lostlight530/Axiom-0
 - Logical and actual review date: 2026-12-01 Asia/Shanghai
 - Author: Codex, maintainer-requested Independent review; not a Native producer replay
