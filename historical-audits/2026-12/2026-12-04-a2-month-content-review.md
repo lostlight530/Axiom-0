@@ -109,11 +109,9 @@ Each entry records current main identity and its relation to today's A1 input cu
 
 ## Counterevidence and period decisions
 
-- Source publisher count is not the number of files, languages, tasks or repositories citing it.
-- New MCP documents concern verifiable principal and repeatable-effect contracts, not newly observed host adoption.
-- Repeated local controls add a dated observation, not a new independent mechanism or scientific reproduction.
-- A nonempty named memory selfcheck is scoped to that memory store; equal counts do not establish persistent continuity.
-- KL, topology, documentary validation, CodeQL and delivery check different predicates.
+- Plasma: Dec01/02 each record one completion and one expected divergent-input rejection; Dec03/04 each record one completion and two expected rejections (divergence and malformed shape). Dec03 changed the controls, so four daily records are not a common performance population.
+- Dec04 repeats the Dec03 constructed controls; KL and consistency scanners exit 0, A3 is bounded reference execution, and A4 reuses A2 topology rather than counting another run. Six LF-normalized CODE/scanner blobs match the recorded baseline, not a complete clean worktree.
+- No provider, MCP server or external effect executed. Keep prior acquisition failures, separate test predicates and production validation unknown; a controlled repeatability claim requires matched revision, environment and input population.
 - W49 Nov30–Dec06 remains OPEN; current closed-week settlement is NOT_DUE.
 - December natural month and Dec01–15 semimonthly FINAL are NOT_DUE.
 - December D7/D10/D14/D30 windows have not reached their cutoffs; no manufactured audit credit.
@@ -122,12 +120,12 @@ Each entry records current main identity and its relation to today's A1 input cu
 
 ## Seven-axis acceptance at authoring
 
-- TASK_COMPLETENESS: refreshed declared December corpus and accepted today's owner outputs; scientific coverage remains explicitly scoped.
-- NUMERIC_GATE: this original A2 independently requires final GitHub additions >=100; no cross-PR aggregation.
+- TASK_COMPLETENESS: refreshed declared December corpus and accepted today's owner outputs; exact-blob custody does not independently prove an exhaustive source denominator or semantic correctness. Scientific coverage remains explicitly scoped.
+- NUMERIC_GATE: at authoring, final additions were pending; original [#600](https://github.com/lostlight530/Axiom-0/pull/600) later merged with 138 GitHub additions (MET). Later revisions do not contribute to the original gate.
 - SEMANTIC_QUALITY: source custody, concrete accepted-output links and evidence boundaries; no invented claims or experiments.
 - DEPENDENCY: MET, actual original A1 merge and current-main full-content fresh read.
-- DELIVERY: candidate at authoring; final head, actual merge and additions retained separately after delivery.
-- MAIN_RETENTION: inputs refreshed; this new A2 requires post-merge verification.
+- DELIVERY: candidate at authoring; original [#600](https://github.com/lostlight530/Axiom-0/pull/600) subsequently merged. Original accepted snapshot: [merge version](https://github.com/lostlight530/Axiom-0/blob/5f302d28da84f2acbb2970ba81f40e2272aac9f7/historical-audits/2026-12/2026-12-04-a2-month-content-review.md). This Dec04 in-place documentary refinement preserves that historical version and creates no new task credit.
+- MAIN_RETENTION: inputs refreshed at authoring; the original A2 was subsequently read in main. This proposed revision requires its own post-merge readback.
 - EXECUTION_VALIDATION: actual source/custody/native records only; absent CI is not CI PASS.
 
 ## Risk, rollback and next trigger
