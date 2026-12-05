@@ -35,3 +35,22 @@ Compared with Dec04, this is a new execution of the same constructed controls, n
 Equal outcome classes do not prove independent reproduction or exactly-once external effects.
 W49 and December OPEN; historical failed acquisitions remain unchanged.
 No runtime, formal data, dependencies, archive, Actions, schedule or frontend changes.
+
+## Same-day cloud contract refinement
+
+Supplement producer: ChatGPT cloud reviewer; this is a static interpretation of the current repository contract, not a second Plasma pipeline execution. The original Codex run ID, inputs and outcomes remain fixed.
+
+The [exact contracts.py](https://github.com/lostlight530/Axiom-0/blob/8e7023f7c428c59060048ce517e1bce6cda8eae6/CODE/contracts.py) (blob 5ef0e0e6304482117c80d0d545e364c6beb95034) normalizes distributions, rejects booleans/non-numeric values and non-finite/negative entries, rejects zero mass and unequal lengths, and evaluates directional KL. Zero left mass contributes no term; positive left mass paired with zero right mass returns infinity. Tiny numerical residuals below the implemented tolerance are mapped to zero.
+
+| Proposed negative/control vector | Expected predicate from source (not executed here) |
+| --- | --- |
+| P=[1,0], Q=[0,1] | positive-P / zero-Q support mismatch, infinity |
+| P=[0,1], Q=[0.5,0.5] | finite positive directional KL |
+| P=[1,2], Q=[2,4] | equal normalized distributions, zero within tolerance |
+| P=[0,0], Q=[1,1] | reject zero mass |
+| P=[True,1], Q=[1,1] | reject boolean, not numeric probability |
+| P=[1,2], Q=[1,2,3] | reject unequal dimensions |
+
+The two-element examples target the pure KL contract, not the orchestrator's three-weight input contract. This distinction prevents a valid primitive test from being counted as a formal A3 pipeline run. KL=0 concerns normalized vectors, not equivalence of invocation identity, task traces or effect histories.
+
+The [automation contract](https://github.com/lostlight530/Axiom-0/blob/8e7023f7c428c59060048ce517e1bce6cda8eae6/AUTOMATION/CONTRACT.md) requires revision, command, environment and output evidence. Current source inspection does not add missing original raw receipts or establish a clean full worktree. These proposed cases are NOT_EXECUTED in this supplement; retain BOUNDED_REFERENCE_EXECUTED for the original run only. No A4 rerun, external reproduction, new daily identity or runtime modification.
