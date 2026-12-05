@@ -1,0 +1,37 @@
+# Plasma Daily Pipeline — 2026-12-05
+
+- Canonical identity: axiom/plasma/A1→A2→A3→A4; Codex; Asia/Shanghai.
+- Base main: b320cc71cc848bdb7eeaec4b51f9d7611983a0c0.
+- Actual wrapper start: 2026-12-05T02:37:33.903895+00:00; Python 3.12.16; SQLite 3.53.1.
+- Status: BOUNDED_REFERENCE_EXECUTED, not production or external reproduction.
+
+## A1 — source and input
+Six CODE/scanner LF-normalized blobs match the fresh Dec05 remote baseline and remain the same in today's refreshed main tree.
+The retained whole sandbox is not asserted to be a clean current-main worktree.
+Constructed inputs: [0.1,0.2,0.7], [0,0,1], malformed [0.1,0.2].
+Source lead: [ADK per-item replay policy](https://github.com/google/adk-python/commit/b454d287d4695307b3584bbc8361eb686f157241).
+A copied wrapper can change item replay policy; that source motivates a boundary, not validation of this local implementation.
+
+## A2 — separately executed scanners
+python -B -X utf8 scan_kl_divergence.py: exit0, stderr empty.
+KL contract: identity and renormalized identity 0 nats; support mismatch infinity as expected.
+python -B -X utf8 scan_consistency.py: exit0, stderr empty.
+axiom_document_topology / 2026-08-28: ADR16, methodology15, failures [].
+These are independent predicates, not independent scientific replications.
+
+## A3 — actual bounded executions
+Each input invokes asyncio.run(AxiomOrchestrator().run_continuum(payload)) separately.
+[0.1,0.2,0.7]: COMPLETED, T-01..T-10, KL0 nats.
+[0,0,1]: expected RuntimeError, configured divergence exceeded.
+[0.1,0.2]: expected ValueError, three weights required.
+Completed run ID: c78dcdcdc89b71fd15943e0ab842f7e331f624049ce94ddc7374605ed9f3b2fc.
+Containing command exit0; one completion and two expected rejections, not100/100.
+No provider, SDK, MCP server or external effect executed.
+
+## A4 — repository alignment
+Reuse the exact A2 topology result; this is not another scanner execution.
+No index repair demonstrated by these checks.
+Compared with Dec04, this is a new execution of the same constructed controls, not a novel input population or controlled performance trend.
+Equal outcome classes do not prove independent reproduction or exactly-once external effects.
+W49 and December OPEN; historical failed acquisitions remain unchanged.
+No runtime, formal data, dependencies, archive, Actions, schedule or frontend changes.
