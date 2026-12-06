@@ -1,7 +1,7 @@
 # Plasma Daily Pipeline — 2026-12-05
 
 - Canonical identity: axiom/plasma/A1→A2→A3→A4; Codex; Asia/Shanghai.
-- Base main: b320cc71cc848bdb7eeaec4b51f9d7611983a0c0.
+- Authoring/delivery base main: b320cc71cc848bdb7eeaec4b51f9d7611983a0c0.
 - Actual wrapper start: 2026-12-05T02:37:33.903895+00:00; Python 3.12.16; SQLite 3.53.1.
 - Status: BOUNDED_REFERENCE_EXECUTED, not production or external reproduction.
 
@@ -70,3 +70,12 @@ Original per-day manifest receipts and the Dec03 cloud clarification #597 and De
 Thirteen recorded A3 attempts across five separate local windows: five completions of the fixed positive control, five expected divergence rejections and three expected malformed-input rejections. This is a descriptive count of intentionally selected control attempts, not a 5/13 success rate or thirteen independent trials. Dec01 Python3.12.14 differs from Dec02–05 Python3.12.16; base revisions differ. A2 KL and topology predicates and A4 reuse of topology are not additional A3 attempts.
 
 The next matched repeatability study should pin exact raw and executed source bytes, dependency versions, config/threshold, identical positive and negative population and run IDs; compare outcome classes and exact traces before claiming a revision effect. A deliberate same-normalized-input/different task metadata control would separate KL invariance from task/effect equivalence. Proposed only, NOT_EXECUTED here. Preserve all historical acquisition failures and current bounded results; no claim of clean whole-worktree, external SDK run, new stage, periodic credit or production readiness.
+
+## Provenance field correction — actual review 2026-12-06
+
+The original field labelled Base main named a later authoring/delivery revision, not the revision available at wrapper start.
+Execution source baseline: e331bf272a38cb7506950c93bed8205deb7657f9.
+Original execution timestamp, run ID, inputs and result are unchanged.
+The Dec05 initial remote-baseline receipt and source blob comparisons identify the execution source; the later A1 merge cannot travel backward in time.
+The original mistaken label remains recoverable in Git history; this correction adds no execution or replication credit.
+Subsequent source equality is proved per imported blob, not by treating the whole retained sandbox as a clean checkout.
