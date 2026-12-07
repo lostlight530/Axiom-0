@@ -45,3 +45,16 @@ The immediate-neighbor pair has fixed platform and input only; no arbitrary nume
 W49 summary separately audits original Nov30–Dec06 records; today's run does not backfill them
 December remains OPEN; D7 is a separate day-7 audit identity
 No dependency, credential, permission, workflow, frontend, formal data or sealed archive change. Existing historical failures remain unchanged.
+
+## Later numeric readback — 2026-12-07
+
+The observation above remains the original reference run. A separate arithmetic-only check used the normalized input pair and natural-log `fsum` expression of [the source contract](https://github.com/lostlight530/Axiom-0/blob/ff47a4e0ee61c618e5d7fac3e183c7581ba812c7/CODE/contracts.py); it did not instantiate the orchestrator or rerun either scanner
+
+| Readback | Value |
+| --- | --- |
+| Binary64 recomputation for the recorded vectors | `0.04613902821563412` nats, `0x1.79f88e282bfd4p-5` |
+| `nextafter(d, -inf)` | `0.04613902821563411` nats, `0x1.79f88e282bfd3p-5` |
+| Difference between the two stored limits | `6.938893903907228e-18` nats (1 ULP) |
+| 50-digit Decimal-context recomputation from exact decimal input strings | `0.046139028215634079307721193254148839466643604432740` nats |
+
+Both numerical paths are documented because the exact-decimal inputs and Decimal arithmetic are not the original binary64 contract. The Decimal result must not be substituted into the recorded equality or rejection decision. For a future replay, derive both limits from that execution's observed binary64 divergence, record the hex representations and one-ULP relation, and preserve the original platform-specific result separately. The [W49 settlement](../weekly/2026-W49-weekly-manifest.md) still excludes this W50 observation
