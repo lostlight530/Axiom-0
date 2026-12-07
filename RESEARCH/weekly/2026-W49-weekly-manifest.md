@@ -49,3 +49,9 @@ The same count/digest can coexist with a different execution identity or evidenc
 Expected negative control is not a failed batch when its assertion and final exit succeed
 No newly admitted scientific finding or host architecture expansion
 No dependency, credential, permission, workflow, frontend, formal data or sealed archive change. Existing historical failures remain unchanged.
+
+## Later handoff — 2026-12-07
+
+- For a closed-week inventory question use the exact November 30–December 6 blobs above. The six December local reference days do not make November 30 formally executed and do not add external test populations
+- For the threshold-edge question use the [December 7 W50 manifest and arithmetic readback](../daily/2026-12-07-pipeline-manifest.md#later-numeric-readback--2026-12-07). Its equality and rejection are two outcomes at one fixed input and numeric environment; neither counts toward W49
+- Before comparing two environments, separate the exact binary64 divergence and comparator predicate from outcome classification; a one-ULP change can move the observed branch without implying a regression in the configured operator
