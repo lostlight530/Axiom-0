@@ -18,6 +18,8 @@ Hypothesis: equality is admitted, one representable step below is rejected, one 
 - scan_kl_divergence.py: exit 0; KL contract: passed
 - scan_consistency.py: exit 0; AXIOM_CONSISTENCY_EVIDENCE={"adr_count": 16, "adr_index": "ADR/INDEX.md", "contract": "axiom_document_topology", "contract_version": "2026-08-28", "failures": [], "methodology_count": 15, "methodology_index": "METHODOLOGY/INDEX.md", "status": "passed"}
 Source identity checked against current remote blobs for 6 execution files before imports.
+- Scanner entry points and exit codes are retained above; the original full command lines, arguments and labeled KL unit were not retained in this record.
+- A3 retains the exact binary64 comparator values for the ordered input pair shown in A1. These values establish the local comparison boundary, not a unit verified from a scanner receipt.
 
 ## A3 — actual bounded execution
 | Limit relationship | Binary64 hex | Observed decision |
