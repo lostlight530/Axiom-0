@@ -28,7 +28,9 @@ repository structural consistency: passed within documented scope
 ```
 
 ## A3 — actual bounded numerical observations
-| Case | Divergence | Exact binary64 |
+Values in this table are directional `D_KL(P || Q)` in natural-log nats from the pinned `kl_divergence` implementation in `CODE/contracts.py`. A2's identity cases are scanner controls, not measurements of the base/scaled pair.
+
+| Case | Divergence (nats) | Exact binary64 |
 | --- | --- | --- |
 | base | 0.04613902821563412 | 0x1.79f88e282bfd4p-5 |
 | scaled | 0.04613902821563412 | 0x1.79f88e282bfd4p-5 |
