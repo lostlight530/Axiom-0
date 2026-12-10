@@ -201,6 +201,9 @@ Complete when this record produces a reusable artifact or reports a rerun; other
 - Object and resolved revision:
 - Archival anchor, when available: software-family concept DOI and exact version DOI recorded separately
 - Input and environment references:
+- Review basis: name any documentary inspection or bounded rerun; mark planned but unperformed checks `NOT_EXECUTED`. Independently of that evidence class, give the exact reviewed revision, reviewer relationship and result source when applicable. A different reviewer is not necessarily an independent replicator.
+- Numerical result scope: When reporting numerical evidence, give the input identity, metric direction and units, denominator or stopping rule, and indicate whether the reader inspected a retained result, reran a fixed fixture, or independently reproduced the stated test. These are distinct evidence classes.
+- 报告数值证据时注明输入身份、度量方向和单位、分母或停止条件，并区分查阅留存结果、复跑固定夹具与独立复现指定实验。三者的证据等级不同。
 - Procedure or command actually executed:
 - Comparison criterion and expected observable:
 - Produced artifact references and byte hashes, where applicable:

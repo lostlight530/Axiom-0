@@ -151,6 +151,10 @@ Preserve point-in-time history. Correct current interpretation through explicit 
 
 Use `OPEN_RESEARCH.md` for method/positioning changes and `RESEARCH_TEMPLATE.md` for new bounded research records. State the owning surface, evidence actually inspected or executed, unresolved boundaries, and historical impact. Do not retrofit historical artifacts merely to match the current template.
 
+For a material review, identify the exact reviewed revision and the evidence class; if a later head changes the evidence-bearing diff, say what must be rechecked rather than transferring the earlier result. When reporting numerical evidence, give the input identity, metric direction and units, denominator or stopping rule, and indicate whether the reader inspected a retained result, reran a fixed fixture, or independently reproduced the stated test. These are distinct evidence classes.
+
+对重要审阅注明实际审过的修订及证据类别；若后续 head 改动了事关证据的差异，说明需重新核对的范围，不沿用旧结果。报告数值证据时注明输入身份、度量方向和单位、分母或停止条件，并区分查阅留存结果、复跑固定夹具与独立复现指定实验。三者的证据等级不同。
+
 ## Permanent boundary
 
 ```text
