@@ -26,6 +26,8 @@ For research/evidence changes, distinguish source authority, local implementatio
 
 List exact commands/checks actually run and their observed results.
 
+For material evidence or implementation review, identify the exact PR head SHA and the revision observed by each check if different. Note whether each result is documentary inspection, a bounded rerun, or separate review, and provide a run or source link when available. For a numerical result, identify the fixture or input, metric convention, and tested denominator. Distinguish a readback from a rerun; a checker pass does not establish convergence.
+
 ## Known limits / verification not performed
 
 List relevant commands, environments, external schedulers, or evidence checks not exercised. Do not present a defined checker or schedule as executed evidence.
