@@ -23,6 +23,8 @@ repository structural consistency: passed within documented scope
 ```
 
 ## A3 — raw extreme-scale results
+
+The retained table records three numerical outcomes: two positive-rescaling cases and one identity control. These records are separate from the two A2 scanner exits. The exact scaling operands, standalone command and aggregate execution denominator were not retained in this manifest; the three rows are not a full pipeline success count
 | Case | Result | Binary64 / exception |
 | --- | --- | --- |
 | small | 0.046139028215633905 | 0x1.79f88e282bfb5p-5 |
