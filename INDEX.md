@@ -246,3 +246,6 @@ The canonical `RESEARCH/daily/` artifacts exist for Nov01–Nov11; entries below
 
 ## 2026-12-11 Native Daily navigation
 - [Plasma explicit operands and tolerance](RESEARCH/daily/2026-12-11-pipeline-manifest.md) — two scanner exits 0 and 100 specified local reference executions; bounded evidence, not scientific or deployment PASS
+
+## 2026-12-12 Native Daily navigation
+- [Plasma prospective timing and output custody](RESEARCH/daily/2026-12-12-pipeline-manifest.md) — new local run, no backfill of December11 missing timing/hashes; scientific pipeline remains PARTIAL
