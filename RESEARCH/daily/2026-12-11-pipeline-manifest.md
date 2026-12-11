@@ -48,3 +48,11 @@ CORRECTED_INTERPRETATION: tolerance agreement is weaker than identical bits; rep
 UNKNOWN_RETAINED: external protocol, environment diversity, fault injection and independent reproduction.
 NEXT_RETEST_CONDITION: separately specify malformed/disjoint support, stress and external protocol inputs before broadening claims.
 W50 and December OPEN. No dependencies, archived research, host workflow or permissions changed.
+
+## Explicit missing-data ledger — same-day clarification
+Execution environment: bundled CPython on local Windows; unchanged blob-matched repository modules. The actual executable, argv, stdout/stderr and source identities are retained in the local execution receipt. No remote Linux or vendor runtime is claimed.
+Mean elapsed time: NOT_MEASURED in the original 100-execution procedure.
+Full per-run output SHA256: NOT_RETAINED; the original receipt keeps event counts and KL observations, not complete timestamp-bearing result objects.
+These missing measurements are not filled from a later rerun, wall-clock estimate or a newly hashed summary. A summary hash would identify that summary only, not prove custody of discarded original outputs.
+Formal external pipeline and scientific validation remain PARTIAL / NOT_EXECUTED. The observed two scanner passes and 100 specified reference successes remain valid within their original scope.
+This clarification adds no execution, independent experiment, retrospective receipt, original PR additions or archived-history rewrite. Future timed/digested executions require a separate actual run identity.
