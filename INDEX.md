@@ -242,3 +242,7 @@ The canonical `RESEARCH/daily/` artifacts exist for Nov01–Nov11; entries below
 - [2026-11-11 Plasma Daily](RESEARCH/daily/2026-11-11-pipeline-manifest.md) — new authorized same-day native supplement; [actual A2→A4 and 34-test run](https://github.com/lostlight530/Axiom-0/actions/runs/43021692273), fixed input only
 - Original 2026-11-11 independent A2 #496 observed this Native path absent at its earlier source cut; later Native delivery does not rewrite that observation
 - November A6 remains NOT_DUE; W45 CLOSED, W46 OPEN. Index presence does not mean universal native correctness or independent Human Review
+
+
+## 2026-12-11 Native Daily navigation
+- [Plasma explicit operands and tolerance](RESEARCH/daily/2026-12-11-pipeline-manifest.md) — two scanner exits 0 and 100 specified local reference executions; bounded evidence, not scientific or deployment PASS
