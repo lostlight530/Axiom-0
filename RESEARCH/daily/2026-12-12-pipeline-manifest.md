@@ -3,7 +3,7 @@
 ## ZECP Metadata
 **Date (UTC):** 2026-12-12
 Logical Date Basis: Asia/Shanghai; the legacy field above denotes the artifact's logical date, not the actual UTC execution date
-Actual execution UTC: 2026-12-12T03:13:58.741034+08:00
+Actual execution UTC: 2026-12-11T19:13:58.741034+00:00 (recorded as 2026-12-12T03:13:58.741034+08:00 Asia/Shanghai)
 Base main: 23145e183942734dda6c5b27e6b9b4a839cd5917
 Producer: Codex / HUMAN_AUTHORIZED_SUBSTITUTE
 Pipeline Status: PARTIAL
