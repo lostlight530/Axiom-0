@@ -249,3 +249,6 @@ The canonical `RESEARCH/daily/` artifacts exist for Nov01–Nov11; entries below
 
 ## 2026-12-12 Native Daily navigation
 - [Plasma prospective timing and output custody](RESEARCH/daily/2026-12-12-pipeline-manifest.md) — new local run, no backfill of December11 missing timing/hashes; scientific pipeline remains PARTIAL
+
+## 2026-12-13 Native Daily navigation
+- [Plasma state projection and event custody](RESEARCH/daily/2026-12-13-pipeline-manifest.md) — new reference run and threshold control; external scientific pipeline remains PARTIAL
