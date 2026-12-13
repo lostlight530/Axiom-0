@@ -37,7 +37,7 @@ Failures: 0
 100 / 100 specified executions passed
 A3_EXECUTION_EVIDENCE_RETAINED
 
-Each result had exactly 10 ordered, completed events. One freshly constructed orchestrator per sequential run, same fixture and interpreter. Timings are local and exclude initialization and scanners: mean 82051.13 ns, median 60226.5 ns, range 38386–978593 ns, measured with `perf_counter_ns`. No cross-environment performance comparison.
+Each result had exactly 10 ordered, completed events. One freshly constructed orchestrator per sequential run, same fixture and interpreter. Timings are local and include per-run orchestrator construction and exclude fixture preparation and scanners: mean 82051.13 ns, median 60226.5 ns, range 38386–978593 ns, measured with `perf_counter_ns`. No cross-environment performance comparison.
 
 Method: run `await AxiomOrchestrator().run_continuum(P)` 100 times with the input above. Hash complete results using SHA-256 over UTF-8 `canonical_json(result)`. Separately hash the canonical object with keys `state` (the full result state) and `nodes` (ordered `[node,status]` pairs); this excludes event timestamps, run ID and limitations. The bounded projection was identical in 100/100 runs (`93cbf1f3affe0ed7ad57754d26a3eeeeecc150f23786cd8e48ce0053a4f70a42`), while the complete result digests had 100 distinct values. This supports neither universal determinism nor complete-byte equivalence. The list preserves digests rather than the complete raw objects.
 
