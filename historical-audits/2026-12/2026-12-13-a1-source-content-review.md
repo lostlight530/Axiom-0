@@ -10,6 +10,8 @@
 - Applicable source/context entries: 44 (42 inherited exact; 1 changed; 1 added to this register)
 - Canonical December 1–12 dated native/subject files independently matched to the register: 12; Foundation living bilingual theory is inventoried by path, not a synthetic Daily count
 
+**2026-12-13 post-merge correction ([original #639](https://github.com/lostlight530/Axiom-0/pull/639)):** The December 1–12 primary dated record count is **12** (12 dated Plasma manifests). The Foundation-specific sentence above does not apply to this repository.
+
 ## Verified dependency
 - Dec12 original A2: [#637](https://github.com/lostlight530/Axiom-0/pull/637), merge `6de82d36a16146e8e7718f9ed221be1c36328f0b` and report blob `ca7d98c0369f30561f9c72fc2f10815246b3b15d`
 
