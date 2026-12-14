@@ -252,3 +252,6 @@ The canonical `RESEARCH/daily/` artifacts exist for Nov01–Nov11; entries below
 
 ## 2026-12-13 Native Daily navigation
 - [Plasma state projection and event custody](RESEARCH/daily/2026-12-13-pipeline-manifest.md) — new reference run and threshold control; external scientific pipeline remains PARTIAL
+
+## 2026-12-14 Native Daily navigation
+- [Plasma finite tolerance and bitwise distinction](RESEARCH/daily/2026-12-14-pipeline-manifest.md) — bounded current local execution, external scientific pipeline PARTIAL
