@@ -26,6 +26,14 @@ Current containers may mix old and new dated chunks; their current blob is not a
 No external actor independence, hidden scheduler completion or independent Human Review is inferred
 No new Special/Stage is claimed without its own trigger and execution evidence
 
+## 2026-12-15 maintenance readback: register delta
+
+At maintenance baseline `dadc64c3194c1515e03932fa87a0e79d3ffcc6f5`, joined the numbered A1 and A2 entries on repository-relative path and re-read each linked Git object. A1: 51 paths; A2: 53 paths. Shared: 51, all equal by blob; removed: 0; changed shared blobs: 0. Of 2 A2-only paths, one is the accepted A1 review dependency (PR #649); 1 are December 15 production records admitted by the wider window.
+
+The 1 non-A1 additions already existed byte-for-byte at the A1 source cut `60b9dfc3a909be0805d28c982c8cc74fb420e862`; they entered the A2 register because its window includes December 15, not because they were created between the two cuts. The added Plasma Daily manifest is distinct from the accepted A1 audit. A manifest reference is not a second measurement, runtime receipt, or successful schema validation.
+
+This is a later structural readback of the two registers, not a replay of the original review. It does not change the original cutoff, scientific disposition, run status, or corpus denominator.
+
 ## Unified per-file source/evidence/relationship register
 ### 1. AUTOMATION/CONTRACT.md
 - Fixed source: https://github.com/lostlight530/Axiom-0/blob/e488b3d9b77411b9da28ba3e3be6afd75c5dfc48/AUTOMATION/CONTRACT.md
