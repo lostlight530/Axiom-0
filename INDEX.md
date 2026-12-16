@@ -261,3 +261,5 @@ The canonical `RESEARCH/daily/` artifacts exist for Nov01–Nov11; entries below
 
 ## 2026-12-15 daily record
 [Bounded actual execution](RESEARCH/daily/2026-12-15-pipeline-manifest.md): local scanner and 100-run evidence, formal external research PARTIAL.
+
+- [2026-12-17 Plasma Daily: approaching zero support](RESEARCH/daily/2026-12-17-pipeline-manifest.md)
