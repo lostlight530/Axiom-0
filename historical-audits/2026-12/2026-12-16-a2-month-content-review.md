@@ -240,3 +240,18 @@
 
 ## Acceptance boundary
 Measure original A2 additions, merge and retention independently. This structural review is not a replay of source experiments or historical scheduler execution.
+
+## Later same-day Native reconciliation — 2026-12-16
+
+The maintainer identifies this as a temporary cloud-stage AS_OF cut, not an execution failure. This is a subsequent documentary review after original A2 #653 merged, not evidence that its earlier AS_OF cut already included later Native production. Original A1/A2 additions, delivery and cutoff are unchanged. The inherited register above remains frozen at its stated revision; the following delta extends current coverage without backdating original execution.
+
+Reconciliation base main: `1c54791e9d6e47279b0c1e7e064e1515d89ddc72`
+
+| Later owner | Original Native PR | Final Git blob at reconciliation base | Disposition |
+| --- | --- | --- | --- |
+| [INDEX.md](https://github.com/lostlight530/Axiom-0/blob/1c54791e9d6e47279b0c1e7e064e1515d89ddc72/INDEX.md) | #654 | `4ae56fa237e355fc1aac6c5788c3854c9ea33f7f` | EXISTING_OWNER_UPDATED |
+| [RESEARCH/daily/2026-12-16-pipeline-manifest.md](https://github.com/lostlight530/Axiom-0/blob/1c54791e9d6e47279b0c1e7e064e1515d89ddc72/RESEARCH/daily/2026-12-16-pipeline-manifest.md) | #654 | `567f1a5cf492eeec8360bdd1db8a02353c0413f5` | LATER_PRODUCTION_ADMITTED |
+
+Direction/support KL fixture and topology contract only. The manifest reports 39 unit tests and one 100-iteration fixed fixture; these are producer-reported execution facts, not independently rerun by this document reconciliation. External scientific pipeline remains PARTIAL.
+
+Source bodies, original PR final heads and configured check results were reread separately. Git retention and structural checks do not establish external truth. W50 and D14 remain their prior closed-window reviews; W51 and December remain OPEN. Any punctuation-only successor changes blob identity but not these scientific boundaries.
