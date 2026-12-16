@@ -256,5 +256,8 @@ The canonical `RESEARCH/daily/` artifacts exist for Nov01–Nov11; entries below
 ## 2026-12-14 Native Daily navigation
 - [Plasma finite tolerance and bitwise distinction](RESEARCH/daily/2026-12-14-pipeline-manifest.md) — bounded current local execution, external scientific pipeline PARTIAL
 
-## 2026-12-15 current daily record
+## 2026-12-16 current daily record
+[Plasma divergence direction and support](RESEARCH/daily/2026-12-16-pipeline-manifest.md): bounded direction/support control; independent external science PARTIAL.
+
+## 2026-12-15 daily record
 [Bounded actual execution](RESEARCH/daily/2026-12-15-pipeline-manifest.md): local scanner and 100-run evidence, formal external research PARTIAL.
