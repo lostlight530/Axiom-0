@@ -264,3 +264,4 @@ The canonical `RESEARCH/daily/` artifacts exist for Nov01–Nov11; entries below
 
 - [2026-12-17 Plasma Daily: approaching zero support](RESEARCH/daily/2026-12-17-pipeline-manifest.md)
 - [2026-12-18 Plasma Daily: category projection can hide divergence](RESEARCH/daily/2026-12-18-pipeline-manifest.md)
+- [2026-12-19 Plasma Daily: directional support is part of the measurement](RESEARCH/daily/2026-12-19-pipeline-manifest.md)
