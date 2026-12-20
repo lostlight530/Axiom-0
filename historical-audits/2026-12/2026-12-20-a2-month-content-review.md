@@ -1,0 +1,167 @@
+# Independent A2 — Axiom-0 — 2026-12-20
+
+## Identity and original A1 gate
+
+- Logical Asia/Shanghai interval: December 1–20 inclusive. Dec20 remains partial; December and W51 not settled
+- Actual A2 readback UTC: 2026-12-20T02:08:23.451464+00:00; fresh pinned main `2f326a6ebd20732a76d3d52c598d6c0da8993410`
+- [Original A1 #666](https://github.com/lostlight530/Axiom-0/pull/666) merged 2026-12-20T02:07:51Z; original final head `cc39cd7fe6c0783f6e9475b402e2c7a360dff95c`, merge `2f326a6ebd20732a76d3d52c598d6c0da8993410`, final GitHub additions 166
+- [Canonical A1](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-20-a1-source-content-review.md) read from fresh main at `7870356993cea02c9857fbc190d0f274c6da3373`, matching the merged result; gate preceded A2
+- [Owning contract](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/GOVERNANCE/independent-gpt/README.md) `e454d7242bfa6c07df741e913ef5edbefe30be7d`; scope Plasma, Independent A2, not Native/periodic final or successor repair
+- 71 unique paths: 68 exact inheritance, 3 fresh source reads
+
+## Month-to-date relationship decisions
+
+- **STRENGTHENED** — The Dec18 representation effect and Dec19 ordering effect remain separate. Today adds a third condition: binary64 ratio overflow precedes the logarithm, so finite normalized reference mass can be reported as infinity
+- **WEAKENED** — The approximation that every +∞ identifies exact support mismatch is false in the two observed positive-mass controls. The numerical gate still passed its named fixtures; preserve both results rather than retroactively changing the gate
+- **UNCHANGED** — Keep direction, category map, tolerance, implementation and actual fixture inputs. No code change, universal KL bound, or external reproduction follows
+
+## Exact-path evidence register
+
+- [`AUTOMATION/CONTRACT.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/AUTOMATION/CONTRACT.md) · `29bc748f310da25962138da0b91466ffecd3ec9d`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`GOVERNANCE/MAINTENANCE.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/GOVERNANCE/MAINTENANCE.md) · `4947ab5a263b7eab7a2abe26684a62d3f9326929`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`GOVERNANCE/independent-gpt/README.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/GOVERNANCE/independent-gpt/README.md) · `e454d7242bfa6c07df741e913ef5edbefe30be7d`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`INDEX.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/INDEX.md) · `59000a8bc470b00544935f955fd852967444b5df`
+  - CURRENT_CONTEXT — Current source or successor artifact read; scope bounded by its role, not a promoted finding
+- [`README.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/README.md) · `5407a2b47e29030f1c1c2becd2bafdb817d67fa0`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/daily/2026-12-01-pipeline-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/daily/2026-12-01-pipeline-manifest.md) · `8250a7f9c97d9de1e83de291df44507d7a0b679d`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/daily/2026-12-02-pipeline-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/daily/2026-12-02-pipeline-manifest.md) · `168b896f9e59c608f2832a970295a67f0c548580`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/daily/2026-12-03-pipeline-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/daily/2026-12-03-pipeline-manifest.md) · `f3de211b19b39034923f7de8c779d570efe7b301`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/daily/2026-12-04-pipeline-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/daily/2026-12-04-pipeline-manifest.md) · `0540425b64f826fb3fb43ae73a4da7f7118d4e1a`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/daily/2026-12-05-pipeline-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/daily/2026-12-05-pipeline-manifest.md) · `8adf7d64295fdcd796e5a5ce284b53ac649a0e82`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/daily/2026-12-06-pipeline-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/daily/2026-12-06-pipeline-manifest.md) · `c291d328d7c8893725e3e1b59382a445035e32e9`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/daily/2026-12-07-pipeline-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/daily/2026-12-07-pipeline-manifest.md) · `38279fc56271d9868da6e41b280cca5dd7b23759`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/daily/2026-12-08-pipeline-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/daily/2026-12-08-pipeline-manifest.md) · `51d73264d4eef01e656c28fc65024bb07727a4ec`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/daily/2026-12-09-pipeline-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/daily/2026-12-09-pipeline-manifest.md) · `4d5eda2f27422e4338215dda5c7a73991ae92395`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/daily/2026-12-10-pipeline-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/daily/2026-12-10-pipeline-manifest.md) · `cd760bb26c593329a73ec9c3e83971bffc8af5d0`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/daily/2026-12-11-pipeline-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/daily/2026-12-11-pipeline-manifest.md) · `40c7a3f6b6fd116a38db64ba692c0668985f2d63`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/daily/2026-12-12-pipeline-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/daily/2026-12-12-pipeline-manifest.md) · `4baac708936df5c1f147572efd2aceb889556b85`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/daily/2026-12-13-pipeline-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/daily/2026-12-13-pipeline-manifest.md) · `160fca864634de39fcf6f9a39a026e952afa435c`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/daily/2026-12-14-pipeline-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/daily/2026-12-14-pipeline-manifest.md) · `f54736e2b07027fadc97a1c115aa05e73a6ba2ca`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/daily/2026-12-15-pipeline-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/daily/2026-12-15-pipeline-manifest.md) · `9af02d2e444ed6bab9787141b327e0cccedd978b`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/daily/2026-12-16-pipeline-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/daily/2026-12-16-pipeline-manifest.md) · `567f1a5cf492eeec8360bdd1db8a02353c0413f5`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/daily/2026-12-17-pipeline-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/daily/2026-12-17-pipeline-manifest.md) · `ed24a37fc6228e45a4d102d717f8eb1e205ff5c8`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/daily/2026-12-18-pipeline-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/daily/2026-12-18-pipeline-manifest.md) · `adb2f24d05792979ff53bf6979fe0cfc71d6cb05`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/daily/2026-12-19-pipeline-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/daily/2026-12-19-pipeline-manifest.md) · `9da186d8eb84b4da23bebe6396d67258433b32eb`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/daily/2026-12-20-pipeline-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/daily/2026-12-20-pipeline-manifest.md) · `69163d4245bdba5d1c298ca366c086c381a99391`
+  - CURRENT_DAY_INPUT — Read original Day20 source and attach scoped relations below; local control/documentary result, not deployment
+- [`RESEARCH/daily/README.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/daily/README.md) · `28f56cf9e3a30dbc262a6c9e8a21f6985c562c13`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/monthly/2026-11-monthly-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/monthly/2026-11-monthly-manifest.md) · `6d5bdaea49b12ea41ddf908d8e0f51607397f086`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/weekly/2026-W49-weekly-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/weekly/2026-W49-weekly-manifest.md) · `43a672ef5f1e3af8e8915a056cd67492cb98d87e`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`RESEARCH/weekly/2026-W50-weekly-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/RESEARCH/weekly/2026-W50-weekly-manifest.md) · `88ea31298fadbb25a3b633493ad85ccf112bb541`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-01-a1-month-start-source-custody.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-01-a1-month-start-source-custody.md) · `9410da1f2d252e00166c9b60396cfc6a7f25b805`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-01-a2-month-start-relations-preview.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-01-a2-month-start-relations-preview.md) · `c501e48eea83fec8a15a30079b0dbe27c62c6887`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-02-a1-source-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-02-a1-source-content-review.md) · `2361250a908eee8896f8f08d051cc2469aef7f96`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-02-a2-month-relations-preview.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-02-a2-month-relations-preview.md) · `d602bf2cde7c4fcf679c195d1c3da9bd25bed5df`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-03-a1-source-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-03-a1-source-content-review.md) · `a46e36f70d5a0e2e3410f5e3a5395500111b5966`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-03-a2-month-relations.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-03-a2-month-relations.md) · `8c1ac0ed7d7bc6a9fe5b2825a9e3b70ae7825b39`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-04-a1-source-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-04-a1-source-content-review.md) · `7c80e52492335e7675bf595f4c1d8a62d393927a`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-04-a2-month-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-04-a2-month-content-review.md) · `92dff7f417873cdc3c2b5852dc471e15c03f1aa3`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-05-a1-source-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-05-a1-source-content-review.md) · `7df9d89982efc993a99c1cd024537861aebf8957`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-05-a2-month-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-05-a2-month-content-review.md) · `fb1329c3ade0dbdacecad303d2098e52df4035f9`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-06-a1-source-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-06-a1-source-content-review.md) · `ae189286c28deda7d17760a6b0d89402fd86a25a`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-06-a2-month-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-06-a2-month-content-review.md) · `8c905ed8173471be36c40a9a83bc74972582d59e`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-07-a1-source-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-07-a1-source-content-review.md) · `8378a3d1138bae9dfd53cfd29bb5daf2c45189d5`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-07-a2-month-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-07-a2-month-content-review.md) · `a5572962d9d93d1c3b052f709dc2bd574f3672af`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-07-d7-periodic-as-of.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-07-d7-periodic-as-of.md) · `e8e5af27d43e458ae46ff3f859be72869cfa24d0`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-08-a1-source-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-08-a1-source-content-review.md) · `03d28283f7a3c5600ee4e317dbd1e7eda6e03828`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-08-a2-month-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-08-a2-month-content-review.md) · `803a2881dc66ec96737038e5509e366b4a3f40a4`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-09-a1-source-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-09-a1-source-content-review.md) · `22a6b1862e8d18705505a42b60c6fc025c00aa2c`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-09-a2-month-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-09-a2-month-content-review.md) · `b3396e48eb9198be73e0f2dc2748f09d2b02e77f`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-10-a1-source-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-10-a1-source-content-review.md) · `708b688959a9f9483478913a7999768bf6b98842`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-10-a2-month-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-10-a2-month-content-review.md) · `9deb5917a6f18c74e7e657cb47f3083306aeec0a`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-10-d10-periodic-as-of.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-10-d10-periodic-as-of.md) · `5a808a31a6849430b2d8154220509af76b3cfb9a`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-11-a1-source-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-11-a1-source-content-review.md) · `00233a35bfc738ff1b35c771d0c9ff03790c87bf`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-11-a2-month-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-11-a2-month-content-review.md) · `267d15bbd85c35d1a8d487e1808c5c626165ceb7`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-12-a1-source-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-12-a1-source-content-review.md) · `4afd88b3958129cd9c190b477a543d51a8b6da4f`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-12-a2-month-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-12-a2-month-content-review.md) · `ca7d98c0369f30561f9c72fc2f10815246b3b15d`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-13-a1-source-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-13-a1-source-content-review.md) · `2a25e3dec7a0e1e7c00cf86251cbe2fa527d6e61`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-13-a2-month-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-13-a2-month-content-review.md) · `50e15c0ff67cb4844b4f88e3f878d67ed93fa94d`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-14-a1-source-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-14-a1-source-content-review.md) · `2679a4364589dca29a5db9a24c0a670089191cfd`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-14-a2-month-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-14-a2-month-content-review.md) · `181bb1013440c2857ed088f2b26e9098e8a35460`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-15-a1-source-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-15-a1-source-content-review.md) · `9bf9503338d99c191b0375e9d609b3f9c766a139`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-15-a2-month-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-15-a2-month-content-review.md) · `b40d46dad1c319548e94796dbaca0ce5081b64de`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-15-d14-dec01-14-pattern-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-15-d14-dec01-14-pattern-review.md) · `91a782b54af62e4328e464eb8cf03a24e416298b`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-16-a1-source-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-16-a1-source-content-review.md) · `01a5f3e3710768c14d270ee5ebb11ae3bde615d6`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-16-a2-month-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-16-a2-month-content-review.md) · `c7b177feadb23115be8c24a1ab1eb05eaa34a8b0`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-17-a1-source-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-17-a1-source-content-review.md) · `a34c489c29f73bf8d9004e0590dc99fe5f93c22d`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-17-a2-month-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-17-a2-month-content-review.md) · `89220cb362bcf4fb73010d9b727bd744c293e46e`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-18-a1-source-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-18-a1-source-content-review.md) · `0dcfe72df1980c6fd07ec8a77232f8f985066bc3`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-18-a2-month-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-18-a2-month-content-review.md) · `c12ed0d9f4ebb7c4f8fb738ee6c9c4e484753136`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-19-a1-source-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-19-a1-source-content-review.md) · `aeaabde455bfcae2078d256b5db7429467d438a3`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-19-a2-month-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-19-a2-month-content-review.md) · `ac46f32d786eb5e9f7a35f111c102bddba1f68f1`
+  - INHERITED — Exact predecessor identity, original bounds retained; no new review/event credited
+- [`historical-audits/2026-12/2026-12-20-a1-source-content-review.md`](https://github.com/lostlight530/Axiom-0/blob/2f326a6ebd20732a76d3d52c598d6c0da8993410/historical-audits/2026-12/2026-12-20-a1-source-content-review.md) · `7870356993cea02c9857fbc190d0f274c6da3373`
+  - DEPENDENCY_VERIFIED — Original A1 file byte identity matched fresh main and its actual merge before this A2 began
+
+## Validation and limitations
+
+- Earlier pinned checks: 13 validator/consistency tests from the separate A1 local read; Native packet describes two scanners, 100 fixed fixture executions and 39 local tests on its own base. Their status is retained at original environment and revision; this A2 does not rerun them
+- This A2 independently reread the exact A1 blob, refreshed current source identities, and reconciled month relationships. Original A2 CI, merge and latest-main retention are separate future verification gates
+- No independent third-party certification, production adoption, new external execution, W51 settlement, D30, or natural-month final asserted
