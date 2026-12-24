@@ -266,3 +266,27 @@ The canonical `RESEARCH/daily/` artifacts exist for Nov01–Nov11; entries below
 - [2026-12-18 Plasma Daily: category projection can hide divergence](RESEARCH/daily/2026-12-18-pipeline-manifest.md)
 - [2026-12-20 Plasma Daily: finite reference support and ratio overflow](RESEARCH/daily/2026-12-20-pipeline-manifest.md)
 - [2026-12-19 Plasma Daily: directional support is part of the measurement](RESEARCH/daily/2026-12-19-pipeline-manifest.md)
+
+
+## 2026-12-24 periodic navigation reconciliation / 周期导航补充
+
+- Current navigation check only: 24 canonical December Daily manifests through Dec24, 3 closed-week A5 manifests W49–W51. The earlier direct links are retained; the missing links below complete discoverability of this bounded period. No Native execution or A4 history is repaired by a link; Dec21 and Dec22 retain their dependent stages `NOT_EXECUTED`. W52 and December are OPEN; no A6 final is due.
+- 当前仅核对导航，历史执行、科研证据状态及未执行项由源文件保留，不将索引补充计入原生执行或历史 A4 成功
+
+- [2026-12-01-pipeline-manifest.md](RESEARCH/daily/2026-12-01-pipeline-manifest.md)
+- [2026-12-02-pipeline-manifest.md](RESEARCH/daily/2026-12-02-pipeline-manifest.md)
+- [2026-12-03-pipeline-manifest.md](RESEARCH/daily/2026-12-03-pipeline-manifest.md)
+- [2026-12-04-pipeline-manifest.md](RESEARCH/daily/2026-12-04-pipeline-manifest.md)
+- [2026-12-05-pipeline-manifest.md](RESEARCH/daily/2026-12-05-pipeline-manifest.md)
+- [2026-12-06-pipeline-manifest.md](RESEARCH/daily/2026-12-06-pipeline-manifest.md)
+- [2026-12-07-pipeline-manifest.md](RESEARCH/daily/2026-12-07-pipeline-manifest.md)
+- [2026-12-08-pipeline-manifest.md](RESEARCH/daily/2026-12-08-pipeline-manifest.md)
+- [2026-12-09-pipeline-manifest.md](RESEARCH/daily/2026-12-09-pipeline-manifest.md)
+- [2026-12-10-pipeline-manifest.md](RESEARCH/daily/2026-12-10-pipeline-manifest.md)
+- [2026-12-21-pipeline-manifest.md](RESEARCH/daily/2026-12-21-pipeline-manifest.md)
+- [2026-12-22-pipeline-manifest.md](RESEARCH/daily/2026-12-22-pipeline-manifest.md)
+- [2026-12-23-pipeline-manifest.md](RESEARCH/daily/2026-12-23-pipeline-manifest.md)
+- [2026-12-24-pipeline-manifest.md](RESEARCH/daily/2026-12-24-pipeline-manifest.md)
+- [2026-W49-weekly-manifest.md](RESEARCH/weekly/2026-W49-weekly-manifest.md)
+- [2026-W50-weekly-manifest.md](RESEARCH/weekly/2026-W50-weekly-manifest.md)
+- [2026-W51-weekly-manifest.md](RESEARCH/weekly/2026-W51-weekly-manifest.md)
