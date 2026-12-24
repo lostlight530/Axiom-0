@@ -137,3 +137,16 @@
 - Git raw object hash comparison 85/85; date path census 23 manifests within N−1, not 23 complete pipelines
 - Actual predecessor records read, new dated source bodies interpreted and old rows inherited only on exact hash
 - A2 must wait for this original A1 merge and fresh main readback; original PR additions assessed at final head, no preclaimed acceptance
+
+
+## Correction History — 2026-12-24 source census reconciliation
+
+- Actual follow-up review: 2026-12-24T04:59Z; original PR #681, original record blob `f5dc1f08707f62dfecd3d2408ce2dc3b359c13f8` retained at [pre-correction main](https://github.com/lostlight530/Axiom-0/blob/d4f7373d5e6f69fd275077723fc1733b84c93e7f/historical-audits/2026-12/2026-12-24-a1-source-content-review.md); original observation cutoff and original additions remain unchanged.
+- Independently enumerated the exact original frozen tree and compared applicable closed W49–W51, December logical Daily dates, predecessor reviews and periodic source paths against the original distinct register. The original 85 listed path/blob pairs all matched, with zero duplicates, but W51 had 1 omitted eligible source already present on the original pin. Corrected registered denominator: 85 original + 1 newly reconciled = 86. This is a later correction, not a claim of historical inspection at the original cutoff.
+
+| Omitted canonical path at original pin | Exact Git blob SHA | Actual source inspection and limitation | Disposition |
+| --- | --- | --- | --- |
+| [`RESEARCH/weekly/2026-W51-weekly-manifest.md`](https://github.com/lostlight530/Axiom-0/blob/dd117c75290c5d43d7fcd02917f4910b99b9613b/RESEARCH/weekly/2026-W51-weekly-manifest.md) | `18fd26dd714fb7b716cdbd52e669e19dcdee5ab7` | A5 evidence synthesis, logical 2026-12-14 through 20 inclusive (end-exclusive Dec21 Shanghai); Relay reconciliation on Dec21, source main 97a0954bb44b2e7ae2f5f29e081011450be605a4. All seven cited Daily path/blob pairs match the original register. The source distinguishes tolerance, direction/support, coarsening and intermediate-ratio overflow; A3 receipts apply only to explicit executed harnesses, Dec15 lacks full suite; no runtime/config change. | NO_FOLLOW_UP — source itself remains intact; registry omission corrected here |
+
+- December remains OPEN, W52 remains OPEN, D30 NOT_DUE; earlier periodic evidence is not rerun. Earlier monthly baseline and governing sources remain contextual, not new executions. December 24 Native source objects remain outside this N−1 denominator.
+- Reviewed the weekly source bodies and compared their cited Daily paths/blob identities with existing original register; no native runtime, scanner, topology operation or historical observation repeated. Current scientific conclusions remain bounded by their original source evidence.
