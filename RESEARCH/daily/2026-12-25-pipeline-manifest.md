@@ -59,3 +59,7 @@ Fresh sequential default orchestrators for `{'distribution':[0.2,0.2,0.6]}`, ten
 ## A4 Topology and Index Alignment
 
 Actual 39 repository tests passed on the pinned source. Index update links this one dated record without rewriting older coverage. W52 and December remain OPEN, no external execution or independent replication. This is not equivalence of API clients or original data representations.
+
+## Actual sequencing reconciliation — 2026-12-25
+
+The first 100 stress controls at 02:45 UTC were executed before the formal scanner receipts and are diagnostic observations, not an ordered A3 gate. The same pinned reference was then actually rerun in required order: KL scanner and topology scanner both PASS, followed by a separate formal A3 run at 2026-12-25T02:51:19.452782Z–02:51:19.465017Z. It independently observed 100/100 completed executions, 100 distinct run_id, 1 input digest and KL {0.04613902821563412}; A4 then ran 39 tests PASS (0.083s). The diagnostic and formal runs are distinct attempts on the same fixture; only the latter constitutes the 100-run ordered A3 denominator, not 200 independent scientific replications.
