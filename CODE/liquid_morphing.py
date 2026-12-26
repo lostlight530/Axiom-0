@@ -62,7 +62,8 @@ class AxiomMorphingEngine:
     def __init__(self, thresholds: dict[MorphTrigger, float] | None = None, *, prepare: Hook | None = None, validate: Hook | None = None) -> None:
         self.thresholds = dict(self.DEFAULT_THRESHOLDS if thresholds is None else thresholds)
         for key in (MorphTrigger.LOAD_THRESHOLD, MorphTrigger.ENTROPY_ALERT):
-            if key not in self.thresholds or not 0 <= float(self.thresholds[key]) <= 1:
+            value = self.thresholds.get(key)
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 1:
                 raise ValueError(f"invalid threshold: {key.name}")
         self.current_state = MorphState.SOLID
         self.history: list[dict[str, Any]] = []
