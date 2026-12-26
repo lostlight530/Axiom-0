@@ -1,6 +1,6 @@
 import asyncio
 import unittest
-from CODE.liquid_morphing import AxiomMorphingEngine, MorphState, SystemMetrics
+from CODE.liquid_morphing import AxiomMorphingEngine, MorphState, MorphTrigger, SystemMetrics
 
 
 class MorphingTests(unittest.IsolatedAsyncioTestCase):
@@ -24,3 +24,11 @@ class MorphingTests(unittest.IsolatedAsyncioTestCase):
     def test_metrics_reject_invalid_ranges(self):
         with self.assertRaises(ValueError):
             SystemMetrics(cpu_percent=88)
+
+    def test_thresholds_reject_non_numeric_and_nonfinite_values(self):
+        for key in (MorphTrigger.LOAD_THRESHOLD, MorphTrigger.ENTROPY_ALERT):
+            for value in ('0.5', True, float('nan'), float('inf'), -0.1, 1.1):
+                with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                    AxiomMorphingEngine({**AxiomMorphingEngine.DEFAULT_THRESHOLDS, key: value})
+        engine = AxiomMorphingEngine({MorphTrigger.LOAD_THRESHOLD: 0.5, MorphTrigger.ENTROPY_ALERT: 1})
+        self.assertEqual(engine.evaluate_morph(SystemMetrics(cpu_percent=1.0, queue_depth=100)), MorphState.LIQUID)
