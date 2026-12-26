@@ -295,3 +295,6 @@ The canonical `RESEARCH/daily/` artifacts exist for Nov01–Nov11; entries below
 
 - [2026-12-25-pipeline-manifest.md](RESEARCH/daily/2026-12-25-pipeline-manifest.md)
 - 25 dated December Daily manifests; W49–W51 retained, W52 and December OPEN. This link belongs to the actual Dec25 record, not the prior Dec24 observation; the original A2 relation cut remains pinned independently. 当前导航日期与历史记录分开，不增加原生或独立执行计数
+
+## 2026-12-26 current navigation / 当前索引补充
+- [2026-12-26-pipeline-manifest.md](RESEARCH/daily/2026-12-26-pipeline-manifest.md)
