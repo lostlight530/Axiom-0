@@ -80,13 +80,30 @@ try {
   });
   if (all.h1 !== 1 || all.positiveBars < 6 || all.bodyWidth <= 0)
     throw new Error('All-repository bars did not paint: ' + JSON.stringify(all));
+  const tabs = await evalOnPage(`(() => {
+    const tabs=[...document.querySelectorAll('[role="tab"]')];
+    const correct=tabs.length===2 && tabs.every(t=>document.getElementById(t.getAttribute('aria-controls'))?.getAttribute('aria-labelledby')===t.id);
+    return {correct, selected:tabs.filter(t=>t.tabIndex===0).length, language:document.documentElement.lang};
+  })()`);
+  if (!tabs.correct || tabs.selected!==1 || tabs.language!=='en') throw new Error('Tab panel linkage or language failed');
+  await evalOnPage(`document.querySelector('[role="tab"][aria-selected="true"]').focus()`);
+  await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
+  await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
+  await retry('keyboard selects method panel',async()=>await evalOnPage(`document.activeElement?.textContent?.includes('Method') && document.activeElement?.getAttribute('aria-selected')==='true' && !document.getElementById(document.activeElement.getAttribute('aria-controls')).hidden`));
+  await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Home',code:'Home',windowsVirtualKeyCode:36});
+  await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Home',code:'Home',windowsVirtualKeyCode:36});
+  await retry('Home selects traffic panel',async()=>await evalOnPage(`document.activeElement?.getAttribute('aria-selected')==='true' && document.activeElement?.textContent?.includes('traffic')`));
+  await evalOnPage(`document.querySelector('.language-toggle').click()`);
+  await retry('Chinese document language',async()=>await evalOnPage(`document.documentElement.lang==='zh-CN'`));
+  await evalOnPage(`document.querySelector('.language-toggle').click()`);
+  await retry('English document language',async()=>await evalOnPage(`document.documentElement.lang==='en'`));
   const clicked = await evalOnPage(`(() => {
-    const node = [...document.querySelectorAll('button[role="tab"]')].find(b => b.textContent.includes('Zero Entropy Lab'));
+    const node = [...document.querySelectorAll('button[aria-pressed]')].find(b => b.textContent.includes('Zero Entropy Lab'));
     if (!node) return false;
     node.click();
     return true;
   })()`);
-  if (!clicked) throw new Error('Repository tab was not clickable');
+  if (!clicked) throw new Error('Repository filter was not clickable');
   const single = await retry('interval and C/V SVG after repository click', async () => {
     const value = await evalOnPage(`({
       count: document.querySelectorAll('svg[role="img"]').length,
@@ -118,6 +135,24 @@ try {
   }, null, 2));
 } finally {
   if (ws && ws.readyState === WebSocket.OPEN) ws.close();
-  chrome.kill('SIGTERM');
-  rmSync(profile, { recursive: true, force: true });
+  if (chrome.exitCode === null && chrome.signalCode === null) {
+    const exited = new Promise((resolve) => chrome.once('exit', resolve));
+    chrome.kill('SIGTERM');
+    await Promise.race([exited, sleep(2000)]);
+    if (chrome.exitCode === null && chrome.signalCode === null) {
+      chrome.kill('SIGKILL');
+      await Promise.race([exited, sleep(2000)]);
+      if (chrome.exitCode === null && chrome.signalCode === null) throw new Error('Chrome did not exit after SIGKILL');
+    }
+  }
+  // Chrome's child processes can release profile files slightly after the parent exits.
+  for (let attempt = 0; ; attempt++) {
+    try {
+      rmSync(profile, { recursive: true, force: true });
+      break;
+    } catch (error) {
+      if (!['ENOTEMPTY', 'EBUSY'].includes(error.code) || attempt >= 10) throw error;
+      await sleep(100);
+    }
+  }
 }

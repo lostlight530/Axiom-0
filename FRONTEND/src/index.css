@@ -200,12 +200,12 @@
   }
 
   .traffic-mode-nav [role="tablist"] [role="tab"],
-  .repo-switcher [role="tablist"] [role="tab"] {
+  .repo-switcher [role="group"] button {
     transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease;
   }
 
   .traffic-mode-nav [role="tablist"] [role="tab"]:focus-visible,
-  .repo-switcher [role="tablist"] [role="tab"]:focus-visible {
+  .repo-switcher [role="group"] button:focus-visible {
     outline: 2px solid #67e8f9;
     outline-offset: 2px;
   }
@@ -303,7 +303,7 @@
   @media (prefers-reduced-motion: reduce) {
     .method-disclosure .disclosure-chevron,
     .traffic-mode-nav [role="tablist"] [role="tab"],
-    .repo-switcher [role="tablist"] [role="tab"] {
+    .repo-switcher [role="group"] button {
       transition: none;
     }
   }
