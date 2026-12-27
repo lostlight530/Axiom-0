@@ -135,6 +135,15 @@ try {
   }, null, 2));
 } finally {
   if (ws && ws.readyState === WebSocket.OPEN) ws.close();
-  chrome.kill('SIGTERM');
-  rmSync(profile, { recursive: true, force: true });
+  if (chrome.exitCode === null && chrome.signalCode === null) {
+    const exited = new Promise((resolve) => chrome.once('exit', resolve));
+    chrome.kill('SIGTERM');
+    await Promise.race([exited, sleep(2000)]);
+    if (chrome.exitCode === null && chrome.signalCode === null) {
+      chrome.kill('SIGKILL');
+      await exited;
+    }
+  }
+  // Chrome's child processes can release profile files slightly after the parent exits.
+  rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
 }
