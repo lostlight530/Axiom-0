@@ -21,9 +21,26 @@ Weekly A5 may inherit, aggregate, or downgrade Daily evidence; it cannot promote
 
 Locator correction — 2026-12-27: eleven invalid `actions/runs/undefined` links were corrected after matching the original PR final HEADs to their exact Actions run identities. Each run contains only CodeQL analysis jobs; this correction supplies navigable CI references, not original topology scanner receipts. The original manifest Blobs and receipt-custody classifications remain unchanged.
 
-This reconciliation was compiled 2026-12-27T02:57Z UTC, fixed main `23da38b12dddebf7a38524f8cebc772850e340b0` and Tree `1f05d51f12230ce2b1b8135701191fcf1da6cdf2`. The public daily contract above requires retention of emitted topology JSON where the scanner actually ran. Review of all 26 retained December 1–26 manifests found 12 with all eight literal topology JSON fields, one partial JSON (December 17), eleven reported scans with only documentary summaries, and two explicitly unexecuted structural scans (December 21 and 26). Preserve these observations separately from the original execution verdict; the missing raw historical output is not recreated by a later scan.
+This reconciliation was compiled 2026-12-27T02:57Z UTC, fixed main `23da38b12dddebf7a38524f8cebc772850e340b0` and Tree `1f05d51f12230ce2b1b8135701191fcf1da6cdf2`.
 
-The following twelve original PR final heads, exact manifest Blobs, PR bodies/comments/reviews and applicable exact-head Actions jobs/artifact listings were inspected. Eleven returned only CodeQL jobs (no scanner receipt output or listed artifacts); one returned no head run. No original complete topology JSON could be recovered from these queried public surfaces. Other unretained or local material was not observed. PR/CI success is not scanner evidence.
+The public daily contract above requires retention of emitted topology JSON where the scanner actually ran.
+
+Review of all 26 retained December 1–26 manifests found 12 with all eight literal topology JSON fields, one partial JSON (December 17), eleven reported scans with only documentary summaries, and two explicitly unexecuted structural scans (December 21 and 26).
+
+Preserve these observations separately from the original execution verdict; the missing raw historical output is not recreated by a later scan.
+
+The following twelve original PR final heads, exact manifest Blobs, PR bodies/comments/reviews and applicable exact-head Actions jobs/artifact listings were inspected.
+
+Eleven returned only CodeQL jobs (no scanner receipt output or listed artifacts); one returned no head run.
+
+No original complete topology JSON could be recovered from these queried public surfaces.
+
+Other unretained or local material was not observed.
+
+PR/CI success is not scanner evidence.
+
+<details>
+<summary>Original receipt-custody rows / 原始保管明细</summary>
 
 | Original logical day | Native delivery | Original manifest Blob | Receipt custody | Exact-head CI lookup |
 | --- | --- | --- | --- | --- |
@@ -40,4 +57,16 @@ The following twelve original PR final heads, exact manifest Blobs, PR bodies/co
 | [2026-12-24 manifest](https://github.com/lostlight530/Axiom-0/blob/0c2808c028093de9b2200e1be44356c159a3e65d/RESEARCH/daily/2026-12-24-pipeline-manifest.md) | [#680](https://github.com/lostlight530/Axiom-0/pull/680) | `3e23935a9d319d8041773acb095c522d17d63855` | SUMMARY_ONLY / RAW_JSON_NOT_RETAINED | [CodeQL 51509203776](https://github.com/lostlight530/Axiom-0/actions/runs/51509203776) |
 | [2026-12-25 manifest](https://github.com/lostlight530/Axiom-0/blob/c624c9666f405206de4686a57f0e39a3f2bc2323/RESEARCH/daily/2026-12-25-pipeline-manifest.md) | [#686](https://github.com/lostlight530/Axiom-0/pull/686) | `171b2d8c57802ec7ada66b2560dc0cee35c9d838` | SUMMARY_ONLY / RAW_JSON_NOT_RETAINED | [CodeQL 51712460860](https://github.com/lostlight530/Axiom-0/actions/runs/51712460860) |
 
-December 17 retained a literal JSON object with `adr_count`, `methodology_count`, `contract`, `contract_version`, `status`, `failures`, but omitted `adr_index` and `methodology_index`; their values are not manufactured. The eleven summary-only originals retain their stated execution and result claims, with raw receipt custody unresolved. December 21 and 26 retain `NOT_EXECUTED` for the topology scanner; no missing output is treated as failed execution or replaced with a current check. Future original production should preserve the emitted JSON exactly when available; later evidence may only qualify the historical record with its actual origin and date. No previous manifest, formal runtime, scheduler or original scientific acceptance is changed. W52 and the natural month remain open.
+</details>
+
+December 17 retained a literal JSON object with `adr_count`, `methodology_count`, `contract`, `contract_version`, `status`, `failures`, but omitted `adr_index` and `methodology_index`; their values are not manufactured.
+
+The eleven summary-only originals retain their stated execution and result claims, with raw receipt custody unresolved.
+
+December 21 and 26 retain `NOT_EXECUTED` for the topology scanner; no missing output is treated as failed execution or replaced with a current check.
+
+Future original production should preserve the emitted JSON exactly when available; later evidence may only qualify the historical record with its actual origin and date.
+
+No previous manifest, formal runtime, scheduler or original scientific acceptance is changed.
+
+W52 and the natural month remain open.
