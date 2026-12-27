@@ -69,6 +69,11 @@ Any exception must name the exact capability being promoted beyond reference sta
 
 ## API-level versus integration-level implementation
 
+> **2026-12-27 revision clarification / 版本澄清** — The original observation below (2026-11-15, before the 2026-11-30 repair) is retained as history and does not describe current wiring; see [repair commit](https://github.com/lostlight530/Axiom-0/commit/11ce7a82745a04628b971b4cc602ea160c93d8fc) and [PR #585](https://github.com/lostlight530/Axiom-0/pull/585)
+> **中文：** 下述原始观察属于2026-11-15的修复前源码，不回填为当前执行；2026-11-30的修复及其原始范围见固定提交与PR
+> **Current implementation decision boundary / 现行实现决策边界：** The pure numerical API remains independently callable. The repaired integration accepts explicit validated three-weight mapping distributions, normalizes them before stage execution, compares them to the fixed baseline at T-09, and rejects divergence above the configured limit; absent distributions retain the default fixture. This bounded numeric implementation does not imply arbitrary input semantic correctness, authorization, persistent workflow state or deterministic whole-run identity
+> 修复后的集成支持显式合法的三权重映射输入，在阶段执行前归一化并于 T-09 和固定基线比较，超限拒绝；没有该字段仍使用默认样例；此有界数值实现不意味着任意输入的语义正确性、授权、持久状态或整次运行的确定性身份
+
 The pure `kl_divergence(p,q)` API computes a real input-sensitive scalar within its numeric domain. The `run_continuum(input_payload)` integration currently reconstructs `state` without carrying the user payload's `distribution` field, then invokes T-09 on the default identity vectors. Therefore the reference implementation supports a **numeric KL primitive**, not a general caller-distribution coherence guarantee through the orchestration facade.
 
 Likewise its run ID binds UTC event timestamps, not just caller input, and local morphing state lives in process memory. Avoid statements of deterministic run identity, persistent workflow state or autonomous self-verification based on these APIs. A future promotion requires separate implemented data flow, negative tests and relevant evidence.

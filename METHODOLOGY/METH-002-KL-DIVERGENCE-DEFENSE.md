@@ -114,4 +114,9 @@ The implemented `normalize_distribution` accepts a non-empty sequence of finite 
 
 For a future revision-matched fixture, distinguish: (a) proportional vectors with equal normalized distributions, (b) unequal finite distributions, (c) one-sided support mismatch, and (d) rejected NaN, negative, Boolean, empty or zero-mass inputs. Retain the actual vector pair, order, unit, tolerance policy and exception type.
 
+> **2026-12-27 revision clarification / 版本澄清** — The original observation below (2026-11-15, before the 2026-11-30 repair) is retained as history and does not describe current wiring; see [repair commit](https://github.com/lostlight530/Axiom-0/commit/11ce7a82745a04628b971b4cc602ea160c93d8fc) and [PR #585](https://github.com/lostlight530/Axiom-0/pull/585)
+> **中文：** 下述原始观察属于2026-11-15的修复前源码，不回填为当前执行；2026-11-30的修复及其原始范围见固定提交与PR
+> **Current numerical contract / 现行数值契约：** An explicit mapping `distribution` now supplies three numeric weights (non-boolean, finite, non-negative, positive mass); normalization occurs before T-09, which compares the resulting vector with the fixed `[0.1, 0.2, 0.7]` baseline. Omission retains the identity fixture. A malformed explicit vector is rejected before the pipeline runs, while a divergence exceeding the configured limit raises `RuntimeError`; the pure function and integrated gate remain separate evidence surfaces. This is not semantic coherence or safety validation
+> 映射输入显式提供三项非布尔、有限、非负且总质量为正的权重时，先归一化再送入 T-09 与固定基线比较；省略字段才使用恒等样例；无效参数在流水线执行前拒绝，超阈值触发异常；纯数值函数与集成门禁的证据需分列
+
 **Integration limitation:** `AxiomOrchestrator.run_continuum` does not currently thread a caller-supplied probability vector into T-09; `state.get("distribution", ...)` falls back to its hard-coded identity fixture. Thus even a correct `kl_divergence` calculation inside the core is not evidence that the pipeline checked the caller's intended distribution. This conclusion is from static source inspection, not a claimed new execution.

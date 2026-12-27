@@ -90,6 +90,11 @@ This methodology produces a documentary decision record. It does not execute or 
 
 ## Worked source-to-decision example: T-09 data flow
 
+> **2026-12-27 revision clarification / 版本澄清** — The original observation below (2026-11-15, before the 2026-11-30 repair) is retained as history and does not describe current wiring; see [repair commit](https://github.com/lostlight530/Axiom-0/commit/11ce7a82745a04628b971b4cc602ea160c93d8fc) and [PR #585](https://github.com/lostlight530/Axiom-0/pull/585)
+> **中文：** 下述原始观察属于2026-11-15的修复前源码，不回填为当前执行；2026-11-30的修复及其原始范围见固定提交与PR
+> **Current distillation / 现行决策归纳：** The source gap was closed for explicit three-weight mapping inputs: `_dehydration_pipeline` validates and normalizes `distribution`, and T-09 compares it with `[0.1, 0.2, 0.7]`. Omitted inputs retain the fixed identity fixture. A code change and regression tests establish the implementation boundary, not arbitrary input truth, semantic coherence, authorization, or a durable rollback guarantee
+> 当前实现已在显式三权重输入的范围内修复原数据流缺口；省略字段时仍走固定样例，不应把修复后的数值门禁写成任意输入的语义真值、授权或持久化回滚保证
+
 Problem: the phrase "coherence gate" could be interpreted as validation of caller-supplied distributions. Inspect `CODE/nexus_core.py`: `_dehydration_pipeline` produces only `canonical_payload` and `input_digest`; no branch populates `state["distribution"]`; T-09 therefore takes its fixed fallback. The bounded decision is **do not attribute arbitrary input-coherence checking to this reference pipeline**. The related independent `kl_divergence` utility remains a valid separately callable numerical function.
 
 A future ADR would require a genuine design choice about what caller field or validated schema reaches T-09, who owns the expected vector, what happens on malformed input, and how failure evidence is retained. A proposed fix is not an accepted implemented contract. This worked example separates code observation, implementation gap, and future design rather than converting a plausible capability into an ADR by wording alone.
