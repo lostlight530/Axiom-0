@@ -298,3 +298,7 @@ The canonical `RESEARCH/daily/` artifacts exist for Nov01–Nov11; entries below
 
 ## 2026-12-26 current navigation / 当前索引补充
 - [2026-12-26-pipeline-manifest.md](RESEARCH/daily/2026-12-26-pipeline-manifest.md)
+
+## 2026-12-27 current navigation / 当前索引补充
+
+- [2026-12-27-pipeline-manifest.md](RESEARCH/daily/2026-12-27-pipeline-manifest.md) — ordered local reference checks completed; separate controlled observations distinguish transition history from later accepted input, with external scientific validation still PARTIAL
