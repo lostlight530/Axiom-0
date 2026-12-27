@@ -141,9 +141,18 @@ try {
     await Promise.race([exited, sleep(2000)]);
     if (chrome.exitCode === null && chrome.signalCode === null) {
       chrome.kill('SIGKILL');
-      await exited;
+      await Promise.race([exited, sleep(2000)]);
+      if (chrome.exitCode === null && chrome.signalCode === null) throw new Error('Chrome did not exit after SIGKILL');
     }
   }
   // Chrome's child processes can release profile files slightly after the parent exits.
-  rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+  for (let attempt = 0; ; attempt++) {
+    try {
+      rmSync(profile, { recursive: true, force: true });
+      break;
+    } catch (error) {
+      if (!['ENOTEMPTY', 'EBUSY'].includes(error.code) || attempt >= 10) throw error;
+      await sleep(100);
+    }
+  }
 }
