@@ -74,6 +74,11 @@ Groundedness review can bound what the evidence supports. It does not make the c
 
 ## Source-to-claim counterexample: coherence gate
 
+> **2026-12-27 revision clarification / 版本澄清** — The original observation below (2026-11-15, before the 2026-11-30 repair) is retained as history and does not describe current wiring; see [repair commit](https://github.com/lostlight530/Axiom-0/commit/11ce7a82745a04628b971b4cc602ea160c93d8fc) and [PR #585](https://github.com/lostlight530/Axiom-0/pull/585)
+> **中文：** 下述原始观察属于2026-11-15的修复前源码，不回填为当前执行；2026-11-30的修复及其原始范围见固定提交与PR
+> **Current proposition and its scope / 现行命题及范围：** The narrower statement that an explicit valid three-weight mapping input reaches the configured numeric T-09 gate is now supported by current source; the broader proposition about arbitrary inputs or semantic coherence remains unsupported. Omitted vectors retain the default fixture, and a runtime acceptance claim still requires a revision-matched fixture and actual receipt
+> 当前源码支持显式且合法的三权重输入经过配置化数值门禁的窄命题，仍不支持任意输入或语义一致性的强命题；省略向量保留固定样例，实际运行验收须依赖固定版本样例与执行回执
+
 Candidate proposition: "The T-09 step verifies the caller's distribution." The code evidence does not support it. `_dehydration_pipeline` writes canonical payload/digest only, and `run_continuum` reads `state.get("distribution", default)` at T-09 without first setting the key; that T-09 check is a fixed identity comparison. The separately exposed `calculate_kl_divergence(p, q)` is genuinely input-sensitive but is a different calling surface.
 
 Disposition: **SOURCE_CLAIM_MISMATCH** for the broad orchestration proposition, while the narrower source-based statement "T-09 invokes the KL function on its internal fallback vectors" is supportable. Promoting either claim to a newly observed runtime result requires a fixture and retained execution record.

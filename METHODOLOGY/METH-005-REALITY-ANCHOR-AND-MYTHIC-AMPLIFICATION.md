@@ -76,6 +76,11 @@ This is an interpretation method. It does not add runtime capability or prove a 
 
 ## Four-way classification example from the current core
 
+> **2026-12-27 revision clarification / 版本澄清** — The original observation below (2026-11-15, before the 2026-11-30 repair) is retained as history and does not describe current wiring; see [repair commit](https://github.com/lostlight530/Axiom-0/commit/11ce7a82745a04628b971b4cc602ea160c93d8fc) and [PR #585](https://github.com/lostlight530/Axiom-0/pull/585)
+> **中文：** 下述原始观察属于2026-11-15的修复前源码，不回填为当前执行；2026-11-30的修复及其原始范围见固定提交与PR
+> **Current classification supplement / 现行分类补充：** At current source, the explicit mapping vector enters state after validation and normalization (`LOCAL_REPOSITORY_FACT`); T-09's numeric comparison can depend on that vector (`INFERENCE` from the data flow), while omitted vectors retain the fixed fixture. Any semantic/cognitive meaning of the chosen weights is still `UNRESOLVED`. Source inspection and tests must be attributed independently
+> 现行源码事实是显式三权重输入归一化后进入 state；根据数据流可推断其影响 T-09 数值判断；省略向量仍用固定样例，权重的认知或语义有效性仍未解决；静态阅读与实测必须独立归属
+
 - `LOCAL_REPOSITORY_FACT`: `CODE/contracts.py` computes normalized KL for explicit vector pairs.
 - `LOCAL_REPOSITORY_FACT`: `CODE/nexus_core.py` currently obtains T-09's vectors from its default because the newly constructed state has no distribution field.
 - `INFERENCE` with a direct static data-flow argument: changing only a user payload's `distribution` does not affect T-09's selected vector pair on this path.
