@@ -306,3 +306,7 @@ The canonical `RESEARCH/daily/` artifacts exist for Nov01–Nov11; entries below
 ## 2026-12-28 W52 navigation / 周期导航
 
 - [2026-W52 A5 evidence synthesis](RESEARCH/weekly/2026-W52-weekly-manifest.md) — logical Dec21–27; seven documentary manifests with bounded review, formal execution gaps preserved, December MONTH_OPEN
+
+## 2026-12-28 Native Daily navigation / 当前索引补充
+
+- [Plasma hook effects and failure history](RESEARCH/daily/2026-12-28-pipeline-manifest.md) — bounded local controls and ordered reference checks, external scientific validation remains PARTIAL
