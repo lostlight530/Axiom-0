@@ -16,6 +16,7 @@ import {
   Scale,
   Users,
 } from "lucide-react";
+import AnnualMonitoring from "@/components/AnnualMonitoring";
 import { RepositoryBars, IntervalLines, RatioLines } from "@/components/TrafficCharts";
 
 const translations = {
@@ -290,6 +291,7 @@ export default function HistoricalTrafficPage() {
   const [repo, setRepo] = useState<string>("all");
   const [mainTab, setMainTab] = useState<string>("traffic");
   const isAllView = repo === "all";
+  const isAnnual = mainTab === "annual";
 
   const filteredData = useMemo(
     () => (isAllView ? data : data.filter((d) => d.repo === repo)),
@@ -347,7 +349,7 @@ export default function HistoricalTrafficPage() {
         <header className="traffic-header mb-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-400">
-              {t.pageEyebrow}
+              {isAnnual ? "GITHUB REPOSITORY TRAFFIC · ANNUAL RECORD" : t.pageEyebrow}
             </p>
             <button
               type="button"
@@ -361,17 +363,17 @@ export default function HistoricalTrafficPage() {
           <div className="mt-6 grid items-start gap-7 lg:grid-cols-[minmax(0,1.65fr)_minmax(280px,0.75fr)] lg:gap-10">
             <div className="min-w-0 space-y-4">
               <h1 className="max-w-3xl text-4xl font-bold leading-[1.1] tracking-[-0.05em] text-white sm:text-5xl xl:text-[3.4rem]">
-                {t.pageTitle}
+                {isAnnual ? (lang === "en" ? "Five-repository annual monitoring" : "五仓年度监测") : t.pageTitle}
               </h1>
-              <p className="max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">{t.pageDesc}</p>
+              <p className="max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">{isAnnual ? (lang === "en" ? "Independent Path B normalized display, separate from the frozen historical record." : "独立 Path B 保守归一化展示，与历史封存记录分开") : t.pageDesc}</p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <span className="rounded-lg border border-cyan-500/35 bg-cyan-500/10 px-3 py-2 font-mono text-[11px] font-semibold tracking-wide text-cyan-200">
-                  {t.frozenStatus}
+                  {isAnnual ? (lang === "en" ? "CLOSED THROUGH 25 DEC 2026" : "年度观测截至 2026-12-25") : t.frozenStatus}
                 </span>
-                <span className="font-mono text-[11px] leading-6 text-slate-400">{t.windowSummary}</span>
+                <span className="font-mono text-[11px] leading-6 text-slate-400">{isAnnual ? (lang === "en" ? "12 Feb — 25 Dec 2026 · 317 inclusive calendar days" : "2026-02-12 — 2026-12-25 · 317 个自然日") : t.windowSummary}</span>
               </div>
             </div>
-            <aside className="scope-panel" aria-label={t.scopeTitle}>
+            <aside hidden={isAnnual} className="scope-panel" aria-label={t.scopeTitle}>
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-cyan-300">
                 {t.snapshotScope}
               </p>
@@ -383,12 +385,15 @@ export default function HistoricalTrafficPage() {
             </aside>
           </div>
           <div className="traffic-mode-nav mt-7 border-t border-slate-700/60 pt-5">
-              <TabsList role="tablist" aria-label={lang === "en" ? "Traffic and methodology sections" : "流量与方法章节"} className="grid h-auto w-full max-w-[680px] grid-cols-2 rounded-xl border border-slate-700/75 bg-slate-950/70 p-1 font-mono text-xs">
-                <TabsTrigger value="traffic" className="min-h-11 min-w-0 rounded-lg px-2 py-2 text-xs data-[state=active]:bg-slate-800 data-[state=active]:text-cyan-300 text-slate-300 sm:px-4">
+              <TabsList role="tablist" aria-label={lang === "en" ? "Traffic and methodology sections" : "流量与方法章节"} className="flex h-auto w-full max-w-[680px] justify-start overflow-x-auto rounded-xl border border-slate-700/75 bg-slate-950/70 p-1 font-mono text-xs">
+                <TabsTrigger value="traffic" className="min-h-11 shrink-0 flex-1 rounded-lg px-2 py-2 text-xs aria-selected:underline underline-offset-4 data-[state=active]:bg-slate-800 data-[state=active]:text-cyan-300 text-slate-300 sm:px-4">
                   <Activity className="mr-2 inline-block h-4 w-4 shrink-0" aria-hidden="true" />{t.trafficTab}
                 </TabsTrigger>
-                <TabsTrigger value="method" className="min-h-11 min-w-0 rounded-lg px-2 py-2 text-xs data-[state=active]:bg-slate-800 data-[state=active]:text-purple-300 text-slate-300 sm:px-4">
+                <TabsTrigger value="method" className="min-h-11 shrink-0 flex-1 rounded-lg px-2 py-2 text-xs aria-selected:underline underline-offset-4 data-[state=active]:bg-slate-800 data-[state=active]:text-purple-300 text-slate-300 sm:px-4">
                   <BookOpen className="mr-2 inline-block h-4 w-4 shrink-0" aria-hidden="true" />{t.methodTab}
+                </TabsTrigger>
+                <TabsTrigger value="annual" className="min-h-11 shrink-0 flex-1 rounded-lg px-2 py-2 text-xs aria-selected:underline underline-offset-4 data-[state=active]:bg-slate-800 data-[state=active]:text-cyan-300 text-slate-300 sm:px-4">
+                  <CalendarDays className="mr-2 inline-block h-4 w-4 shrink-0" aria-hidden="true" />{lang === "en" ? "2026 annual monitoring" : "2026 年度监测"}
                 </TabsTrigger>
               </TabsList>
           </div>
@@ -546,11 +551,12 @@ export default function HistoricalTrafficPage() {
               <a className="text-cyan-300 underline decoration-cyan-500/40 underline-offset-4 hover:text-cyan-100" href="https://github.com/lostlight530/Axiom-0/blob/main/REPRODUCIBILITY.md" target="_blank" rel="noopener noreferrer">{t.reproducibilityLink}</a>
             </div>
           </TabsContent>
+          <TabsContent value="annual"><AnnualMonitoring lang={lang} /></TabsContent>
         </main>
 
         <footer className="mt-10 flex flex-col gap-2 border-t border-slate-800 pt-5 pb-3 font-mono text-[10px] tracking-wide text-slate-600 sm:flex-row sm:items-center sm:justify-between">
-          <span>2026-02-12 → 2026-08-31</span>
-          <span>HISTORICAL TRAFFIC RECORD · FROZEN</span>
+          <span>2026-02-12 → {isAnnual ? "2026-12-25" : "2026-08-31"}</span>
+          <span>{isAnnual ? "ANNUAL RECORD · PATH B · CLOSED" : "HISTORICAL TRAFFIC RECORD · FROZEN"}</span>
         </footer>
       </Tabs>
     </div>
