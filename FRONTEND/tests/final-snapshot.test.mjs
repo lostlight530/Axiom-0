@@ -98,3 +98,32 @@ test('per-repository interval and ratio charts emit explicit SVG dimensions with
   assert.equal((ratioHtml.match(/<polyline/g) ?? []).length, 0, 'null must not bridge unrelated points');
   assert.equal((ratioHtml.match(/<circle/g) ?? []).length, 4, 'two points and two isolated segment markers');
 });
+
+test('annual Path B remains a separate bounded projection beside the untouched frozen record', () => {
+  assert.equal((html.match(/role="tab"/g) ?? []).length, 3);
+  assert.match(html, /2026 annual monitoring/i);
+  assert.match(html, /2026-12-25/);
+  assert.match(html, /317 inclusive calendar days/);
+  for (const count of ['130,200', '32,500', '11,996', '1,293', '71,700', '17,600', '469', '297', '10.85 : 1'])
+    assert.ok(html.includes('>'+count+'<'), 'missing verified display count: '+count);
+  assert.match(html, /carried-forward/i);
+  assert.match(html, /not globally deduplicated/i);
+  assert.doesNotMatch(html, /132,613|33,749|71,847|17,752|Path A/);
+  assert.ok(html.includes('>50,750<'), 'frozen display must remain');
+});
+
+test('annual normalized rows reconcile both axes without double counting', async () => {
+  const {strictRows, strictTotal, annualTotal, byWindow, byRepository} = await server.ssrLoadModule('/src/data/annual-traffic-2026.ts');
+  assert.equal(strictRows.length, 35);
+  assert.equal(new Set(strictRows.map(row => row[1] + ':' + row[2])).size, 35);
+  assert.equal(byWindow.length, 7);
+  assert.equal(byRepository.length, 5);
+  assert.deepEqual(strictTotal, [71700,17600,469,297]);
+  assert.deepEqual(annualTotal, [130200,32500,11996,1293]);
+  assert.deepEqual(byWindow.at(-1)[1], [7580,2080,32,30]);
+  assert.deepEqual(Object.fromEntries(byRepository)['Axiom-0'], [12400,2980,111,83]);
+  for (const row of strictRows) {
+    assert.equal((Date.parse(row[1]) - Date.parse(row[0])) / 86400000, 13);
+    for (const metric of row.slice(3)) assert.ok(Number.isInteger(metric) && metric >= 0 && (metric < 10 || metric % 10 === 0));
+  }
+});

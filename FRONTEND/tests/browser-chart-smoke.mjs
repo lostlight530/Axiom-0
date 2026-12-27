@@ -82,7 +82,7 @@ try {
     throw new Error('All-repository bars did not paint: ' + JSON.stringify(all));
   const tabs = await evalOnPage(`(() => {
     const tabs=[...document.querySelectorAll('[role="tab"]')];
-    const correct=tabs.length===2 && tabs.every(t=>document.getElementById(t.getAttribute('aria-controls'))?.getAttribute('aria-labelledby')===t.id);
+    const correct=tabs.length===3 && tabs.every(t=>document.getElementById(t.getAttribute('aria-controls'))?.getAttribute('aria-labelledby')===t.id);
     return {correct, selected:tabs.filter(t=>t.tabIndex===0).length, language:document.documentElement.lang};
   })()`);
   if (!tabs.correct || tabs.selected!==1 || tabs.language!=='en') throw new Error('Tab panel linkage or language failed');
@@ -90,6 +90,12 @@ try {
   await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
   await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
   await retry('keyboard selects method panel',async()=>await evalOnPage(`document.activeElement?.textContent?.includes('Method') && document.activeElement?.getAttribute('aria-selected')==='true' && !document.getElementById(document.activeElement.getAttribute('aria-controls')).hidden`));
+  await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'End',code:'End',windowsVirtualKeyCode:35});
+  await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'End',code:'End',windowsVirtualKeyCode:35});
+  await retry('annual tab and separate totals',async()=>await evalOnPage(`(() => {
+    const panel = document.querySelector('[role="tabpanel"]:not([hidden])');
+    return document.activeElement?.textContent?.includes('annual monitoring') && panel?.textContent.includes('130,200') && panel?.textContent.includes('71,700') && !panel?.textContent.includes('50,750') && document.querySelector('h1').textContent.includes('annual monitoring');
+  })()`));
   await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Home',code:'Home',windowsVirtualKeyCode:36});
   await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Home',code:'Home',windowsVirtualKeyCode:36});
   await retry('Home selects traffic panel',async()=>await evalOnPage(`document.activeElement?.getAttribute('aria-selected')==='true' && document.activeElement?.textContent?.includes('traffic')`));
@@ -125,12 +131,23 @@ try {
   }))`);
   if (mobile.length !== 2 || mobile.some(g => g.width <= 0 || g.height <= 0))
     throw new Error('Mobile SVG has zero size: ' + JSON.stringify(mobile));
+  await evalOnPage(`document.querySelector('[role="tab"][aria-controls$="-panel-annual"]').click()`);
+  const annualMobile = await retry('annual mobile table containment', async()=>await evalOnPage(`(() => {
+    const panel = document.querySelector('[role="tabpanel"]:not([hidden])');
+    if (!panel?.textContent.includes('130,200')) return null;
+    const tables = [...panel.querySelectorAll('table')];
+    return {tables:tables.length, bounded:tables.every(t=>t.parentElement.clientWidth<=390 && t.parentElement.scrollWidth>=t.parentElement.clientWidth), width:document.documentElement.scrollWidth};
+  })()`));
+  if (annualMobile.tables!==2 || !annualMobile.bounded || annualMobile.width>391) throw new Error('Annual mobile overflow: '+JSON.stringify(annualMobile));
+  await evalOnPage(`document.querySelector('.language-toggle').click()`);
+  await retry('annual Chinese rendering',async()=>await evalOnPage(`document.documentElement.lang==='zh-CN' && document.querySelector('h1').textContent.includes('年度监测') && !document.querySelector('[role="tabpanel"]:not([hidden])').textContent.includes('。')`));
   if (exceptions.length) throw new Error('Browser JS exceptions: ' + JSON.stringify(exceptions));
   console.log(JSON.stringify({
     outcome: 'BROWSER_CHART_RENDER_PASS',
     defaultComparison: all,
     singleRepository: single,
     mobile390px: mobile,
+    annualMobile,
     runtimeExceptions: exceptions.length,
   }, null, 2));
 } finally {

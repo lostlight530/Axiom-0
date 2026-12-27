@@ -1,6 +1,6 @@
 # Axiom — final traffic snapshot
 
-首页仅保留两个一级区域：**五仓历史流量展示**，以及**统计方法、时间窗口与证据限制**。五仓流量展示封存于 **2026-08-31**，不再追加后续数据。项目窗口 **2026-02-12 → 2026-08-31**，经过 **200 天**，首尾均计 **201 个自然日**。页面排版与术语围绕这两类内容组织；Daily SOP 不受流量封存影响。
+首页保留原有两个一级区域：**五仓历史流量展示**、**统计方法、时间窗口与证据限制**，并新增独立的 **2026 年度监测** 标签页。历史展品封存于 **2026-08-31**，不再追加后续数据。项目窗口 **2026-02-12 → 2026-08-31**，经过 **200 天**，首尾均计 **201 个自然日**。页面排版与术语区分历史展品与独立年度监测；Daily SOP 不受流量封存影响。
 
 ## Calculation contract
 
@@ -30,11 +30,11 @@ The `08/31` chart point covers 08/22–08/31, not a single day. Intervals have v
 
 Repository views are not GitHub Pages visits. C/V does not identify bots, humans, intent or adoption. Zero views yield an undefined C/V (`null`, a chart gap), never a fabricated finite ratio.
 
-The public frontend shows only the final **2026-08-31** traffic snapshot and its methodology. The older Operations tab has been removed from this display, not relabelled as 200-day activity. Its original evidence remains in Git history; the 54 traffic interval records are unchanged. Pages deployment is not Python runtime validation.
+The historical traffic and method panels show only the final **2026-08-31** traffic snapshot and its methodology. The older Operations tab has been removed from this display, not relabelled as 200-day activity. Its original evidence remains in Git history; the 54 traffic interval records are unchanged. Pages deployment is not Python runtime validation.
 
 ## Implementation and verification
 
-[Dashboard.tsx](src/pages/Dashboard.tsx) holds the static display values, and [TrafficCharts.tsx](src/components/TrafficCharts.tsx) draws explicit SVG interval charts and accessible five-repository bars. These charts rely on intrinsic SVG dimensions and rendered count labels, not Recharts `ResponsiveContainer` measurement or `ResizeObserver`. No additional reporting rows or changed calculations are introduced. Historical rows are inherited from main `fdc0f21f8cb3305e2f2322642fce357325b6d490`; final unique counts use the explicitly normalized interval sum. No polling or ingestion service runs in the page.
+[Dashboard.tsx](src/pages/Dashboard.tsx) holds the static display values, and [TrafficCharts.tsx](src/components/TrafficCharts.tsx) draws explicit SVG interval charts and accessible five-repository bars. These charts rely on intrinsic SVG dimensions and rendered count labels, not Recharts `ResponsiveContainer` measurement or `ResizeObserver`. No additional historical reporting rows or changed historical calculations are introduced. Historical rows are inherited from main `fdc0f21f8cb3305e2f2322642fce357325b6d490`; final unique counts use the explicitly normalized interval sum. No polling or ingestion service runs in the page.
 
 From `FRONTEND`, using existing locked dependencies:
 
@@ -46,11 +46,11 @@ npm run preview -- --host 127.0.0.1 --outDir <same-preview-directory>
 
 Pages workflow validation runs the existing production build (`npm ci` followed by `npm run build`, which executes `tsc -b && vite build`). The existing locked-dependency CI additionally executes `node --test tests/final-snapshot.test.mjs`; it now checks the rendered bar representation, explicit SVG geometry and zero-view ratio gaps, in addition to all frozen count assertions. It also runs the built site in a localhost Vite preview and checks actual Chromium DOM geometry after changing repositories at desktop and 390px/mobile widths via `tests/browser-chart-smoke.mjs`; browser JS exceptions and zero-area charts fail the gate. Chinese frontend display text omits the ideographic full stop (`U+3002`); decimal points, URLs and file paths remain unchanged. Default build output is `../docs`; override it during local review to avoid modifying tracked Pages artifacts.
 
-No dependency, lockfile, runtime, workflow or private SOP changes are included. Dependency advisories are separate maintenance work. Do not claim deployment from a local build.
+No dependency, lockfile, runtime or workflow changes are included. Dependency advisories are separate maintenance work. Do not claim deployment from a local build.
 
 ## Freeze and rollback
 
-No later traffic rows or scheduled updater. Corrections to existing errors require review; they do not authorize extending the window. Revert this frontend commit to restore the previous page without affecting the separate Daily evidence PR.
+No later traffic rows appended to the historical exhibit or scheduled updater. Corrections to existing errors require review; they do not authorize extending the window. Revert this frontend commit to restore the previous page without affecting the separate Daily evidence PR.
 
 ## Old/new frontend maintenance and cleanup
 
@@ -62,3 +62,13 @@ No later traffic rows or scheduled updater. Corrections to existing errors requi
 - **Release gate:** lint, Vite production build, frozen SSR regression, visually readable five-repo bars and single-repo SVG/ratio gap, Chinese visible-text punctuation audit, and actual Pages deployment success
 
 This maintenance note records source/artifact and current/historical boundaries. It does not alter the frozen 2026-08-31 reporting window.
+
+## Independent 2026 annual monitoring / 独立年度监测
+
+The annual Path B display is closed at **2026-12-25**, using the project window 2026-02-12 through 2026-12-25 (316 elapsed, 317 inclusive calendar days). It is not an extension of the 54-row 31 Aug exhibit. The retained display baseline as of 21 Aug (48,000 / 12,390 / 11,471 / 941) plus the two carried-forward local aggregate windows (22 Aug–4 Sep and 5–18 Sep) and seven axis-verified strict windows yield **130,200 / 32,500 / 11,996 / 1,293** (clones / unique-cloner observations / repository views / unique-visitor observations). C/V = 10.85 : 1. Early aggregates were not independently reconstructed; no annual per-repository totals are inferred.
+
+年度口径仅展示 Path B 的保守归一化数值，原历史数据与方法保留不变；年度观测截止 2026-12-25，12 月 26–31 日未采集；早期展示基数与两个汇总窗口不等于完整原始逐仓记录
+
+[Annual normalized data](src/data/annual-traffic-2026.ts) retains only 35 normalized repository-window records derived from the maintainer-retained screenshot header ledger, seven non-overlapping 14-day periods from 2026-09-19 to 2026-12-25, reconciled on 2026-12-27. Totals: **71,700 / 17,600 / 469 / 297**. Each metric is floored per repository per window only if >=10; single digits are preserved. Unique observations are sums, not globally distinct people. The underlying private screenshots and raw values are not published; the published derived record is reproducible from the displayed normalized values but not an independent raw-evidence reproduction. No polling, new dependencies or changes to the historical series.
+
+年度页提供七期与五仓的 98 天子集对账，非全年分仓数据；原始截图由维护者留存，年度汇总与历史展品独立，不能用于推断实际用户人数或采用
