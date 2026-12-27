@@ -1,6 +1,6 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   Activity,
@@ -284,6 +284,9 @@ const MethodCard: React.FC<{
 export default function HistoricalTrafficPage() {
   const [lang, setLang] = useState<"en" | "zh">("en");
   const t = translations[lang];
+  useEffect(() => {
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  }, [lang]);
   const [repo, setRepo] = useState<string>("all");
   const [mainTab, setMainTab] = useState<string>("traffic");
   const isAllView = repo === "all";
@@ -340,7 +343,7 @@ export default function HistoricalTrafficPage() {
 
   return (
     <div className="traffic-shell min-h-screen bg-slate-950 p-4 font-sans text-slate-300 selection:bg-cyan-900 selection:text-cyan-50 md:p-8">
-      <div className="mx-auto max-w-[1400px]">
+      <Tabs value={mainTab} onValueChange={setMainTab} className="mx-auto max-w-[1400px]">
         <header className="traffic-header mb-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-400">
@@ -380,21 +383,19 @@ export default function HistoricalTrafficPage() {
             </aside>
           </div>
           <div className="traffic-mode-nav mt-7 border-t border-slate-700/60 pt-5">
-            <Tabs value={mainTab} onValueChange={setMainTab}>
-              <TabsList role="tablist" aria-label="Traffic and methodology sections" className="grid h-auto w-full max-w-[680px] grid-cols-2 rounded-xl border border-slate-700/75 bg-slate-950/70 p-1 font-mono text-xs">
-                <TabsTrigger value="traffic" className="min-h-11 min-w-0 rounded-lg px-2 py-2 text-xs data-[state=active]:bg-slate-800 data-[state=active]:text-cyan-300 sm:px-4">
+              <TabsList role="tablist" aria-label={lang === "en" ? "Traffic and methodology sections" : "流量与方法章节"} className="grid h-auto w-full max-w-[680px] grid-cols-2 rounded-xl border border-slate-700/75 bg-slate-950/70 p-1 font-mono text-xs">
+                <TabsTrigger value="traffic" className="min-h-11 min-w-0 rounded-lg px-2 py-2 text-xs data-[state=active]:bg-slate-800 data-[state=active]:text-cyan-300 text-slate-300 sm:px-4">
                   <Activity className="mr-2 inline-block h-4 w-4 shrink-0" aria-hidden="true" />{t.trafficTab}
                 </TabsTrigger>
-                <TabsTrigger value="method" className="min-h-11 min-w-0 rounded-lg px-2 py-2 text-xs data-[state=active]:bg-slate-800 data-[state=active]:text-purple-300 sm:px-4">
+                <TabsTrigger value="method" className="min-h-11 min-w-0 rounded-lg px-2 py-2 text-xs data-[state=active]:bg-slate-800 data-[state=active]:text-purple-300 text-slate-300 sm:px-4">
                   <BookOpen className="mr-2 inline-block h-4 w-4 shrink-0" aria-hidden="true" />{t.methodTab}
                 </TabsTrigger>
               </TabsList>
-            </Tabs>
           </div>
         </header>
 
-        {mainTab === "traffic" && (
-          <section aria-label={t.trafficTab} className="space-y-6">
+        <main>
+          <TabsContent value="traffic" className="space-y-6">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">
@@ -405,19 +406,19 @@ export default function HistoricalTrafficPage() {
             </div>
 
             <div className="repo-switcher" role="region" aria-label={t.allRepositories}>
-              <Tabs value={repo} onValueChange={setRepo} className="w-max min-w-full">
-                <TabsList role="tablist" aria-label={t.allRepositories} className="flex h-auto min-w-max items-center justify-start gap-1.5 rounded-xl border border-slate-700/70 bg-slate-900/75 p-1.5">
+              <div role="group" aria-label={t.allRepositories} className="flex w-max min-w-full items-center justify-start gap-1.5 rounded-xl border border-slate-700/70 bg-slate-900/75 p-1.5">
                   {repositoryOptions.map((option) => (
-                    <TabsTrigger
+                    <button
+                      type="button"
                       key={option.value}
-                      value={option.value}
-                      className="min-h-10 shrink-0 rounded-lg px-3 py-2 text-xs font-medium data-[state=active]:bg-cyan-500/15 data-[state=active]:text-cyan-200 data-[state=active]:shadow-sm sm:px-4"
+                      aria-pressed={repo === option.value}
+                      onClick={() => setRepo(option.value)}
+                      className="min-h-11 shrink-0 rounded-lg px-3 py-2 text-xs font-medium text-slate-300 aria-pressed:bg-cyan-500/15 aria-pressed:text-cyan-200 aria-pressed:shadow-sm sm:px-4"
                     >
                       {option.label}
-                    </TabsTrigger>
+                    </button>
                   ))}
-                </TabsList>
-              </Tabs>
+              </div>
             </div>
 
 
@@ -520,11 +521,9 @@ export default function HistoricalTrafficPage() {
                 </Card>
               </section>
             )}
-          </section>
-        )}
+          </TabsContent>
 
-        {mainTab === "method" && (
-          <section aria-label={t.methodTab} className="space-y-6">
+          <TabsContent value="method" className="space-y-6">
             <div className="max-w-3xl">
               <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-purple-400">
                 02 / METHOD & EVIDENCE
@@ -546,14 +545,14 @@ export default function HistoricalTrafficPage() {
               <a className="text-cyan-300 underline decoration-cyan-500/40 underline-offset-4 hover:text-cyan-100" href="https://github.com/lostlight530/Axiom-0/blob/main/FRONTEND/README.md" target="_blank" rel="noopener noreferrer">{t.methodSourceLink}</a>
               <a className="text-cyan-300 underline decoration-cyan-500/40 underline-offset-4 hover:text-cyan-100" href="https://github.com/lostlight530/Axiom-0/blob/main/REPRODUCIBILITY.md" target="_blank" rel="noopener noreferrer">{t.reproducibilityLink}</a>
             </div>
-          </section>
-        )}
+          </TabsContent>
+        </main>
 
         <footer className="mt-10 flex flex-col gap-2 border-t border-slate-800 pt-5 pb-3 font-mono text-[10px] tracking-wide text-slate-600 sm:flex-row sm:items-center sm:justify-between">
           <span>2026-02-12 → 2026-08-31</span>
           <span>HISTORICAL TRAFFIC RECORD · FROZEN</span>
         </footer>
-      </div>
+      </Tabs>
     </div>
   );
 }
