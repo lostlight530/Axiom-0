@@ -126,3 +126,9 @@ The current review rechecks the accepted A1 and the relevant source relationship
 ## Acceptance boundary
 
 The numeric additions gate measures the original PR, not research quality. Delivery, service checks, execution validation and scientific acceptance remain separate. Missing evidence remains unknown; unchanged sources are inherited relationships, not repeated experiments.
+
+## Later evidence — 2026-12-28 Asia/Shanghai
+
+The new Plasma manifest separates hook history from compensation: the validation RuntimeError and cancellation-shaped exception both leave a prepare marker, but only the former records an error category. The reported 100 reference executions exclude these controls and cannot establish rollback. The weekly synthesis is not a second execution.
+
+Readback at `e9f28e3633694c41ab7744e00b4f8616ac77a39a`: [#705](https://github.com/lostlight530/Axiom-0/pull/705), [#706](https://github.com/lostlight530/Axiom-0/pull/706). These later deliveries extend the evidence available after the cutoff, not the original register or execution credit. The original ordering remains PARTIAL; no independent rerun is claimed.
