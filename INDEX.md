@@ -310,3 +310,6 @@ The canonical `RESEARCH/daily/` artifacts exist for Nov01–Nov11; entries below
 ## 2026-12-28 Native Daily navigation / 当前索引补充
 
 - [Plasma hook effects and failure history](RESEARCH/daily/2026-12-28-pipeline-manifest.md) — bounded local controls and ordered reference checks, external scientific validation remains PARTIAL
+
+## 2026-12-29 Native Daily navigation / 当前索引补充
+- [Plasma target decisions and transition locking](RESEARCH/daily/2026-12-29-pipeline-manifest.md) — bounded controlled overlap and ordered reference checks; external scientific validation remains PARTIAL
