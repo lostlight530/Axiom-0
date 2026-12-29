@@ -78,4 +78,13 @@ It does not establish semantic truth, safety, or system-level convergence.
 
 `CODE/contracts.py` rejects bool values explicitly despite Python's `bool` subclassing `int`; rejects non-finite and negative values; and requires strictly positive total mass. After normalization, a P-positive/Q-zero support mismatch returns `+∞` without smoothing. The scalar result is clamped to `0.0` if its absolute magnitude is less than `1e-15`, a numerical output convention that must not be converted into exact symbolic equality of input measures.
 
-There is no caller-payload distribution normalization at the T-09 integration point in `run_continuum`; correct validation inside `kl_divergence` does not show that the orchestration path passed the intended external vectors. Document the function and call site as different units of evidence.
+**Historical source note (pre-2026-11-30 repair):** There is no caller-payload distribution normalization at the T-09 integration point in `run_continuum`; correct validation inside `kl_divergence` does not show that the orchestration path passed the intended external vectors. Document the function and call site as different units of evidence.
+
+
+## Representable-domain limit / 可表示数域边界 — 2026-12-30
+
+The validation predicate over each input component does not guarantee representability of all intermediate floating-point operations. At source revision `569c87a4f8e24e60ac0afa4c90a23e08817a11ac`, `math.fsum([1e308, 1e308])` raises an overflow exception even though both components are finite; the normalized first coordinate of `[5e-324, 1e308]` rounds to zero. Support claims therefore refer to the normalized coordinates actually used, not exact real arithmetic on the original weights. The direct KL calculation can also overflow the ratio with positive Q, making infinity an ambiguous numerical observation unless the normalized support is inspected.
+
+Fail-closed here means an exception is not a successful finding; it does not imply that every mathematically valid distribution is supported by the finite-precision implementation or that every failure is one exception class. The present design does not supply arbitrary-precision arithmetic or a rescaled/log-domain implementation. See [METH-002](../METHODOLOGY/METH-002-KL-DIVERGENCE-DEFENSE.md) for the actually observed controls and distinguish a numerical defect or range limit from a data-provenance rejection.
+
+中文：输入逐项有限并不意味着总和、归一化坐标及对数比值的中间数都可表示；极端权重归一化可能下溢至零，正 Q 坐标也可能在比值计算时溢出，因此不能仅凭无穷值判断真实支持集缺失；原始向量、派生向量、异常种类与实际执行版本应分别识别，不能把浮点数域边界升级为普适数学保证

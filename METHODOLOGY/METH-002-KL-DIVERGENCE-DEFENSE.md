@@ -98,6 +98,10 @@ Do not report a valid scalar when:
 
 ## Interpretation boundary
 
+A result of zero can arise from proportional distributions or the implementation's small-result clamp; a finite nonzero value is directional, not a metric distance; and infinity requires checking the represented normalized support separately from floating-point overflow. In mathematical real arithmetic the support rule and finite positive coordinates are distinct from numerical representations of those coordinates. Record the original weights and exact resulting floating-point values before assigning a support-based interpretation.
+
+中文：KL 不满足对称距离定义，零值还受实现的小量截断规则影响，必须先区分数学支持集和浮点归一化后的支持集，再解释零、有限值或无穷，而不是从结果字段反推未知输入
+
 ## Verification boundary
 
 Verification is limited to the retained vectors or named fixture, normalization rule, direction, unit, implementation revision, and numeric result. It does not establish semantic truth, safety, or repository-wide entropy.
@@ -120,3 +124,22 @@ For a future revision-matched fixture, distinguish: (a) proportional vectors wit
 > 映射输入显式提供三项非布尔、有限、非负且总质量为正的权重时，先归一化再送入 T-09 与固定基线比较；省略字段才使用恒等样例；无效参数在流水线执行前拒绝，超阈值触发异常；纯数值函数与集成门禁的证据需分列
 
 **Integration limitation:** `AxiomOrchestrator.run_continuum` does not currently thread a caller-supplied probability vector into T-09; `state.get("distribution", ...)` falls back to its hard-coded identity fixture. Thus even a correct `kl_divergence` calculation inside the core is not evidence that the pipeline checked the caller's intended distribution. This conclusion is from static source inspection, not a claimed new execution.
+
+
+## Revision-matched numerical and gate controls / 固定版本数值与门禁对照 — 2026-12-30
+
+Source: [`CODE/contracts.py`](https://github.com/lostlight530/Axiom-0/blob/569c87a4f8e24e60ac0afa4c90a23e08817a11ac/CODE/contracts.py) and [`CODE/nexus_core.py`](https://github.com/lostlight530/Axiom-0/blob/569c87a4f8e24e60ac0afa4c90a23e08817a11ac/CODE/nexus_core.py). The following synthetic controls were executed on CPython 3.12.16, Linux x86_64, using fetched source blobs loaded in memory on 2026-12-29 UTC (2026-12-30 Asia/Shanghai). These are not Native pipeline receipts or independent third-party verification.
+
+| Call or condition | Observed outcome / 实测 | Interpretation scope / 解释约束 |
+| --- | --- | --- |
+| `normalize_distribution([1e308, 1e308], name="x")` | `OverflowError: intermediate overflow in fsum` | finite individual inputs do not ensure representable aggregate |
+| `normalize_distribution([5e-324, 1e308], name="x")` | `(0.0, 1.0)` | original positive mass can round to normalized zero |
+| `kl_divergence([1,0], [5e-324,1])` | `inf` | ratio overflow despite positive Q at index zero |
+| `kl_divergence([1,0], [1,1])` vs reversed operands | `0.6931471805599453` vs `inf` | directional, normalized probability inputs |
+| `kl_divergence([0.5+1e-10,0.5-1e-10], [0.5,0.5])` | `0.0` | reported zero is not exact vector equality |
+| `AxiomOrchestrator(divergence_limit=math.log(10)).run_continuum({"distribution":[1,0,0]})` (awaited) | `kl_nats = limit = 2.302585092994046`, 10 returned events | equality passes the implemented strict `>` guard |
+| Same explicit distribution with default limit `0.05` | `RuntimeError` | above-limit gate rejects; no successful result returned |
+
+Reproduce the scalar calls from the pinned checkout with `from CODE.contracts import normalize_distribution, kl_divergence`; run the awaited cases with `asyncio.run` and import `math` and `AxiomOrchestrator` from `CODE.nexus_core`. Inspect both normalized vectors when investigating infinity, because the implementation forms the ratio rather than subtracting logarithms. Compare scalar outcomes and exception class independently from wall-clock trace fields. No claim is made for other interpreter versions, exact-real arithmetic, or untested extremely scaled inputs.
+
+中文：表中样例是固定源码与指定解释器上的实测，其中输入总和溢出、坐标下溢和比值溢出属于不同数值问题；相同 KL 阈值只在同一计算结果与严格大于比较下通过，默认配置仍拒绝该偏离向量；此次不把这些局部控制冒充正式周期回执、研究认可或生产验收
