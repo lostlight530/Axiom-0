@@ -43,12 +43,18 @@ Research prose does not silently promote an external idea, historical interpreta
 
 The following six undated/Q1 survey-style reports are retained as point-in-time research artifacts:
 
-- `RPT-2026-Q1-AGENT-ARCHITECTURE.md`
-- `agent-frameworks-evolution.md`
-- `agent-orchestration.md`
-- `compound-ai-systems.md`
-- `llm-inherent-limitations-survey.md`
-- `reflection-and-system2-survey.md`
+| Original research artifact / 历史研究原文 | Current reference owner to consult first / 现行查阅入口 |
+| --- | --- |
+| [Q1 agent architecture](RPT-2026-Q1-AGENT-ARCHITECTURE.md) | [ADR-015](../ADR/ADR-015-REFERENCE-IMPLEMENTATION-BOUNDARY.md) — actual reference scope rather than comparative superiority |
+| [Frameworks evolution](agent-frameworks-evolution.md) | [ADR-008](../ADR/ADR-008-RESEARCH-TO-ADR-DISTILLATION.md) and [ADR-002](../ADR/ADR-002-DAG-IRREVERSIBILITY-ENFORCEMENT.md) — decision distillation and actual linear topology |
+| [Agent orchestration](agent-orchestration.md) | [METH-011](../METHODOLOGY/METH-011-DETERMINISTIC-COLLABORATION-PROTOCOL.md), [ADR-004](../ADR/ADR-004-LIQUID-KNOWLEDGE-SOLIDIFICATION.md) — absent multi-agent coordination and implemented local state transition |
+| [Compound AI systems](compound-ai-systems.md) | [ADR-002](../ADR/ADR-002-DAG-IRREVERSIBILITY-ENFORCEMENT.md), [ADR-011](../ADR/ADR-011-ZERO-TRUST-TOOL-EXECUTION.md) — local event sequence, no external executor |
+| [LLM inherent limitations](llm-inherent-limitations-survey.md) | [ADR-005](../ADR/ADR-005-CONTEXT-INGESTION-AND-CANONICALIZATION.md), [ADR-006](../ADR/ADR-006-MYTHIC-GENERATION-LANE.md) — content identity and documentary hypotheses, not persistent retrieval |
+| [Reflection and System 2](reflection-and-system2-survey.md) | [ADR-012](../ADR/ADR-012-SANDBOX-SELF-DESTRUCTION-PROTOCOL.md), [ADR-013](../ADR/ADR-013-VERIFICATION-AND-CLAIM-SCOPE.md) — unimplemented sandbox and claim-scoped verification, not a theorem prover |
+
+This reading map addresses the known local-mapping dispositions in the dated reconciliation, not the truth of every industry proposition in the original reports. At the [2026-12-30 source baseline](https://github.com/lostlight530/Axiom-0/tree/569c87a4f8e24e60ac0afa4c90a23e08817a11ac), the Stage T-09 explicit three-weight gate is now implemented (see [SPECIFICATION](../SPECIFICATION.md)); that narrow numeric repair does not implement the legacy surveys' broader runtime claims. The current authority map is a reading aid only. No original research report is changed, and no external proposition is newly verified through these links.
+
+中文：六篇历史研究各自保留完整原文，并从当时归纳的本地实现主张转向当前对应权威；读者应先在准确的拥有层确认代码机制或未实现边界，再按原始报告与九月固定调研的证据级别阅读外部主张，不能由现行数值门禁修复反推早期研究已在当时实现
 
 Their original wording is preserved for research-history provenance. Some local Axiom mappings in those reports predate the current reference-implementation boundary and are stronger than current code supports. Their external industry claims also do not contain a complete proposition-level source/version ledger.
 
