@@ -13,7 +13,7 @@
 
 ## 中文对应专业说明 / Chinese technical counterpart
 
-**专业主题 / Subject:** undefined
+**专业主题 / Subject:** 时间位置、执行状态、分支快照可见性与当前证据完整性分别判断；同基线不等于同一观察时点
 
 **Owning English title:** Temporal evidence availability is multi-dimensional
 
@@ -153,3 +153,22 @@ CURRENT_SUCCESSOR_SUCCESS
 ```
 
 This calibration strengthens the existing temporal-evidence decision; it does not create a new runtime capability or rewrite PR `#335`.
+
+
+## Fixed Git object recheck of W40 / W40 固定 Git 对象复核 — 2026-12-30
+
+The [original Weekly PR #335](https://github.com/lostlight530/Axiom-0/pull/335), [Daily PR #336](https://github.com/lostlight530/Axiom-0/pull/336), and [successor Weekly PR #337](https://github.com/lostlight530/Axiom-0/pull/337) were re-read on 2026-12-29 UTC / 2026-12-30 Shanghai. Server-side PR status, actual commit parents, complete recursive trees (`truncated=false`), and the two Weekly texts agree on the following bounded delivery history. Path names are abbreviated in the table: D is `RESEARCH/daily/2026-10-04-pipeline-manifest.md`, W is `RESEARCH/weekly/2026-W40-weekly-manifest.md`.
+
+| Fixed revision / 固定版本 | D blob or absence | W blob or absence |
+| --- | --- | --- |
+| [Original common base](https://github.com/lostlight530/Axiom-0/tree/29f44bb0363a466142af7f9e9cef6870c7585904) | ABSENT | ABSENT |
+| [PR #335 head](https://github.com/lostlight530/Axiom-0/tree/e3eb11158168db3e0c7a93a13f57e963d9538356) | ABSENT | `57b718af660602bc42587ba9750d124b82a7f935` |
+| [PR #336 head](https://github.com/lostlight530/Axiom-0/tree/557666e846f215d211d5c09dbd57761ccf5a2765) | `0890670136f7b90edc2d04501b7005f4c50b54e7` | ABSENT |
+| [PR #336 merge and #337 base](https://github.com/lostlight530/Axiom-0/tree/cbf3afd3e85f3d38a3202fa4b6d63bb9ece3f69f) | `0890670136f7b90edc2d04501b7005f4c50b54e7` | ABSENT |
+| [PR #337 head](https://github.com/lostlight530/Axiom-0/tree/9e53b0c422fd90fd7502765dd8f10fce3a060963) and [merge](https://github.com/lostlight530/Axiom-0/tree/394d2cfd800e5c05a6af0fc1d8826e77d9c5994a) | `0890670136f7b90edc2d04501b7005f4c50b54e7` | `9ec5f90f6c0e75fbd0856f4768758684fe4c857f` |
+
+PR #335 was created 06:15:59 UTC and closed unmerged 08:49:02 UTC. Its REST response nevertheless contains a non-null `merge_commit_sha`; without `merged=true` and an actual merge timestamp, that field must not be treated as a production acceptance receipt. PR #336 merged 08:43:43 UTC; #337 was created 08:49:00 UTC from that verified merge and merged at 08:49:21 UTC. Its commit parent and tree confirm that it can contain the Daily artifact without changing the earlier #335 snapshot.
+
+The #335 Weekly blob explicitly declares the 2026-10-04 Daily not yet available due to schedule order and has six numeric KL values plus `NOT_COMPUTED`. The #337 blob lists seven dates and seven retained fixture values, but explicitly preserves Daily-level `MISSING_DATA` fields. These distinguish path availability from claim/metric validity. The retrospective read did not observe the original producer's live file reads, command execution or external source retrieval; the Git snapshot evidence is direct, while actual original execution beyond the retained record is not independently replayed.
+
+中文：本次从服务端回读原始并列分支、实际合并对象、后继分支及两份周报文本，确认旧快照不包含该日记录、后继快照拥有同一 Daily blob；未合并 PR 即使存在非空 merge_commit_sha 也不能认定已经交付，后继七日文件齐备也不能倒灌旧观察或自动填补原记录内部缺失字段
