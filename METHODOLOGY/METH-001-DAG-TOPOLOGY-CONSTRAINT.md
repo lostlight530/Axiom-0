@@ -85,8 +85,8 @@ It does not establish durable workflow persistence, external-effect idempotency,
 
 ## Source-path counterexample: pipeline order does not imply input-sensitive validation
 
-> The following fixture prediction belongs to the explicitly pinned pre-repair source, not to current wiring. See the current bounded input/transition controls below and [METH-002](METH-002-KL-DIVERGENCE-DEFENSE.md) for numeric-only interpretation.
-> 中文：此处预测只对应修复前固定源码，当前实测样例另列，不能将旧预期直接用作新版本断言
+> The following fixture prediction belongs to the explicitly pinned pre-repair source, not to current wiring. See the current implementation boundary below and [METH-002](METH-002-KL-DIVERGENCE-DEFENSE.md) for numeric-only interpretation.
+> 中文：此处预测只对应修复前固定源码，当前源码和已有测试另列，不能将旧预期直接用作新版本断言
 
 At source revision `555ed4ea5c2a7bec99e86e595147c1c53f1d9086`, `run_continuum` initializes state through `_dehydration_pipeline`, which contains only `canonical_payload` and `input_digest`. T-09 asks for `state.get("distribution", default)` although no earlier stage populates that key. **Stage execution order therefore cannot prove user-supplied distribution validation.** Inspect T-09's input data flow separately from the T-01–T-10 event sequence.
 
@@ -94,39 +94,6 @@ A useful negative fixture is an input mapping with a deliberately non-identity `
 
 `run_id` hashes emitted events containing UTC observation timestamps, so it is a trace identity and not evidence that two identical inputs will receive one fixed identifier. On exceptions the function raises without returning the accumulated `events` list; successful-run topology and failure-path evidence availability are different questions.
 
-
-## Negative controls for mutable state and evidence availability / 可变状态与证据可用性反例 — 2026-12-30
-
-At [the pinned reference source](https://github.com/lostlight530/Axiom-0/blob/569c87a4f8e24e60ac0afa4c90a23e08817a11ac/CODE/nexus_core.py), T-04 can modify the instance's morphing engine before an above-limit T-09 rejection. The event list is local to the call, and the exception does not carry it. To distinguish pre-stage rejection from late-stage failure, observe the provider call count and the same engine before/after each attempt. The following synthetic control was executed on CPython 3.12.16, Linux x86_64, using the exact fetched reference modules in memory (2026-12-29 UTC / 2026-12-30 Shanghai):
-
-```python
-import asyncio
-from CODE.liquid_morphing import SystemMetrics
-from CODE.nexus_core import AxiomOrchestrator
-
-async def compare_cutoffs():
-    calls = []
-    def provider():
-        calls.append(True)
-        return SystemMetrics(cpu_percent=1.0, queue_depth=100)
-    ref = AxiomOrchestrator(metrics_provider=provider)
-    for payload in ({"distribution": [1, 0, 0]}, {"distribution": [0, 0, 0]}):
-        try:
-            await ref.run_continuum(payload)
-        except (RuntimeError, ValueError) as error:
-            print(type(error).__name__, ref.morphing_engine.current_state.name,
-                  len(ref.morphing_engine.history), len(calls))
-
-asyncio.run(compare_cutoffs())
-```
-
-Observed values, with exception type classification from the two caught exceptions:
-
-```text
-RuntimeError LIQUID 1 1
-ValueError LIQUID 1 1
-```
-
-The first call reaches the local morphing transition and later raises `coherence divergence exceeded the configured limit`; the second rejects zero total mass before any new provider call. Both invocations lack a successful returned run object. Because the second call reused the same instance, its LIQUID state is inherited from the first, not evidence of a new T-04 transition. Repeat the experiment on a fresh instance if the research question is initial-state dependence. Neither observation reconstructs the full failure event list or proves durable transaction behavior. The [transition decision](../ADR/ADR-004-LIQUID-KNOWLEDGE-SOLIDIFICATION.md) distinguishes the narrower failure within one hook-controlled transition from the failure of an enclosing call.
-
-中文：固定样例的前置拒绝和后置拒绝均不会返回成功对象，但后置失败前已经存在一次局部状态更新；第二次复用实例观察到的是前一次留下的局部态，不是新执行证据；分析时需记录实例是否复用、调用前后状态、指标回调次数和异常类型，无法取回的全过程事件仍保持不可用
+## Current implementation and existing verification / 现行实现核验
+In [nexus_core.py](../CODE/nexus_core.py), invalid explicit weights fail in the preprocessing stage; T-04 precedes the T-09 gate. The [existing integration tests](../tests/test_nexus.py) cover invalid input before metrics calls and divergent-input rejection. A failure at the later gate does not return the accumulated event list or reverse an earlier instance-local morphing transition; full failure history and affected state require separate observation.
+中文：已有测试验证早期和后期拒绝，不证明整体回滚或能从异常恢复全过程事件

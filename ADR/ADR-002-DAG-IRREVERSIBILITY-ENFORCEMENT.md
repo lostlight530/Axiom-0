@@ -90,11 +90,6 @@ In `CODE/nexus_core.py` the next stage is reached by iterating over the fixed `s
 
 The returned `run_id` hashes the event records including `observed_at` timestamps. It identifies a serialized single-run trace rather than a stable idempotency key, and provides no exactly-once or compensation guarantee. T-09 also currently uses its fallback distribution, so stage completion is not evidence of testing arbitrary input distribution values.
 
-
 ## Failure is not a transaction rollback / 失败不等于整体事务回滚 — 2026-12-30
-
-The orchestration object owns an `AxiomMorphingEngine` that outlives one call of `run_continuum`. A valid payload with an above-limit vector can therefore reach T-04, change that object's local state, and fail later at T-09. In contrast, invalid explicit weights are rejected in `_dehydration_pipeline` before the metrics provider is called. These are different execution cutoffs.
-
-The [revision-matched controls in METH-001](../METHODOLOGY/METH-001-DAG-TOPOLOGY-CONSTRAINT.md) actually observed a retained LIQUID state and one transition history entry after a T-09 rejection, followed by no additional provider call or transition when the next payload had zero total mass. This rejects any interpretation that lack of a successful returned run implies no earlier local state mutation. It establishes no external effect or durable rollback and does not assign a successful run identifier to the failed invocation.
-
-中文：单次调用失败与该对象未改变是两种不同事实；保留同一编排器实例时，第四阶段已经提交的局部状态不会因第九阶段拒绝而自动恢复，输入早期拒绝则不会产生新的指标调用；失败路径的调用证据与成功结果的阶段列表必须分别记录
+The [reference orchestrator](../CODE/nexus_core.py) retains its morphing-engine object, performs its T-04 transition before T-09, and does not undo that transition when T-09 raises. The [existing integration tests](../tests/test_nexus.py) separately check ordered completion, divergent-input rejection and invalid-input rejection before the metrics callback; they do not establish an enclosing transaction rollback or complete failed-run trace.
+中文：先后执行的阶段并不构成整体事务；编排对象的局部状态与最终返回结果分开核验

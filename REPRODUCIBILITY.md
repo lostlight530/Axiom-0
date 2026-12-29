@@ -84,7 +84,7 @@ The separately exposed `calculate_kl_divergence(p, q)` delegates to the real `kl
 | `test_100.sh` | The exact fixed-fixture assertions exercised by the script | Universal determinism, scheduler execution or distributed convergence |
 | Separate scanners | Their own inputs, exit codes and declared output contracts | A completed native A2/A3/A4 pipeline by mere invocation of another check |
 
-The KL row above describes the historical fallback claim boundary; the repaired explicit-vector case is read under the current specification. For failed-run comparison, preserve whether the instance was fresh or reused and compare before/after state, metrics-provider calls, history length and exception type, rather than inventing an absent run result. See [METH-001](METHODOLOGY/METH-001-DAG-TOPOLOGY-CONSTRAINT.md) for an executed distinction between early input rejection and late gate failure.
+The KL row above describes the historical fallback claim boundary; the repaired explicit-vector case is read under the current specification. For failed-run comparison, preserve whether the instance was fresh or reused and compare before/after state, metrics-provider calls, history length and exception type, rather than inventing an absent run result. See [METH-001](METHODOLOGY/METH-001-DAG-TOPOLOGY-CONSTRAINT.md) for the existing integration-test and source distinction between early input rejection and late gate failure.
 
 For a meaningful replay comparison, pin the code commit, interpreter, fixture bytes, configuration and actual command; compare invariant fields separately from timestamp-bearing events; record the command's exit code and any observed mismatch. Do not merge local `unittest`, scanner evidence and Native Plasma stages into one PASS label.
 

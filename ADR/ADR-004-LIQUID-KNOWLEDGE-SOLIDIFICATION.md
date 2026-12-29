@@ -52,7 +52,7 @@ Implemented properties:
 - `evaluate_morph()` applies explicit local thresholds and weights
 - `shift()` serializes transition commit using `asyncio.Lock`
 - optional `prepare` and `validate` hooks run before state commit
-- a hook raising an ordinary `Exception` leaves the local state uncommitted and records the exception type; cancellation is a separate failure path and does not necessarily record `error_type`
+- a hook raising an ordinary `Exception` prevents the engine's own target state assignment and records the exception type; cancellation is a separate failure path and does not necessarily record `error_type`
 - transition history records source/target state, timing, success, and error type
 
 The state names are operational labels only.
@@ -85,20 +85,6 @@ Embedding systems own real readiness checks, external state persistence, resourc
 
 These are static code-path claims. A runtime behavior change or side-effectful hook should be evaluated independently; no new test is implied by this amendment.
 
-
-## Cancellation and callback effects / 取消与回调副作用 — 2026-12-30
-
-At [the inspected implementation](https://github.com/lostlight530/Axiom-0/blob/569c87a4f8e24e60ac0afa4c90a23e08817a11ac/CODE/liquid_morphing.py), the `try/except Exception/finally` in `shift` separates local state assignment from caller hook behavior. A prepared external or caller-side effect is not undone by failed validation. In CPython 3.12.16, `asyncio.CancelledError` does not match the `Exception` handler; the record is still appended in `finally` after a cancellation within a hook, with `success=False` and no `error_type` field. Cancellation before entry to the lock/attempt is not covered by that record. A missing `error_type` must not be read as a successful transition.
-
-Executed synthetic local controls at this source version (2026-12-29 UTC / 2026-12-30 Shanghai):
-
-| Fixture / 样例 | Actual local observation / 实测 |
-| --- | --- |
-| prepare appends target to a caller-owned list; validate raises `ValueError` | state remains `SOLID`, history contains `success=False` and `error_type=ValueError`, external-to-engine list still holds `["GAS"]` |
-| async validate raises `asyncio.CancelledError` | state remains `SOLID`, history has `success=False`, start/end timestamps, no `error_type` |
-| simultaneous high entropy and high load | `PLASMA` selected, entropy branch has precedence |
-| same-state shift request after transition to `PLASMA` | `False`, prior history length unchanged |
-
-These controls used source modules loaded in memory, not an external resource controller, network request or durable effect system. The cancellation fixture explicitly raises the exception inside a hook; it is not a measurement of scheduling latency or task-cancellation races. No production rollback, lock fairness, or hook compensation guarantee follows.
-
-中文：取消样例只在校验回调内部显式触发取消异常，成功字段为假但异常类型字段缺失；普通校验失败也只保证引擎自己的状态未提交，不会撤回调用方在准备回调中已经写入的列表；同态请求没有新历史项，故调用次数与状态变化历史条数不可混算
+## Callback and exception scope / 回调和异常边界
+The [shift implementation](../CODE/liquid_morphing.py) assigns local state only after both hooks return and records ordinary exceptions; cancellation outside that handler is not guaranteed to populate `error_type`. The [existing morphing tests](../tests/test_morphing.py) verify a successful transition and preservation of SOLID after the tested failed validation. Their assertions cover local state and recorded success, not rollback of effects already produced by a hook.
+中文：现有测试只验证引擎局部状态及成功字段，不能据此断言回调外部副作用已经补偿或取消过程具备完整历史
