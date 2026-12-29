@@ -14,6 +14,8 @@ Not archived here:
 
 - [`legacy-index/PATCH_INDEX.md`](legacy-index/PATCH_INDEX.md) — preserved byte-for-byte as a historical root-level INDEX patch proposal; it is **not** a second current index, a maintenance run, or an execution receipt. Its original relative links were written for the root path and may not resolve in the archived copy; use [the pinned original root file](https://github.com/lostlight530/Axiom-0/blob/e7adc0a92559945079379733cb8b33fff5c996fb/PATCH_INDEX.md) for location-correct historical navigation. Current authority belongs to [`INDEX.md`](../INDEX.md).
 
+- [Research and Maintenance History Index / 科研与维护历史索引](RESEARCH_MAINTENANCE_HISTORY_INDEX.md) — February–November 2026 navigation / 2026年2月至11月导航
+
 ## Archive classes
 
 1. `01-corrections-and-errata/` — dated corrections to prior interpretations or evidence identity
