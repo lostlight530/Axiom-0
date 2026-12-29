@@ -81,3 +81,11 @@ This ADR does not describe general context ingestion, retrieval, memory, or docu
 The repository has two distinct hashes with different objects: `input_digest = stable_digest(raw_input)` and orchestration `run_id = stable_digest({"input": input_payload, "events": events})`. The latter includes wall-clock `observed_at` fields in event records, so repeating the same raw input can preserve `input_digest` while changing `run_id`. Neither digest authenticates the producer or validates the truth of an input.
 
 This distinction matters when comparing duplicate payloads, traces and claimed deterministic behavior. Equal canonical input identity is not equal execution history, and matching serialized content does not license record deletion or evidence promotion.
+
+## Raw input versus normalized numerical representation — 2026-12-30 evidence
+
+The current reference pipeline computes the identity of the canonical raw JSON before deriving normalized weights. Normalization is a many-to-one projection: positive scale can change the raw payload while preserving the probability vector. The [December 30 native control](../RESEARCH/daily/2026-12-30-pipeline-manifest.md) actually compared [1,2,7] with [10,20,70] at the fixed implementation revision: both normalized to (0.1, 0.2, 0.7), both produced KL=0 nats and ten completed reference events, but their input digests differed. A separate 100-run family preserved the same tested KL value across distinct raw input digests. This is an executed bounded witness for the distinction, not a theorem of floating-point invariance at arbitrary scales or evidence of production behavior.
+
+For comparison records, retain the input digest, normalized weights, normalization/code revision and KL units independently. Equality of derived weights or KL supports only that numerical surface; it does not establish equality of the original input, authority, event trace or execution identity. This addition supplies a current source-linked counterexample without altering the original accepted serialization decision.
+
+中文技术边界：规范化概率向量是原始权重的派生投影，两个原始请求可以具有相同概率分布与 KL，却保留不同输入摘要；实际采集时分别记录原始摘要、规范化值、算法版本和 KL 单位，不能把派生数值相等升级为请求身份、运行身份或授权相同
