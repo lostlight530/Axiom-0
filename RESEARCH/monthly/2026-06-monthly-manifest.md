@@ -45,6 +45,8 @@
 | --- | --- |
 | None | None |
 
+> **Retrospective coverage correction — 2026-12-29:** The original “None” row does not establish complete weekly coverage. The June 21 delivery [PR #100](https://github.com/lostlight530/Axiom-0/pull/100), merged at [`5ee9db23eaddf4829d84ee0c1b8f9022828d32fe`](https://github.com/lostlight530/Axiom-0/commit/5ee9db23eaddf4829d84ee0c1b8f9022828d32fe), actually added `RESEARCH/weekly/2026-W22-weekly-manifest.md`, labelled W22 and listing May 21–27 hypothesis dates. No commit at the expected W25 path was identified in the inspected pre-December history. W25 original delivery remains `NOT_IDENTIFIED`; neither the W22-labelled artifact nor the current review is a reconstructed W25 run. The original monthly status and body are preserved.
+
 ### Monthly Core Macro Narrative
 
 * CN: 外部代理架构试图介入系统必须通过强确定性证明约束否则将引发结构坍塌
