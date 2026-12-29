@@ -6754,3 +6754,16 @@ NATIVE_MODIFICATION_NOTE: append monthly A6 owner only; no original Jules A1–A
 - New final hypothesis, stable scientific claim, code/ADR, or external operational effect: NONE
 - Prior month-to-date blocks remain historically OPEN at their dated checkpoint; this 2026-11-01 final append does not erase them
 - Protected code, ADR, SPECIFICATION, indices, schedules, historical Daily and Weekly: UNMODIFIED
+
+## Retrospective delivery identity reconciliation — 2026-12-29
+
+The October evidence record is retained as written. A document-path count is not a count of independent deliveries. The original Daily for October 22 is separately evidenced by [PR #406](https://github.com/lostlight530/Axiom-0/pull/406); no separately identified October 22 independent A1 or A2 delivery was found in the inspected merged-PR history. Its material is included as the N−1 input in October 23 A1 [PR #408](https://github.com/lostlight530/Axiom-0/pull/408) and A2 [PR #409](https://github.com/lostlight530/Axiom-0/pull/409); those remain October 23 deliveries.
+
+| Logical date | Independent delivery | Actual merged identity | Retained owning surface |
+| --- | --- | --- | --- |
+| 2026-10-29 | A1 [PR #438](https://github.com/lostlight530/Axiom-0/pull/438) | [`7ca40c60ee7082155509fd9ae6db1b24a13fd949`](https://github.com/lostlight530/Axiom-0/commit/7ca40c60ee7082155509fd9ae6db1b24a13fd949) | This monthly file, in-place |
+| 2026-10-29 | A2 [PR #439](https://github.com/lostlight530/Axiom-0/pull/439) | [`d0fd7034d8e2ea7c364311199770a022335300c6`](https://github.com/lostlight530/Axiom-0/commit/d0fd7034d8e2ea7c364311199770a022335300c6) | This monthly file, in-place |
+| 2026-10-30 | A1 [PR #442](https://github.com/lostlight530/Axiom-0/pull/442) | [`6d7beaeb53c75bc0990bfb39bd6102e7bc8adcf5`](https://github.com/lostlight530/Axiom-0/commit/6d7beaeb53c75bc0990bfb39bd6102e7bc8adcf5) | `historical-audits/2026-10/2026-10-30-a1-plasma-original-review.md` |
+| 2026-10-30 | A2 [PR #443](https://github.com/lostlight530/Axiom-0/pull/443) | [`a270c415ac6cf78088ec1e0fa09922ea091ae4d0`](https://github.com/lostlight530/Axiom-0/commit/a270c415ac6cf78088ec1e0fa09922ea091ae4d0) | This monthly file, in-place |
+
+The November 1 [successor retention reconciliation](https://github.com/lostlight530/Axiom-0/blob/26bb64d546ecf4f38299009d92d54b0ee59992a2/historical-audits/01-corrections-and-errata/2026-11-01--a2-successor-retention-and-acceptance--reconciliation.md), including the cleanup recorded in [PR #452](https://github.com/lostlight530/Axiom-0/pull/452), concerns the October 31 original A2 period; it adds no November A2 delivery. This later cross-check establishes documentary delivery identity only, not a replay, new independent observation, or acceptance of historical scientific claims.
