@@ -77,18 +77,5 @@ The digest is **not** a durable run identifier. In `CODE/nexus_core.py`, `run_id
 
 An implementation change to serialization rules, float behavior, or trace fields changes identity meaning and requires explicit version comparison; matching hashes from different normalization contracts cannot be assumed comparable.
 
-
-## Projection controls / 序列化投影对照 — 2026-12-30
-
-The exact [contracts.py](https://github.com/lostlight530/Axiom-0/blob/569c87a4f8e24e60ac0afa4c90a23e08817a11ac/CODE/contracts.py) blob was loaded in memory and the following synthetic calls executed on CPython 3.12.16, Linux x86_64 (2026-12-29 UTC / 2026-12-30 Shanghai). The paired examples intentionally include Python-only representations to expose the contract's domain, not to expand the set of accepted data schemas.
-
-| Input comparison / 对照输入 | Canonical result / 实测序列化结果 | Consequence / 含义 |
-| --- | --- | --- |
-| `{"d": (1, 2)}` vs `{"d": [1, 2]}` | both `{"d":[1,2]}`; their repository digests compared equal | tuple/list Python identity is not preserved |
-| `{1: 1}` vs `{"1": 1}` | both `{"1":1}` | a Python integer key may be projected to a JSON string key |
-| `{"a": 1}`, `{"a": 1.0}`, `{"a": True}` | `{"a":1}`, `{"a":1.0}`, `{"a":true}` | JSON textual representations here differ despite Python numeric equality conventions |
-| `{1: "a", "1": "b"}` | `TypeError` from mixed-key sorting | encoder is not a universal Python-object normalizer |
-
-To reproduce: import `canonical_json` and `stable_digest` from `CODE.contracts` at the specified revision, serialize the paired objects and compare the strings before comparing their digests. Capture the exception from the mixed-key call. A test of equality after this projection is not a test that original Python objects were identical; a cryptographic collision investigation would instead require different canonical bytes with the same digest, which was not observed here.
-
-中文：四组固定样例显示相等摘要可能来自相同规范字节的投影，而不是哈希碰撞；相等或不同序列化只对应实际字符串比较，无法重新获得原对象类型、来源权属或删除授权；对于严格 JSON 数据，先声明允许的键和容器类型，再执行本方法
+The [existing canonicalization regression](../tests/test_contracts.py) checks fixed string-key ordering and matching digest for the same content. The encoder is a JSON projection, not a reversible representation of every Python type; retain original data/schema when type identity is material.
+现有测试覆盖规范排序和内容摘要，不证明原始 Python 对象可逆或严格模式已经校验

@@ -74,11 +74,5 @@ A matching SHA-256 digest under the same canonicalization contract supports exac
 
 The repository does not maintain a digest-to-record index or execute a deletion/merge policy. Any future deduplication claim needs an explicit identity tuple (record ID, content digest, serialization version, provenance), a collision-handling assumption and a retained before/after decision record. The current digest function supplies only one input to such a design, not the design itself.
 
-
-## Record-level decision example / 记录级判断示例
-
-The actually executed projection controls in [METH-006](METH-006-POST-PROCESSING-AND-DEHYDRATION.md) demonstrate that distinct Python representations can produce the same canonical JSON bytes. This is not a collision between different byte strings. A repository evidence comparison must first name the identity domain that is intended to persist: the serialized record, the original typed object, or the provenance-bound event. Only the serialized record is addressed by the current digest.
-
-For example, two separately observed records can share `{"d":[1,2]}` but have different input type, observation time or upstream identity. If their provided canonical bytes match, a storage system could identify content reuse while retaining distinct provenance records; the present reference has no such storage mechanism, and no deletion follows from the example.
-
-中文：即使规范字节完全一致，也只支持内容表示相同；若待保留的是源对象类型、观察时点或带上游身份的证据事件，必须维持独立记录身份，不以摘要相同自动消除来源关系
+The content digest in [contracts.py](../CODE/contracts.py) hashes canonical UTF-8 JSON, not source identity, observation time or deletion authority. A deduplication claim must name the serialized content scope; no persistent deduplication engine is implemented by this function.
+内容摘要不能替代来源事件或删除授权
