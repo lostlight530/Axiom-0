@@ -84,7 +84,7 @@ Axiom contains no global entropy monitor, no cognitive-state estimator, and no m
 
 ## Current data-flow implication (2026-11-15)
 
-> **Revision boundary:** This dated observation describes the pre-repair source; the current explicit-vector contract is defined above and in [METH-002's current executable controls](../METHODOLOGY/METH-002-KL-DIVERGENCE-DEFENSE.md). Neither fixed-identity nor explicit-vector results prove semantic coherence.
+> **Revision boundary:** This dated observation describes the pre-repair source; the current explicit-vector contract is defined above and in [METH-002's current source and existing-test boundary](../METHODOLOGY/METH-002-KL-DIVERGENCE-DEFENSE.md). Neither fixed-identity nor explicit-vector results prove semantic coherence.
 > 中文：下述段落只属于修复前观测时点，现行显式向量及旧回退样例应分别核验，不修改原观察
 
 The independent `kl_divergence` function is a meaningful numeric measurement, but the current `run_continuum` T-09 path does not propagate `input_payload["distribution"]` to the state it checks. That branch reads a fixed fallback and evaluates an identity pair. A T-09 success cannot be used to claim measured entropy or coherence of an arbitrary supplied input. `SystemMetrics.entropy_level` remains a distinct caller-supplied heuristic scalar.

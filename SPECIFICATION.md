@@ -141,7 +141,7 @@ A digest establishes content identity under this serialization contract, not sem
 - `OverflowError` can propagate from conversion or `math.fsum`; this is distinct from the documented malformed-input `TypeError` and `ValueError`
 - the orchestration gate rejects only `divergence > divergence_limit`, not equality at the same computed value
 
-See [ADR-003](ADR/ADR-003-ALGEBRAIC-POLLUTION-REJECTION.md) for the numerical design boundary and [METH-002](METHODOLOGY/METH-002-KL-DIVERGENCE-DEFENSE.md) for explicit, revision-bound floating-point and T-09 control examples.
+See [ADR-003](ADR/ADR-003-ALGEBRAIC-POLLUTION-REJECTION.md) for the numerical design boundary and [METH-002](METHODOLOGY/METH-002-KL-DIVERGENCE-DEFENSE.md) for the source and existing verification entry points.
 
 A recorded `D_KL = 0.0` is evidence only for the exact recorded vectors/fixture and function revision.
 
