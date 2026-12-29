@@ -55,11 +55,11 @@ Deterministic serialization is narrower than semantic normalization. Earlier tra
 
 ## Consequences
 
-Equivalent mapping order produces stable serialized bytes while semantically different scalar content remains distinct.
+Permuting key insertion order within the supported string-key JSON object domain, without changing values, produces stable serialized bytes. The human-interpreted meaning of scalars is not a property established by serialization; the current Python encoder also projects some distinct Python container/key representations onto the same JSON text.
 
 ## Evidence boundary
 
-A stable digest establishes content identity under this exact canonicalization contract.
+A stable digest supports canonical-content identity under this exact canonicalization contract and the SHA-256 collision-resistance assumption; compare canonical bytes directly when they are available and exact equality is material. It is not an injective encoding of all Python objects.
 
 It does not establish:
 
@@ -89,3 +89,10 @@ The current reference pipeline computes the identity of the canonical raw JSON b
 For comparison records, retain the input digest, normalized weights, normalization/code revision and KL units independently. Equality of derived weights or KL supports only that numerical surface; it does not establish equality of the original input, authority, event trace or execution identity. This addition supplies a current source-linked counterexample without altering the original accepted serialization decision.
 
 中文技术边界：规范化概率向量是原始权重的派生投影，两个原始请求可以具有相同概率分布与 KL，却保留不同输入摘要；实际采集时分别记录原始摘要、规范化值、算法版本和 KL 单位，不能把派生数值相等升级为请求身份、运行身份或授权相同
+
+
+## JSON projection versus Python object identity / JSON 投影与 Python 对象身份 — 2026-12-30
+
+`canonical_json` delegates to Python's `json.dumps` rather than a schema-enforcing general-purpose Python encoder. For ordinary JSON objects, require string keys and explicitly declared JSON types before using digests as comparison evidence. A Python tuple and list can serialize identically; a single integer key and its string spelling can yield the same JSON object key, while a mapping containing both kinds of key may fail under sorting. The reference function does not enforce a caller's record schema or reversible Python type encoding. These are observed projection limits, not SHA-256 collisions. [METH-006](../METHODOLOGY/METH-006-POST-PROCESSING-AND-DEHYDRATION.md) contains the executed source-bound examples.
+
+中文：摘要相等并不意味着两个 Python 原始对象的类型与键完全相同，序列化投影可能合并不同表示；真正需要类型可逆或严格字符串键合同的上层应先验证原始输入模式，不能把摘要机制本身视为模式约束或授权检查

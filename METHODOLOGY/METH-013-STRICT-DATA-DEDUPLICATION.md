@@ -50,7 +50,7 @@ Use deterministic canonical bytes/digests to identify exact content under the re
 
 1. Canonicalize the value with `canonical_json()`.
 2. Compute the repository digest when content-addressed identity is required.
-3. Treat matching digests as exact canonical-content identity under the same serialization contract.
+3. Treat matching digests as an indicator of exact canonical-content identity under the same serialization contract and collision-resistance assumption; compare canonical bytes when retained and materially necessary.
 4. Preserve provenance/record identity separately when two distinct records happen to have identical content.
 5. Do not auto-delete or merge records based on semantic similarity; no such semantic deduplication mechanism is implemented.
 
@@ -73,3 +73,12 @@ A matching SHA-256 digest under the same canonicalization contract supports exac
 `stable_digest` is SHA-256 over `canonical_json` output, not a record-level primary key or a source-signature check. Two separately authored records with identical canonical JSON produce the same digest without proving common authorship or permission to consolidate them; a record's mutable metadata may also change its digest even when a reader considers the proposition unchanged.
 
 The repository does not maintain a digest-to-record index or execute a deletion/merge policy. Any future deduplication claim needs an explicit identity tuple (record ID, content digest, serialization version, provenance), a collision-handling assumption and a retained before/after decision record. The current digest function supplies only one input to such a design, not the design itself.
+
+
+## Record-level decision example / 记录级判断示例
+
+The actually executed projection controls in [METH-006](METH-006-POST-PROCESSING-AND-DEHYDRATION.md) demonstrate that distinct Python representations can produce the same canonical JSON bytes. This is not a collision between different byte strings. A repository evidence comparison must first name the identity domain that is intended to persist: the serialized record, the original typed object, or the provenance-bound event. Only the serialized record is addressed by the current digest.
+
+For example, two separately observed records can share `{"d":[1,2]}` but have different input type, observation time or upstream identity. If their provided canonical bytes match, a storage system could identify content reuse while retaining distinct provenance records; the present reference has no such storage mechanism, and no deletion follows from the example.
+
+中文：即使规范字节完全一致，也只支持内容表示相同；若待保留的是源对象类型、观察时点或带上游身份的证据事件，必须维持独立记录身份，不以摘要相同自动消除来源关系
