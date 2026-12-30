@@ -13,7 +13,7 @@
 
 ## 中文对应专业说明 / Chinese technical counterpart
 
-**专业主题 / Subject:** undefined
+**专业主题 / Subject:** 仓库知识按事实拥有者与可复核证据分层；研究资料、架构决策、方法、实现及展示各自约束对应命题
 
 **Owning English title:** Repository knowledge stratification follows the actual repository surfaces
 
@@ -23,7 +23,7 @@
 | --- | --- |
 | Context | 背景 |
 | Decision | 决策 |
-| Cross-layer rule | 与本文件主题相关的证据或方法部分 |
+| Cross-layer rule | 跨层主张的有效证据桥接 |
 | Consequences | 后果 |
 | Evidence boundary | 证据边界 |
 
@@ -89,6 +89,10 @@ Examples:
 - historical research -> current interpretation: may require explicit reconciliation rather than silent rewriting
 
 No layer inherits authority merely because another layer links to it.
+
+The six historical surveys are discoverable through the [research reading map](../RESEARCH/README.md#legacy-survey-set), together with their dated reconciliation. Their local mappings are compared with exact owners, not promoted by being linked: a claimed orchestration primitive belongs to the code and ADR-002; a collaboration-runtime proposal belongs to METH-011's non-implementation boundary; content identity belongs to ADR-005 and `CODE/contracts.py`, not a persistent memory subsystem. Conversely, merely observing those functions in the current source cannot settle external historical product or research claims.
+
+中文：同一篇研究文本可包含当前源码主张、旧设计假设与外部研究描述，须逐项查阅其实际权威；例如本文明确将参考序列、协作运行时边界与内容身份分别交给不同拥有者，不能把一条历史链接同时当作三类证据
 
 ## Consequences
 
