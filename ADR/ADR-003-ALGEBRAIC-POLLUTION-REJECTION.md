@@ -78,4 +78,8 @@ It does not establish semantic truth, safety, or system-level convergence.
 
 `CODE/contracts.py` rejects bool values explicitly despite Python's `bool` subclassing `int`; rejects non-finite and negative values; and requires strictly positive total mass. After normalization, a P-positive/Q-zero support mismatch returns `+∞` without smoothing. The scalar result is clamped to `0.0` if its absolute magnitude is less than `1e-15`, a numerical output convention that must not be converted into exact symbolic equality of input measures.
 
-There is no caller-payload distribution normalization at the T-09 integration point in `run_continuum`; correct validation inside `kl_divergence` does not show that the orchestration path passed the intended external vectors. Document the function and call site as different units of evidence.
+**Historical source note (pre-2026-11-30 repair):** There is no caller-payload distribution normalization at the T-09 integration point in `run_continuum`; correct validation inside `kl_divergence` does not show that the orchestration path passed the intended external vectors. Document the function and call site as different units of evidence.
+
+## Representable-domain limit / 可表示数域边界 — 2026-12-30
+The owner is [`CODE/contracts.py`](../CODE/contracts.py): normalization converts individual weights to float, totals them with `math.fsum`, and divides by the total; KL evaluates `math.log(left / right)`. Its validity predicates do not guarantee representability of intermediate totals, normalized support or the ratio. An infinity result alone is not a certificate of original-input support mismatch. Preserve the actual normalized vectors and exception type when interpreting a numerical result.
+中文：计算域与原始输入域分别记录；现行实现不是任意精度计算，不能仅凭无穷值倒推原始支持集缺失

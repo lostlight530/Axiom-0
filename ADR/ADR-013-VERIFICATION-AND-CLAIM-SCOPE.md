@@ -120,6 +120,9 @@ A checker definition in the repository is not an executed checker result. When e
 
 ## Cross-function verification non-equivalence
 
+> The source example below concerns the pre-2026-11-30 path. Current source and distinct integration tests establish explicit-vector propagation within the repaired narrow contract, while the numerical scanner still checks its own cases only. The [current METH-002 source and test boundary](../METHODOLOGY/METH-002-KL-DIVERGENCE-DEFENSE.md) distinguish these surfaces without backdating the older inspection.
+> 中文：修复后的集成测试已与纯函数扫描分别定位，下述旧数据流仍保留为历史观察而非现况
+
 At the inspected source revision, the named `scan_kl_divergence.py` fixtures exercise `CODE/contracts.py` directly. Passing those fixtures would not prove that `AxiomOrchestrator.run_continuum` receives a caller-selected KL vector at T-09: `_dehydration_pipeline` does not put that vector in the mutable state, and T-09 uses a fixed fallback. The only safe bridge is a **separate integration fixture** that exercises the orchestration API with explicit distributions and records the resulting T-09 computation.
 
 Similarly, `scan_consistency.py` checks file membership and required headings; it cannot detect this data-flow defect in a method or specification. This distinction is derived from code inspection, not a fresh invocation of either scanner.

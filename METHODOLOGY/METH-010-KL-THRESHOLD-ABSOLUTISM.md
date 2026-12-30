@@ -86,6 +86,9 @@ Thresholds classify under their declared rule. They do not independently validat
 
 ## Threshold precedence and unreachable caller-distribution gate
 
+> Historical source-path discussion: item 1 below records the pre-repair fallback path. In the current implementation omission alone retains that fixture; explicit validated weights can change the scalar. Equality to the computed limit passes; exceeding it raises. See [METH-002](METH-002-KL-DIVERGENCE-DEFENSE.md) for the current implementation and existing rejection test boundary. Items 2 and 3 remain separate heuristic surfaces.
+> 中文：第 1 项保留修复前记录，当前显式合法权重可改变数值，等于门限通过、超限抛出异常；第 2、3 项始终是独立启发式指标
+
 Current source has three separate thresholds with different units and decision owners:
 
 1. `AxiomOrchestrator.divergence_limit` defaults to `0.05` **nats** and is compared against T-09's scalar with `>`. In the current orchestration data path, T-09 compares the same default vector to itself because the state has no caller-populated `distribution` key. Consequently the threshold does not currently enforce a policy on the caller's probability data.

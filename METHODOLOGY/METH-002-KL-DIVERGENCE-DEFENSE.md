@@ -98,6 +98,10 @@ Do not report a valid scalar when:
 
 ## Interpretation boundary
 
+A result of zero can arise from proportional distributions or the implementation's small-result clamp; a finite nonzero value is directional, not a metric distance; and infinity requires checking the represented normalized support separately from floating-point overflow. In mathematical real arithmetic the support rule and finite positive coordinates are distinct from numerical representations of those coordinates. Record the original weights and exact resulting floating-point values before assigning a support-based interpretation.
+
+中文：KL 不满足对称距离定义，零值还受实现的小量截断规则影响，必须先区分数学支持集和浮点归一化后的支持集，再解释零、有限值或无穷，而不是从结果字段反推未知输入
+
 ## Verification boundary
 
 Verification is limited to the retained vectors or named fixture, normalization rule, direction, unit, implementation revision, and numeric result. It does not establish semantic truth, safety, or repository-wide entropy.
@@ -119,4 +123,8 @@ For a future revision-matched fixture, distinguish: (a) proportional vectors wit
 > **Current numerical contract / 现行数值契约：** An explicit mapping `distribution` now supplies three numeric weights (non-boolean, finite, non-negative, positive mass); normalization occurs before T-09, which compares the resulting vector with the fixed `[0.1, 0.2, 0.7]` baseline. Omission retains the identity fixture. A malformed explicit vector is rejected before the pipeline runs, while a divergence exceeding the configured limit raises `RuntimeError`; the pure function and integrated gate remain separate evidence surfaces. This is not semantic coherence or safety validation
 > 映射输入显式提供三项非布尔、有限、非负且总质量为正的权重时，先归一化再送入 T-09 与固定基线比较；省略字段才使用恒等样例；无效参数在流水线执行前拒绝，超阈值触发异常；纯数值函数与集成门禁的证据需分列
 
-**Integration limitation:** `AxiomOrchestrator.run_continuum` does not currently thread a caller-supplied probability vector into T-09; `state.get("distribution", ...)` falls back to its hard-coded identity fixture. Thus even a correct `kl_divergence` calculation inside the core is not evidence that the pipeline checked the caller's intended distribution. This conclusion is from static source inspection, not a claimed new execution.
+**Historical integration limitation (before the explicit-vector repair):** `AxiomOrchestrator.run_continuum` did not thread a caller-supplied probability vector into T-09; `state.get("distribution", ...)` falls back to its hard-coded identity fixture. Thus even a correct `kl_divergence` calculation inside the core is not evidence that the pipeline checked the caller's intended distribution. This conclusion is from static source inspection, not a claimed new execution.
+
+## Current executable verification / 当前可执行核验
+The existing [contract tests](../tests/test_contracts.py) check identity, infinite support mismatch, invalid weights and unequal lengths; [orchestration tests](../tests/test_nexus.py) separately check explicit distribution propagation, above-limit rejection and malformed input before metrics invocation. The strict greater-than comparison is implemented in [nexus_core.py](../CODE/nexus_core.py); these tests do not by themselves establish an arbitrary-precision numerical contract.
+中文：现有测试分别覆盖纯函数与调用入口，严格大于门禁由源码确定，不将测试覆盖扩展到未声明的数值域或语义安全
