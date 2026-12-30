@@ -126,6 +126,8 @@ Current path presence does not prove earlier snapshot availability or original e
 
 A later correction changes current interpretation, not historical chronology.
 
+The 2026-12-30 forward documentary recheck of the W40 branch sequence is recorded in [ADR-016](ADR/ADR-016-TEMPORAL-EVIDENCE-AVAILABILITY.md). It pins the six observed commits and old/new manifest blobs, separately checks PR merge status, and preserves the original Weekly `NOT_COMPUTED` state. This is a later exact-object reconciliation, not a replacement of this August baseline or an independent rerun of the original workflow.
+
 ### 2026-11-13 reading clarification / 2026-11-13 阅读校准（非基线重写）
 
 中文：本文件保存原始 2026 年证据基线、扫描器演进和当时已知的执行缺口，较晚的 GitHub Release、GPT Native 阶段产物和 `main` 不应被倒灌回原观察日期；2026-11-10 新发行的实际 tag 可单独在发布政策核对，但其 GitHub 发布不是对 8 月、9 月固定输入检验的重放，也不赋予外部来源可信度

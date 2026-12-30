@@ -178,8 +178,12 @@ LATER_WEEKLY_SUCCESSOR = INPUT_VISIBLE_ON_POST_DAILY_MAIN
 
 Neither state erases the other. This procedure is documentary reconciliation; it does not replay the original task or manufacture missing execution.
 
+The [fixed-object recheck in ADR-016](../ADR/ADR-016-TEMPORAL-EVIDENCE-AVAILABILITY.md) provides a concrete procedure refinement: retrieve PR state plus creation/merge times, resolve HEAD and base commit and parent identities, inspect non-truncated recursive trees, then read each relevant blob at its own commit. A non-null `merge_commit_sha` on an unmerged PR is not sufficient delivery evidence; verify `merged` and `merged_at` independently and distinguish body claims from blob fields. When successor and original differ, preserve both original and successor content identities. The W40 readback checked six commits and the two Weekly bodies, not original task execution.
+
+中文：核对时应逐个定位 PR 状态、创建及合并时间、头提交和基线父对象、完整 Git Tree 与相关 blob；无合并状态和时间的非空字段不能证明交付，文字摘要也不能覆盖固定文件内缺失值，保留旧分支与后继分支各自身份
+
 ## Code-claim reconciliation example unrelated to cadence
 
-For any historical statement that T-09 validated arbitrary caller input, preserve the dated statement and inspect `CODE/nexus_core.py` at the revision actually observed then. The currently inspected revision `555ed4ea5c2a7bec99e86e595147c1c53f1d9086` routes T-09 through the fixed fallback because `state["distribution"]` is not assigned. This **current source fact** does not establish the same data flow for an uninspected earlier commit.
+For any historical statement that T-09 validated arbitrary caller input, preserve the dated statement and inspect `CODE/nexus_core.py` at the revision actually observed then. The historically inspected revision `555ed4ea5c2a7bec99e86e595147c1c53f1d9086` routes T-09 through the fixed fallback because `state["distribution"]` is not assigned. This **revision-specific source fact** does not establish the same data flow for an uninspected earlier commit or the repaired later one. See [PR #585](https://github.com/lostlight530/Axiom-0/pull/585) for the later explicit-vector repair; the older claim still needs evidence from its own observed revision.
 
 A legitimate current reconciliation should separately record the older source revision (if recoverable), the exact claim, the present source counterexample, and whether any historical execution trace exists. If the earlier revision is unavailable, mark past behavior `UNRESOLVED`; do not backfill a new test or assert the old claim was false at its original cutoff.
