@@ -60,7 +60,7 @@ Passing evidence does not establish performance, security, or correctness outsid
 
 ## Current reference-run replay calibration — 2026-11-15
 
-This section describes the source currently on merged `main` at the inspection cut. It is a forward interpretation of the reference implementation, **not** a restatement of an August execution result or a new scanner run.
+This section describes the source on merged `main` at the historical inspection cut, not today's implementation. It is a forward interpretation of the reference implementation, **not** a restatement of an August execution result or a new scanner run.
 
 ### Historical T-09 data-path inspection
 
@@ -68,7 +68,7 @@ The source inspection below describes the pre-repair path. Current mapping input
 
 In `CODE/nexus_core.py`, `AxiomOrchestrator._dehydration_pipeline(raw_input)` returns `canonical_payload` and `input_digest`. It does **not** insert a `distribution` field into the returned state. The T-09 branch then obtains `state.get("distribution", [0.1, 0.2, 0.7])`, compares it with `[0.1, 0.2, 0.7]`, and records the resulting KL value.
 
-Consequently, the currently composed ten-stage `run_continuum(input_payload)` path does not demonstrate that arbitrary caller-supplied distributions are checked at T-09. A passing run can establish that the **fixed identity fixture** passed this comparison; it is not evidence of input-sensitive divergence gating for caller data. This applies even if the original input object contains a key named `distribution`.
+Consequently, the then-composed ten-stage `run_continuum(input_payload)` path does not demonstrate that arbitrary caller-supplied distributions are checked at T-09. A passing run can establish that the **fixed identity fixture** passed this comparison; it is not evidence of input-sensitive divergence gating for caller data. This applies even if the original input object contains a key named `distribution`.
 
 The separately exposed `calculate_kl_divergence(p, q)` delegates to the real `kl_divergence` implementation for explicit vectors. Evidence from that direct path, the named `scan_kl_divergence.py` fixture cases, and the composed T-09 path must be attributed separately. An intended future input-aware T-09 contract would require an explicit implementation change and regression coverage, not documentary promotion.
 
@@ -77,11 +77,14 @@ The separately exposed `calculate_kl_divergence(p, q)` delegates to the real `kl
 | Surface | What can be compared | What cannot be inferred |
 | --- | --- | --- |
 | `canonical_payload` and `input_digest` | Canonical serialization and digest for a specified input | Input authority, semantic validity, external effects |
-| `state.coherence.kl_nats` | T-09 reference fixture comparison under a named source revision | Arbitrary input-sensitive KL enforcement |
+| `state.coherence.kl_nats` | Historical fallback fixture or current explicit vector comparison, distinguished by source revision and input | Semantic coherence, arbitrary-payload validity or authorization |
+| Instance-local `morphing_engine.current_state` and `history` | Before/after transition observations on the same orchestrator object | Complete failed-run events, durable state or proof of external compensation |
 | `events` | Node sequence, per-node status and the recorded observation values | Byte-identical events across reruns |
 | `run_id` | Identity of the returned event-bearing object | A stable input-only run key, because events include `observed_at` timestamps |
 | `test_100.sh` | The exact fixed-fixture assertions exercised by the script | Universal determinism, scheduler execution or distributed convergence |
 | Separate scanners | Their own inputs, exit codes and declared output contracts | A completed native A2/A3/A4 pipeline by mere invocation of another check |
+
+The historical fallback and current explicit-vector paths are separate comparison cases. The current [orchestration tests](tests/test_nexus.py) explicitly assert a nonzero value for `[1, 0, 0]` at a permissive limit, rejection through `RuntimeError` at the default limit, and no metrics-provider calls for the tested invalid distributions. `test_run_has_ten_ordered_events` checks the ten node names, morph state and existence of limitations, not timestamp or run-ID equality. For failed-run comparison, preserve whether the instance was fresh or reused and compare before/after state, metrics-provider calls, history length and exception type, rather than inventing an absent run result. See [METH-001](METHODOLOGY/METH-001-DAG-TOPOLOGY-CONSTRAINT.md) for the existing integration-test and source distinction between early input rejection and late gate failure.
 
 For a meaningful replay comparison, pin the code commit, interpreter, fixture bytes, configuration and actual command; compare invariant fields separately from timestamp-bearing events; record the command's exit code and any observed mismatch. Do not merge local `unittest`, scanner evidence and Native Plasma stages into one PASS label.
 

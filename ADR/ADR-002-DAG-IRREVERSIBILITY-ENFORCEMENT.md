@@ -83,6 +83,13 @@ The reference core does not implement external side-effect idempotency or compen
 
 ## Current pipeline identity and failure surface (2026-11-15)
 
+> The final fallback observation in this dated section predates the explicit-vector repair. The non-returned event-list and trace-identity limitations still apply under the current path.
+> 中文：此处旧回退向量描述属于修复前版本，未返回失败事件列表与运行身份边界仍须独立核验
+
 In `CODE/nexus_core.py` the next stage is reached by iterating over the fixed `self.nodes` tuple; this is **linear control flow**, not a graph scheduler with edges or durable checkpoints. At T-09 a configured KL limit may raise `RuntimeError`; the accumulated event list is then not returned by `run_continuum`. A caller needs separate exception/instrumentation evidence to reconstruct incomplete execution.
 
 The returned `run_id` hashes the event records including `observed_at` timestamps. It identifies a serialized single-run trace rather than a stable idempotency key, and provides no exactly-once or compensation guarantee. T-09 also currently uses its fallback distribution, so stage completion is not evidence of testing arbitrary input distribution values.
+
+## Failure is not a transaction rollback / 失败不等于整体事务回滚 — 2026-12-30
+The [reference orchestrator](../CODE/nexus_core.py) retains its morphing-engine object, performs its T-04 transition before T-09, and does not undo that transition when T-09 raises. The [existing integration tests](../tests/test_nexus.py) separately check ordered completion, divergent-input rejection and invalid-input rejection before the metrics callback; they do not establish an enclosing transaction rollback or complete failed-run trace.
+中文：先后执行的阶段并不构成整体事务；编排对象的局部状态与最终返回结果分开核验

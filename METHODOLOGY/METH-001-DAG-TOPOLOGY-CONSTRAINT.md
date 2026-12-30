@@ -85,8 +85,15 @@ It does not establish durable workflow persistence, external-effect idempotency,
 
 ## Source-path counterexample: pipeline order does not imply input-sensitive validation
 
+> The following fixture prediction belongs to the explicitly pinned pre-repair source, not to current wiring. See the current implementation boundary below and [METH-002](METH-002-KL-DIVERGENCE-DEFENSE.md) for numeric-only interpretation.
+> 中文：此处预测只对应修复前固定源码，当前源码和已有测试另列，不能将旧预期直接用作新版本断言
+
 At source revision `555ed4ea5c2a7bec99e86e595147c1c53f1d9086`, `run_continuum` initializes state through `_dehydration_pipeline`, which contains only `canonical_payload` and `input_digest`. T-09 asks for `state.get("distribution", default)` although no earlier stage populates that key. **Stage execution order therefore cannot prove user-supplied distribution validation.** Inspect T-09's input data flow separately from the T-01–T-10 event sequence.
 
 A useful negative fixture is an input mapping with a deliberately non-identity `distribution` alongside a control mapping without that field. The expected **source-derived hypothesis** is that both orchestration paths use the same default T-09 comparison; the independent `kl_divergence` function would differ for the explicitly supplied non-identity pair. Do not report this as an executed fixture unless a revision-matched run is retained.
 
 `run_id` hashes emitted events containing UTC observation timestamps, so it is a trace identity and not evidence that two identical inputs will receive one fixed identifier. On exceptions the function raises without returning the accumulated `events` list; successful-run topology and failure-path evidence availability are different questions.
+
+## Current implementation and existing verification / 现行实现核验
+In [nexus_core.py](../CODE/nexus_core.py), invalid explicit weights fail in the preprocessing stage; T-04 precedes the T-09 gate. The [existing integration tests](../tests/test_nexus.py) cover invalid input before metrics calls and divergent-input rejection. A failure at the later gate does not return the accumulated event list or reverse an earlier instance-local morphing transition; full failure history and affected state require separate observation.
+中文：已有测试验证早期和后期拒绝，不证明整体回滚或能从异常恢复全过程事件
