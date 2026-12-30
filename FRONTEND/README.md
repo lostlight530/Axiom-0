@@ -1,10 +1,10 @@
 # Axiom — final traffic snapshot
 
-首页保留原有两个一级区域：**五仓历史流量展示**、**统计方法、时间窗口与证据限制**，并新增独立的 **2026 年度监测** 标签页。历史展品封存于 **2026-08-31**，不再追加后续数据。项目窗口 **2026-02-12 → 2026-08-31**，经过 **200 天**，首尾均计 **201 个自然日**。页面排版与术语区分历史展品与独立年度监测；Daily SOP 不受流量封存影响。
+首页保留原有两个一级区域：**五仓历史流量展示**、**统计方法、时间窗口与证据限制**，并新增独立的 **2026 年度监测** 标签页；历史展品封存于 **2026-08-31**，不再追加后续数据；项目窗口 **2026-02-12 → 2026-08-31**，经过 **200 天**，首尾均计 **201 个自然日**；页面排版与术语区分历史展品与独立年度监测；Daily SOP 不受流量封存影响
 
 ## Calculation contract
 
-**按不超过两周的统计区间汇总，各仓汇总后，再将 ≥10 的计数向下取整到十位，个位数保留。** clones、uniques、views 使用同一规则；不逐日取整，也不对五仓合计再取整。
+**按不超过两周的统计区间汇总，各仓汇总后，再将 ≥10 的计数向下取整到十位，个位数保留**；clones、uniques、views 使用同一规则；不逐日取整，也不对五仓合计再取整
 
 Sum each reporting interval (up to two weeks) per repository before rounding; floor counts ≥10 to tens and preserve single digits. Never round each day. Existing historical rows through 08/21 remain unchanged. Unique-count accumulation is not a count of globally distinct people.
 

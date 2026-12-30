@@ -5,50 +5,56 @@
 > **English**: The root INDEX is the current navigation; historical PATCH_INDEX is a retired proposal, not a competing live index. This note calibrates current reading only; it neither rewrites historical facts nor claims a new verification run
 
 
-> **[CN]:** Axiom-0 知识体系索引；所有文档严格遵守零熵认知协议 (ZECP) 与不可逆的数学级枷锁；
-> **[EN]:** Axiom-0 Knowledge System Index. All documents strictly adhere to the Zero-Entropy Cognitive Protocol (ZECP) and irreversible mathematical shackles.
+> **[CN]:** Axiom-0 当前知识与科研导航，索引不能替代具体工程规范、源代码、历史观测或独立验证
+> **[EN]:** Current Axiom-0 knowledge and research navigation; the addressed specification, implementation and dated evidence own their respective claims.
 
-## 0. 提示与自动化 / Prompt and Automation
+## 0. 自动化数据合同 / Automation Data Contract
 - [AUTOMATION/sample-schedule.yml](./AUTOMATION/sample-schedule.yml) - 禁用的示例调度 / Disabled sample schedule
 
-## 1. 核心协议 / Core Protocol
-- [README.md](./README.md) - 纯粹的数学边界与工业级降维价值 / Pure Mathematical Boundary & Industrial-Grade Dimensionality Reduction
-- [SPECIFICATION.md](./SPECIFICATION.md) - ZECP 拓扑约束与代数级防御规范 / ZECP Topological Constraints & Algebraic Defense Spec
+## 1. 核心说明 / Core Documentation
+- [README.md](./README.md) - 参考实现范围与运行限制 / Reference implementation scope and limits
+- [SPECIFICATION.md](./SPECIFICATION.md) - 现行工程契约 / Current engineering contract
 
 ## 2. 方法论 / Methodology
-- [METH-001](./METHODOLOGY/METH-001-DAG-TOPOLOGY-CONSTRAINT.md) - 不可逆 10 节点认知棘轮 / Irreversible 10-Node Cognitive Ratchet
-- [METH-002](./METHODOLOGY/METH-002-KL-DIVERGENCE-DEFENSE.md) - 代数级物理枷锁 / Algebraic Physical Shackles
-- [METH-003](./METHODOLOGY/METH-003-ADR-DISTILLATION-PROTOCOL.md) - 液态知识的绝对固化 / Absolute Solidification of Liquid Knowledge
+- [METH-001](./METHODOLOGY/METH-001-DAG-TOPOLOGY-CONSTRAINT.md) - 十阶段有序参考流程 / Ordered ten-stage reference flow
+- [METH-002](./METHODOLOGY/METH-002-KL-DIVERGENCE-DEFENSE.md) - KL 数值测量与输入边界 / KL measurement and input boundaries
+- [METH-003](./METHODOLOGY/METH-003-ADR-DISTILLATION-PROTOCOL.md) - 从有界证据归纳架构决策 / Evidence-to-decision distillation
 - [METH-004](./METHODOLOGY/METH-004-MYTHIC-ARCHITECTURE-GENERATION.md) - 神话架构生成 / Mythic Architecture Generation
 - [METH-005](./METHODOLOGY/METH-005-REALITY-ANCHOR-AND-MYTHIC-AMPLIFICATION.md) - 现实锚点与神话增压 / Reality Anchor and Mythic Amplification
 - [METH-006](./METHODOLOGY/METH-006-POST-PROCESSING-AND-DEHYDRATION.md) - 后处理与脱水链 / Post-processing and dehydration chain
-- [METH-007](./METHODOLOGY/METH-007-COGNITIVE-FIREWALL-AND-ORGANIC-ISOLATION.md) - 认知防火墙与有机隔离 / Cognitive Firewall and Organic Isolation
+- [METH-007](./METHODOLOGY/METH-007-COGNITIVE-FIREWALL-AND-ORGANIC-ISOLATION.md) - 隔离与工具控制的未实现边界 / Unimplemented isolation and tool control boundaries
 - [METH-008](./METHODOLOGY/METH-008-SYNTHETIC-CONTENT-EXCLUSION-BOUNDARY.md) - 合成内容排斥边界 / Synthetic Content Exclusion Boundary
 - [METH-009](./METHODOLOGY/METH-009-TEMPORAL-ENTROPY-ANCHORING.md) - 时间熵锚定法 / Temporal Entropy Anchoring
-- [METH-010](./METHODOLOGY/METH-010-KL-THRESHOLD-ABSOLUTISM.md) - KL散度阈值绝对主义 / KL Divergence Threshold Absolutism
-- [METH-011](./METHODOLOGY/METH-011-DETERMINISTIC-COLLABORATION-PROTOCOL.md) - 确定性协作协议 / Deterministic Collaboration Protocol
-- [METH-012](./METHODOLOGY/METH-012-ZERO-TRUST-RESOURCE-ALLOCATION.md) - 零信任资源分配 / Zero Trust Resource Allocation
-- [METH-013](./METHODOLOGY/METH-013-STRICT-DATA-DEDUPLICATION.md) - 严格数据去重协议 / Strict Data Deduplication Protocol
-- [METH-014](./METHODOLOGY/METH-014-GROUNDEDNESS-RULE.md) - 事实可寻址性规则 / Fact Addressability Rule (Groundedness)
+- [METH-010](./METHODOLOGY/METH-010-KL-THRESHOLD-ABSOLUTISM.md) - KL 与状态适配阈值的作用范围 / Scope of KL and adaptation thresholds
+- [METH-011](./METHODOLOGY/METH-011-DETERMINISTIC-COLLABORATION-PROTOCOL.md) - 多 Agent 协作的声明与未实现边界 / Multi-agent collaboration claim boundary
+- [METH-012](./METHODOLOGY/METH-012-ZERO-TRUST-RESOURCE-ALLOCATION.md) - 观测指标与资源控制的区分 / Observed metrics versus resource control
+- [METH-013](./METHODOLOGY/METH-013-STRICT-DATA-DEDUPLICATION.md) - 规范内容身份与去重限制 / Canonical content identity and deduplication limits
+- [METH-014](./METHODOLOGY/METH-014-GROUNDEDNESS-RULE.md) - 事实依据与实现主张核对 / Source and implementation claim grounding
+- [METH-015](./METHODOLOGY/METH-015-HISTORICAL-EVIDENCE-RECONCILIATION.md) - 历史证据与分支可见性协调 / Historical evidence and branch-visibility reconciliation
 
 ## 3. 极简架构决策记录 / Minimalist Architectural Decision Records (ADR)
-- [ADR-001](./ADR/ADR-001-ZERO-ENTROPY-COGNITIVE-PROTOCOL.md) - ZECP 基石法则 / ZECP Foundation
-- [ADR-002](./ADR/ADR-002-DAG-IRREVERSIBILITY-ENFORCEMENT.md) - DAG 单向熔断法则 / DAG One-Way Meltdown
-- [ADR-003](./ADR/ADR-003-ALGEBRAIC-POLLUTION-REJECTION.md) - KL 散度硬防御 / KL Divergence Hard Defense
-- [ADR-004](./ADR/ADR-004-LIQUID-KNOWLEDGE-SOLIDIFICATION.md) - 知识物理固化 / Knowledge Physical Solidification
+- [ADR-001](./ADR/ADR-001-ZERO-ENTROPY-COGNITIVE-PROTOCOL.md) - 测量与参考实现范围 / Measurement and reference scope
+- [ADR-002](./ADR/ADR-002-DAG-IRREVERSIBILITY-ENFORCEMENT.md) - 单次有序参考流程 / Ordered single-run reference sequence
+- [ADR-003](./ADR/ADR-003-ALGEBRAIC-POLLUTION-REJECTION.md) - 数值输入与 KL 门禁 / Numeric input and KL gate
+- [ADR-004](./ADR/ADR-004-LIQUID-KNOWLEDGE-SOLIDIFICATION.md) - 局部状态适配与串行提交 / Local state adaptation and serialized commit
 - [ADR-005](./ADR/ADR-005-CONTEXT-INGESTION-AND-CANONICALIZATION.md) - 上下文摄取和规范化 / Context Ingestion and Canonicalization
 - [ADR-006](./ADR/ADR-006-MYTHIC-GENERATION-LANE.md) - 神话生成通道 / Mythic Generation Lane
 - [ADR-007](./ADR/ADR-007-HUMAN-AI-POSTPROCESSING-BOUNDARY.md) - 人机后处理边界 / Human-AI Postprocessing Boundary
 - [ADR-008](./ADR/ADR-008-RESEARCH-TO-ADR-DISTILLATION.md) - 研究到决策蒸馏 / Research to ADR Distillation
 - [ADR-009](./ADR/ADR-009-EVIDENCE-STATUS-LABELING.md) - 证据状态刚性标记 / Evidence Status Labeling
 - [ADR-010](./ADR/ADR-010-INDEX-SYNCHRONIZATION-AND-NAV-CONTRACT.md) - 索引同步与导航契约 / Index Synchronization and Nav Contract
-- [ADR-011](./ADR/ADR-011-ZERO-TRUST-TOOL-EXECUTION.md) - 零信任工具执行法则 / Zero-Trust Tool Execution Law
-- [ADR-012](./ADR/ADR-012-SANDBOX-SELF-DESTRUCTION-PROTOCOL.md) - 沙箱自毁协议 / Sandbox Self-Destruction Protocol
+- [ADR-011](./ADR/ADR-011-ZERO-TRUST-TOOL-EXECUTION.md) - 工具执行的调用方边界 / Caller-owned tool execution boundary
+- [ADR-012](./ADR/ADR-012-SANDBOX-SELF-DESTRUCTION-PROTOCOL.md) - 沙箱生命周期非能力边界 / Sandbox lifecycle non-capability boundary
 - [ADR-013](./ADR/ADR-013-VERIFICATION-AND-CLAIM-SCOPE.md) - 验证与声明边界 / Verification and Claim Scope
-- [ADR-014](./ADR/ADR-014-REPO-KNOWLEDGE-STRATIFICATION.md) - 仓库知识分层法则 / Repository Knowledge Stratification Law
-- [ADR-015](./ADR/ADR-015-REFERENCE-IMPLEMENTATION-BOUNDARY.md) - 参考实现边界法则 / Reference Implementation Boundary Law
+- [ADR-014](./ADR/ADR-014-REPO-KNOWLEDGE-STRATIFICATION.md) - 仓库知识分层 / Repository knowledge authority layers
+- [ADR-015](./ADR/ADR-015-REFERENCE-IMPLEMENTATION-BOUNDARY.md) - 参考实现边界 / Reference implementation boundary
+- [ADR-016](./ADR/ADR-016-TEMPORAL-EVIDENCE-AVAILABILITY.md) - 时间、分支与证据可用性 / Temporal evidence and branch availability
 
 ## 4. 研究资产 / Research Assets
+
+[研究导航 / Research guide](RESEARCH/README.md) · [Daily](RESEARCH/daily/) · [Weekly](RESEARCH/weekly/) · [Monthly](RESEARCH/monthly/) · [独立历史审计 / Independent historical audits](historical-audits/INDEX.md)
+
+The individual links below are retained navigation entries, not a complete file ledger. At the December 30 path-only inventory there are 213 pipeline Daily files, 30 Weekly manifests and six Monthly manifests in their canonical directories; direct links here need not enumerate every retained file. A manifest or prior index status is not an independent rerun or acceptance receipt. No December A6 final is inferred.
 - [2026-06-11 Pipeline Manifest](RESEARCH/daily/2026-06-11-pipeline-manifest.md)
 - [2026-06-10 Pipeline Manifest](RESEARCH/daily/2026-06-10-pipeline-manifest.md)
 - [2026-06-09 Pipeline Manifest](RESEARCH/daily/2026-06-09-pipeline-manifest.md)
@@ -62,8 +68,7 @@
 - [2026-06-01 Pipeline Manifest](RESEARCH/daily/2026-06-01-pipeline-manifest.md)
 
 ## 5. 参考实现 / Reference Implementation
-- 位于 `CODE/` 目录，呈现绝对的 DAG 物理作业机制；
-- Located in `CODE/`, presenting absolute DAG physical operational mechanics.
+- [CODE](CODE/) 中的 [AxiomOrchestrator](CODE/nexus_core.py) 实现 T-01 → T-10 单进程有序参考流程，非通用 DAG 调度器 / Single-process ordered reference flow, not a generalized DAG scheduler.
 - [2026-W23 Weekly Manifest](RESEARCH/weekly/2026-W23-weekly-manifest.md)
 - [2026-06 Monthly Manifest](RESEARCH/monthly/2026-06-monthly-manifest.md)
 - [2026-06-07 Pipeline Manifest](RESEARCH/daily/2026-06-07-pipeline-manifest.md)
@@ -241,7 +246,7 @@ The canonical `RESEARCH/daily/` artifacts exist for Nov01–Nov11; entries below
 - [2026-11-10 Plasma Daily](RESEARCH/daily/2026-11-10-pipeline-manifest.md) — verified Nov10 separate GitHub-hosted pinned-source formal gates (bounded)
 - [2026-11-11 Plasma Daily](RESEARCH/daily/2026-11-11-pipeline-manifest.md) — new authorized same-day native supplement; [actual A2→A4 and 34-test run](https://github.com/lostlight530/Axiom-0/actions/runs/43021692273), fixed input only
 - Original 2026-11-11 independent A2 #496 observed this Native path absent at its earlier source cut; later Native delivery does not rewrite that observation
-- November A6 remains NOT_DUE; W45 CLOSED, W46 OPEN. Index presence does not mean universal native correctness or independent Human Review
+- At the November 11 source cutoff, November A6 remained NOT_DUE; W45 CLOSED, W46 OPEN. Index presence does not mean universal native correctness or independent Human Review
 
 
 ## 2026-12-11 Native Daily navigation
