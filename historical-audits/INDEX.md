@@ -8,7 +8,8 @@ Not archived here:
 - Plasma Jules Daily A1-A4, Weekly A5, or Monthly A6 task artifacts/manifests
 - active governance contracts, ADRs, Methodologies, indexes, schemas, checkers, or workflows
 - current external-maintenance procedure/templates
-- the current maintenance entry point `RESEARCH/monthly/2026-09-13-full-sop-reconciliation.md`
+
+The current maintenance authority is [GOVERNANCE/MAINTENANCE.md](../GOVERNANCE/MAINTENANCE.md). September 1–13 maintenance was a dated record, not a present control-plane contract; its original `RESEARCH/monthly/2026-09-13-full-sop-reconciliation.md` path was archived on September 15 (see relocation map)
 
 ## Legacy index proposal (not an independent audit)
 
@@ -30,18 +31,23 @@ Not archived here:
 | --- | --- | --- |
 | July-August Jules execution/content correction | `01-corrections-and-errata/2026-09-07--july-august-content--correction.md` | `RESEARCH/monthly/2026-09-07-jules-july-august-content-correction.md` |
 | ADR/Methodology semantic audit | `02-document-audits/2026-08-28--canonical-documents--document-audit.md` | `GOVERNANCE/2026-08-28-DOCUMENT-AUDIT.md` |
-| August through-23 stage audit | `03-stage-and-period-audits/2026-08-23--august-through-23--stage-audit.md` | `RESEARCH/monthly/2026-08-through-23-stage-audit.md` |
-| August through-27 stage audit | `03-stage-and-period-audits/2026-08-27--august-through-27--stage-audit.md` | `RESEARCH/monthly/2026-08-through-27-stage-audit.md` |
-| August through-30 stage audit | `03-stage-and-period-audits/2026-08-30--august-through-30--stage-audit.md` | `RESEARCH/monthly/2026-08-through-30-stage-audit.md` |
+| August through-23 stage audit | [Archived through-23](03-stage-and-period-audits/2026-08-23--august-through-23--stage-audit.md) | `RESEARCH/monthly/2026-08-through-23-stage-audit.md` |
+| August through-27 stage audit | [Archived through-27](03-stage-and-period-audits/2026-08-27--august-through-27--stage-audit.md) | `RESEARCH/monthly/2026-08-through-27-stage-audit.md` |
+| August through-30 stage audit | [Archived through-30](03-stage-and-period-audits/2026-08-30--august-through-30--stage-audit.md) | `RESEARCH/monthly/2026-08-through-30-stage-audit.md` |
 | W33 evidence reconciliation | `04-evidence-and-closure-ledgers/2026-W33--plasma-evidence--reconciliation.md` | `RESEARCH/weekly/2026-W33-evidence-reconciliation.md` |
 | August final natural-month reconciliation | `04-evidence-and-closure-ledgers/2026-08-31--august--closure-reconciliation.md` | `RESEARCH/monthly/2026-08-final-stage-audit.md` |
 | Cross-period Jules cadence reconciliation | `05-maintenance-and-reconciliation/2026-09-06--jules-cadence--reconciliation.md` | `RESEARCH/monthly/2026-09-06-jules-cadence-reconciliation.md` |
 | Jules content/provenance contract reconciliation | `05-maintenance-and-reconciliation/2026-09-06--jules-content-contract--reconciliation.md` | `RESEARCH/monthly/2026-09-06-jules-content-contract-reconciliation.md` |
 | September ten-day successor reconciliation | `05-maintenance-and-reconciliation/2026-09-10--sep-01-10--cadence-reconciliation.md` | `RESEARCH/monthly/2026-09-10-ten-day-cadence-reconciliation.md` |
+| September 1–13 maintenance reconciliation | [Archived original](05-maintenance-and-reconciliation/2026-09-13--sep-01-13--maintenance-reconciliation.md) | [Previous path, unchanged blob 93f2d150](https://github.com/lostlight530/Axiom-0/blob/c0883bb2fc8a66ec84c7546c77af21ea4c6e0405/RESEARCH/monthly/2026-09-13-full-sop-reconciliation.md) |
 | October 28 SOP minimal acceptance audit | `03-stage-and-period-audits/2026-10-28-sop-minimal-acceptance-audit.md` | `historical-audits/2026-10/2026-10-28-sop-minimal-acceptance-audit.md` |
 | November 8–9 Plasma A1/A2 source adjudication | `05-maintenance-and-reconciliation/2026-11-10-strict-nov08-nov09-plasma-a1a2-source-adjudication.md` | `historical-audits/2026-11/2026-11-10-strict-nov08-nov09-plasma-a1a2-source-adjudication.md` |
 
-The old paths remain recoverable through Git history. The archive is historical storage and does not supersede current repository authority or the current maintenance record.
+The old paths remain recoverable through Git history. Some retained records contain relative targets written for their original directory or earlier repository tree; not all resolve against current main. Resolve the historical source at its pinned revision, then use the current archive route only for navigation. The September 15 relocation of the August stage records is verified by [archive commit](https://github.com/lostlight530/Axiom-0/commit/599fc6cdf94743106bc05ea4c8bf43e79145493c) and the [preceding source tree](https://github.com/lostlight530/Axiom-0/tree/87c6c121ca3c913ab51aebbc821d9c5068beec09). Archive movement is not a new execution or current authority; retained historical bodies stay unchanged.
+
+At the pinned [December 30 tree](https://github.com/lostlight530/Axiom-0/tree/fe588b1586c2d8087c7e815b7817f2f1a7b4986c), a path-only scan found 170 non-resolving relative Markdown-link occurrences in retained research/audit records (including moved paths and original relative contexts). This is not 170 distinct lost objects; external links and anchor semantics were not validated. Do not rewrite point-in-time evidence to repair navigation.
+
+中文：固定版本中历史资料的相对链接应以原提交路径解释，本次路径检查只定位导航缺口，不将它们认定为历史观测缺失，也不覆盖任何原始证据
 
 
 ## Successor maintenance records
