@@ -197,6 +197,6 @@ Axiom evidence claims should name, when material:
 
 `SURFACE + INPUT/IDENTITY + REVISION/TIME + RESULT + LIMITATION`.
 
-The canonical August stage record through 2026-08-27 is `RESEARCH/monthly/2026-08-through-27-stage-audit.md`.
+The canonical provisional record for the 2026-08-27 cutoff is the archived [August through-27 stage audit](historical-audits/03-stage-and-period-audits/2026-08-27--august-through-27--stage-audit.md), unchanged blob `21c7c5d749e9bb40f8089e7e8fa7384d56ba3044` after its 2026-09-15 move from `RESEARCH/monthly/`. It is not formal August closure or evidence of a fresh replay.
 
 Security, semantic truth, agent alignment, production reliability, durable external effects, and universal convergence require separate evidence.
