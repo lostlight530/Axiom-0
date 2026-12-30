@@ -9,7 +9,7 @@ Automation schedules verification; it does not create evidence merely by existin
 
 A schedule declares `schema_version`, unique `id`, enabled state, trigger, command argument array, timeout, concurrency policy, permissions, expected artifacts, owner, and failure handling. Times are UTC. Commands are fixed argument arrays: no interpolated shell, secret, or downloaded script.
 
-The machine contract is `schemas/schedule.schema.json`. `AUTOMATION/sample-schedule.yml` is an example instance and is disabled by default.
+The machine-readable shape is [`schemas/schedule.schema.json`](../schemas/schedule.schema.json). [`sample-schedule.yml`](sample-schedule.yml) is an example instance and is disabled by default. The schema constrains the ID pattern, UTC trigger fields, nonempty string argument array, 1–3600 second integer timeout, concurrency group and cancellation flag. It does not check cross-schedule ID uniqueness, cron expression validity beyond minimum length, command trustworthiness, or the contents of `permissions`, `artifacts` and `failure`, which are only typed as containers. Those remain execution-consumer obligations. The existing [`tests/test_schema.py`](../tests/test_schema.py) loads schema JSON to check the declared draft and closed top level, then checks sample YAML text for the disabled state, 600-second timeout and absence of `curl `; it does not parse the YAML or validate the instance against Draft 2020-12. An instance-conformance claim therefore requires an explicitly identified schema validator and instance, separately from these tests or scheduler execution.
 
 ## Execution rules
 

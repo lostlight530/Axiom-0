@@ -230,7 +230,7 @@ The current August stage authority is `RESEARCH/monthly/2026-08-through-27-stage
 
 ## Error and ownership boundary
 
-Invalid explicit distributions raise `TypeError` or `ValueError` before stage execution. T-09 raises `RuntimeError` when the supplied normalized distribution exceeds the configured KL limit. This numeric guard does not validate source truth, semantic coherence, authorization or safety. No durable rollback of earlier stages is implied.
+Invalid explicit distributions are rejected before stage execution. Validation failures use `TypeError` or `ValueError`; numeric conversion or summation can also propagate `OverflowError`, as described in Probability measures above. T-09 raises `RuntimeError` when the computed divergence exceeds the configured KL limit. This numeric guard does not validate source truth, semantic coherence, authorization or safety. No durable rollback of earlier stages is implied.
 
 The library does not establish authentication, authorization, isolation, secret management, network policy, quotas, durable retries, or incident handling.
 
