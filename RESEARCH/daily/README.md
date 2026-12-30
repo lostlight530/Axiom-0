@@ -17,6 +17,12 @@ KL values must include their input identity and unit. If KL was not computed, re
 
 Weekly A5 may inherit, aggregate, or downgrade Daily evidence; it cannot promote missing or failed evidence. Monthly A6 closes only after the natural month ends and its evidence is retained. See the [August 1–27 ledger](../../historical-audits/03-stage-and-period-audits/2026-08-27--august-through-27--stage-audit.md) and [maintenance contract](../../GOVERNANCE/MAINTENANCE.md).
 
+## Record validator, logical date and historical evidence boundaries
+
+The current on-demand [record validator](../../validate_research_record.py) matches the literal legacy field `**Date (UTC):** YYYY-MM-DD` to the filename identity and checks exact section headings, explicit A2 state, bounded A3 counts and missing-KL rules. This label is a structural identity check, not proof of the actual UTC observation. When a daily logical date uses Asia/Shanghai, state that timezone and separately retain actual UTC acquisition and execution times; a midnight local date must not be presented as a matching UTC event date. The [2026-12-31 prospective manifest](2026-12-31-pipeline-manifest.md) explicitly separates these values.
+
+At fixed [2026-12-31 review revision](https://github.com/lostlight530/Axiom-0/tree/078c528cc603003a631a8bf4573b1ba9891ea9d6), running the existing validator over each of the 31 dated December Daily manifests returned 11 passes and 20 nonconforming records; 16 records lacked the required filename-matching legacy date field, and other diagnostics overlapped (section names, explicit A2 state, A3 phrase/count fields and numeric KL). These are current format-check outcomes, not an inference that 20 historical executions failed. No original dated manifest is rewritten or rerun; their stated execution, custody gaps and prior corrected scope remain independent. A current record-format pass likewise does not establish that the reported execution occurred.
+
 ## Dated December receipt-custody reconciliation — 2026-12-27 Asia/Shanghai
 
 Locator correction — 2026-12-27: eleven invalid `actions/runs/undefined` links were corrected after matching the original PR final HEADs to their exact Actions run identities. Each run contains only CodeQL analysis jobs; this correction supplies navigable CI references, not original topology scanner receipts. The original manifest Blobs and receipt-custody classifications remain unchanged.
