@@ -50,7 +50,7 @@ Use deterministic canonical bytes/digests to identify exact content under the re
 
 1. Canonicalize the value with `canonical_json()`.
 2. Compute the repository digest when content-addressed identity is required.
-3. Treat matching digests as exact canonical-content identity under the same serialization contract.
+3. Treat matching digests as an indicator of exact canonical-content identity under the same serialization contract and collision-resistance assumption; compare canonical bytes when retained and materially necessary.
 4. Preserve provenance/record identity separately when two distinct records happen to have identical content.
 5. Do not auto-delete or merge records based on semantic similarity; no such semantic deduplication mechanism is implemented.
 
@@ -73,3 +73,6 @@ A matching SHA-256 digest under the same canonicalization contract supports exac
 `stable_digest` is SHA-256 over `canonical_json` output, not a record-level primary key or a source-signature check. Two separately authored records with identical canonical JSON produce the same digest without proving common authorship or permission to consolidate them; a record's mutable metadata may also change its digest even when a reader considers the proposition unchanged.
 
 The repository does not maintain a digest-to-record index or execute a deletion/merge policy. Any future deduplication claim needs an explicit identity tuple (record ID, content digest, serialization version, provenance), a collision-handling assumption and a retained before/after decision record. The current digest function supplies only one input to such a design, not the design itself.
+
+The content digest in [contracts.py](../CODE/contracts.py) hashes canonical UTF-8 JSON, not source identity, observation time or deletion authority. A deduplication claim must name the serialized content scope; no persistent deduplication engine is implemented by this function.
+内容摘要不能替代来源事件或删除授权

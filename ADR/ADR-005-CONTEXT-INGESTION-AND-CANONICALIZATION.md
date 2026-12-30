@@ -55,11 +55,11 @@ Deterministic serialization is narrower than semantic normalization. Earlier tra
 
 ## Consequences
 
-Equivalent mapping order produces stable serialized bytes while semantically different scalar content remains distinct.
+Permuting key insertion order within the supported string-key JSON object domain, without changing values, produces stable serialized bytes. The human-interpreted meaning of scalars is not a property established by serialization; the current Python encoder also projects some distinct Python container/key representations onto the same JSON text.
 
 ## Evidence boundary
 
-A stable digest establishes content identity under this exact canonicalization contract.
+A stable digest supports canonical-content identity under this exact canonicalization contract and the SHA-256 collision-resistance assumption; compare canonical bytes directly when they are available and exact equality is material. It is not an injective encoding of all Python objects.
 
 It does not establish:
 
@@ -89,3 +89,7 @@ The current reference pipeline computes the identity of the canonical raw JSON b
 For comparison records, retain the input digest, normalized weights, normalization/code revision and KL units independently. Equality of derived weights or KL supports only that numerical surface; it does not establish equality of the original input, authority, event trace or execution identity. This addition supplies a current source-linked counterexample without altering the original accepted serialization decision.
 
 中文技术边界：规范化概率向量是原始权重的派生投影，两个原始请求可以具有相同概率分布与 KL，却保留不同输入摘要；实际采集时分别记录原始摘要、规范化值、算法版本和 KL 单位，不能把派生数值相等升级为请求身份、运行身份或授权相同
+
+## JSON projection versus Python object identity / JSON 投影与 Python 对象身份
+`canonical_json` in [contracts.py](../CODE/contracts.py) uses Python JSON serialization with sorted keys and finite numeric constraints. It does not implement a reversible Python type encoding or validate a caller-owned schema. [The existing canonicalization test](../tests/test_contracts.py) verifies stable ordering and digest equality for identical canonical content, not bijective type identity.
+中文：规范字节一致不代表原始对象类型或来源一致，应用层数据模式仍需独立验证

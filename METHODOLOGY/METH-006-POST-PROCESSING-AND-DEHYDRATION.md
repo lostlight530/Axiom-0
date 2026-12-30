@@ -48,7 +48,7 @@ Produce deterministic JSON serialization/digest evidence without changing payloa
 ## Procedure
 
 1. Pass the value through the repository canonical JSON function.
-2. Preserve string/scalar content; do not uppercase, tokenize, or normalize meaning.
+2. Preserve string/scalar content; do not uppercase, tokenize, or normalize meaning. When originating from Python rather than parsed JSON, independently validate the expected JSON schema/type domain before treating the result as record identity.
 3. Sort mapping keys and use the implementation's compact JSON representation.
 4. Reject non-finite numeric values.
 5. Encode the canonical text as UTF-8 when byte identity is required.
@@ -76,3 +76,6 @@ Matching canonical bytes or digest establishes byte-level identity under the sam
 The digest is **not** a durable run identifier. In `CODE/nexus_core.py`, `run_id = stable_digest({"input": input_payload, "events": events})`; each event includes `utc_now()`. Two equivalent inputs can therefore have different run IDs while their separately computed `input_digest` matches. When a research claim is about input identity, cite `input_digest`; when about one emitted event trace, use `run_id` with the observed events.
 
 An implementation change to serialization rules, float behavior, or trace fields changes identity meaning and requires explicit version comparison; matching hashes from different normalization contracts cannot be assumed comparable.
+
+The [existing canonicalization regression](../tests/test_contracts.py) checks fixed string-key ordering and matching digest for the same content. The encoder is a JSON projection, not a reversible representation of every Python type; retain original data/schema when type identity is material.
+现有测试覆盖规范排序和内容摘要，不证明原始 Python 对象可逆或严格模式已经校验
