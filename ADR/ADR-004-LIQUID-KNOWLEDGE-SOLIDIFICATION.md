@@ -88,3 +88,18 @@ These are static code-path claims. A runtime behavior change or side-effectful h
 ## Callback and exception scope / 回调和异常边界
 The [shift implementation](../CODE/liquid_morphing.py) assigns local state only after both hooks return and records ordinary exceptions; cancellation outside that handler is not guaranteed to populate `error_type`. The [existing morphing tests](../tests/test_morphing.py) verify a successful transition and preservation of SOLID after the tested failed validation. Their assertions cover local state and recorded success, not rollback of effects already produced by a hook.
 中文：现有测试只验证引擎局部状态及成功字段，不能据此断言回调外部副作用已经补偿或取消过程具备完整历史
+
+## Current selection predicate / 现行状态选择判据
+
+`SystemMetrics.load_score` is `0.7 * max(cpu_percent, memory_percent) + 0.3 * min(queue_depth / 100, 1.0)`; `active_tasks` and `timestamp` are validated fields but are not terms in the score. CPU, memory and entropy are normalized values in [0, 1], not percentages in [0, 100].
+
+| Ordered predicate in `evaluate_morph` | Returned target |
+| --- | --- |
+| Entropy exceeds configured alert (default 0.30) | PLASMA unless already PLASMA; then no target and no fall-through |
+| Otherwise load exceeds configured load threshold (default 0.85) | SOLID → LIQUID; LIQUID → GAS; otherwise no target |
+| Otherwise load is below 0.30 and state is not SOLID | SOLID |
+| Otherwise | No target |
+
+The retained `test_transition_commits_after_validation` checks a successful high-load SOLID → LIQUID transition and the history success flag; `test_thresholds_reject_non_numeric_and_nonfinite_values` checks both threshold keys and a valid custom threshold. These tests do not exercise every row of this table, and the table is a source reading rather than a complete measured policy evaluation.
+
+中文：负载分数取 CPU 与内存归一化值的最大值乘 0.7，再加队列深度按 100 封顶后的比例乘 0.3；活动任务数与时间戳不进入该计算；熵警报优先命中，已处于 PLASMA 时直接返回无目标而非继续评估负载；现有测试仅覆盖明确断言，不代表完整状态空间验证
