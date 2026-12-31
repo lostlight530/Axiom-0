@@ -334,3 +334,9 @@ The canonical `RESEARCH/daily/` artifacts exist for Nov01–Nov11; entries below
 - [2026-12 A6 documentary synthesis](RESEARCH/monthly/2026-12-monthly-manifest.md) — 31 dated manifests retained; `MONTH_OPEN`, calendar cutoff partial
 
 The frozen 2026 document set is bounded to actual source read 2026-12-31T06:37:30+00:00 UTC; no January 1–3 records or future natural-month results are inferred.
+
+## 2027-01-01 current research navigation / 当前研究导航
+
+- [January 1 Plasma Daily manifest](RESEARCH/daily/2027-01-01-pipeline-manifest.md) — retained bounded local divergence-gate and morph-history observations
+- [January independent archive](historical-audits/2027-01/README.md) — links to the original A1/A2 records, separately from the Native manifest
+- W53 remains open through January 3; prior December and 2026 release cutoffs are not changed by these navigation links
