@@ -22,11 +22,11 @@ For current repository truth, follow the repository's native implementation, evi
 
 The repository has a public Zenodo software publication dated **2026-09-16**.
 
-- DOI: `10.5281/zenodo.22791103`
-- DOI resolver: `https://doi.org/10.5281/zenodo.22791103`
+- Software-family concept DOI: [10.5281/zenodo.22791103](https://doi.org/10.5281/zenodo.22791103)
+- Initial archived version DOI: [10.5281/zenodo.22791104](https://doi.org/10.5281/zenodo.22791104) (`v2026.09-open-research-baseline`)
 - Code repository: `https://github.com/lostlight530/Axiom-0`
 
-This DOI is an archival publication identifier, not a moving identifier for every later `main` revision. Later repository changes must not be represented as part of the archived publication unless a new archival release explicitly includes them.
+The concept DOI identifies the software family; the version DOI identifies the September 16 archived release. Neither identifies every later `main` revision. Later changes belong to a specific archive only when that archive explicitly includes them.
 
 A future archived release should preserve this record as point-in-time publication history and use its own confirmed release metadata. DOI presence, citation metadata, or archival availability does not by itself establish runtime execution, scientific validity, or reproduction.
 
@@ -79,3 +79,16 @@ The October 30 archived repository snapshot is `v2026.10-30-evidence-snapshot`.
 - Software-family concept DOI: [10.5281/zenodo.22791103](https://doi.org/10.5281/zenodo.22791103)
 
 The Zenodo version record identifies the exact GitHub tag as its source reference. This is an immutable 2026-10-30 snapshot; subsequent changes on `main` are not part of this archive. The concept DOI remains the software-family identifier and is intentionally distinct from the version DOI.
+
+## Additional verified release lineage — 2026-12-31 AS_OF
+
+The [DataCite concept record](https://api.datacite.org/dois/10.5281/zenodo.22791103) returned ten `HasVersion` relations. All ten version records were retrieved individually and each returned the matching `IsVersionOf` family DOI, version tag and `IsSupplementTo` GitHub tag URL; all ten GitHub release publication times and tag commit refs were resolved. The 4 previously unlisted version records below complete the earlier dated lineage without replacing the original historical entries. The archive issue date comes from DataCite; the release timestamp and commit come from GitHub.
+
+| Archived version tag | DataCite issued date | GitHub published UTC | Tagged commit | Exact version DOI |
+| --- | --- | --- | --- | --- |
+| [`v2026.11-twenty-day-evidence-checkpoint`](https://github.com/lostlight530/Axiom-0/releases/tag/v2026.11-twenty-day-evidence-checkpoint) | 2026-11-20 | `2026-11-20T04:55:33Z` | [`30bc90f030c77b5356a9d85d982684146584057d`](https://github.com/lostlight530/Axiom-0/commit/30bc90f030c77b5356a9d85d982684146584057d) | [10.5281/zenodo.24387213](https://doi.org/10.5281/zenodo.24387213) ([DataCite](https://api.datacite.org/dois/10.5281/zenodo.24387213)) |
+| [`v2026.11-30-evidence-checkpoint`](https://github.com/lostlight530/Axiom-0/releases/tag/v2026.11-30-evidence-checkpoint) | 2026-11-30 | `2026-11-30T12:15:35Z` | [`ddcc35d18e82a1412cc0c1c9c69b13861efc4bea`](https://github.com/lostlight530/Axiom-0/commit/ddcc35d18e82a1412cc0c1c9c69b13861efc4bea) | [10.5281/zenodo.24683524](https://doi.org/10.5281/zenodo.24683524) ([DataCite](https://api.datacite.org/dois/10.5281/zenodo.24683524)) |
+| [`v2026.12-10-d10-as-of-evidence-checkpoint`](https://github.com/lostlight530/Axiom-0/releases/tag/v2026.12-10-d10-as-of-evidence-checkpoint) | 2026-12-10 | `2026-12-10T07:51:26Z` | [`1734178bfd13b538c172ac2549b2c98d7b307265`](https://github.com/lostlight530/Axiom-0/commit/1734178bfd13b538c172ac2549b2c98d7b307265) | [10.5281/zenodo.25039122](https://doi.org/10.5281/zenodo.25039122) ([DataCite](https://api.datacite.org/dois/10.5281/zenodo.25039122)) |
+| [`v2026.12-20-d20-as-of-evidence-checkpoint`](https://github.com/lostlight530/Axiom-0/releases/tag/v2026.12-20-d20-as-of-evidence-checkpoint) | 2026-12-20 | `2026-12-20T06:05:59Z` | [`97a0954bb44b2e7ae2f5f29e081011450be605a4`](https://github.com/lostlight530/Axiom-0/commit/97a0954bb44b2e7ae2f5f29e081011450be605a4) | [10.5281/zenodo.25440803](https://doi.org/10.5281/zenodo.25440803) ([DataCite](https://api.datacite.org/dois/10.5281/zenodo.25440803)) |
+
+This readback identifies the published metadata and GitHub tag targets as of December 31; the archived ZIP contents were not compared byte for byte with Git. No new release, DOI, annual closure, independent scientific validation, runtime receipt or adoption claim is created. The family fields in `CITATION.cff` and `codemeta.json` retain their existing concept DOI and September 16 baseline date.
