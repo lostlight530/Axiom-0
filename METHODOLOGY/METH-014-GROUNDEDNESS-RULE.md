@@ -25,7 +25,7 @@
 | Outputs | 结果 |
 | Failure conditions | 失败条件 |
 | Evidence boundary | 证据约束 |
-| Source-to-claim counterexample: coherence gate | 具体证据与方法约束 |
+| Source-to-claim counterexample: coherence gate | 来源到主张的反例：一致性门禁 |
 | Jules-era source identity and support discrimination — 2026-12-30 review | 早期来源身份与主张支持范围核对 |
 
 **审查边界 / Review boundary:** 文本定义 groundedness 的检查口径，而不是在没有独立执行收据时宣称已验证，原有反例和历史状态不被覆盖 / A documented groundedness procedure is not an executed source or runtime validation

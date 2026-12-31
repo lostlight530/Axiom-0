@@ -11,6 +11,8 @@ Archived November checkpoint: [v2026.11-ten-day-evidence-checkpoint](https://git
 
 [Open Research / 开放科研](./OPEN_RESEARCH.md) · [Research Template / 科研模板](./RESEARCH_TEMPLATE.md)
 
+[Current Index / 当前目录](INDEX.md) · [Research Guide / 科研导读](RESEARCH/README.md) · [Historical Audits / 历史审计](historical-audits/INDEX.md)
+
 A dependency-free Python reference for explicit data contracts, measurable transitions, and reproducible repository checks. / 一个以显式数据契约、可度量状态转换和可复现仓库检查为核心的无第三方运行时依赖 Python 参考实现；
 
 ## 1. 仓库目的与非目标 / Repository purpose and non-goals

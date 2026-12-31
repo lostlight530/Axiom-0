@@ -29,7 +29,7 @@
 | Outputs | 结果和适用范围 |
 | Failure / unknown conditions | 失败与未知 |
 | Evidence boundary | 证据边界 |
-| Source-path counterexample: pipeline order does not imply input-sensitive validation | 相应方法的当前约束 |
+| Source-path counterexample: pipeline order does not imply input-sensitive validation | 源码路径反例：流程顺序不能推出输入敏感校验 |
 
 **代码与证据 / Code and evidence:** 按 `SPECIFICATION.md`、相应 `CODE/**` 函数和运行收据确认功能范围；本补充不提高原有验证等级 / Use the exact implementation and receipts to verify actual capability, this reading layer does not raise evidence grade
 

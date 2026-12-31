@@ -25,7 +25,7 @@
 | Decision | 已接受的决策 |
 | Consequences | 后果与代价 |
 | Evidence boundary | 证据适用范围 |
-| Non-implementation rule | 专业原文对应边界 |
+| Non-implementation rule | 未实现工具调用控制的声明边界 |
 
 **保留原则 / Preservation:** 原有决策正文、状态、历史解释与例外保持不变，本双语章节仅提供当前可检验的阅读路径 / Existing decision text and historic states remain the owner; this is a language and navigation addition
 

@@ -23,13 +23,13 @@
 | --- | --- |
 | Context | 背景 |
 | Decision | 决策 |
-| Reconciliation semantics | 与本文件主题相关的证据或方法部分 |
-| Temporal causality | 与本文件主题相关的证据或方法部分 |
-| Monthly boundary | 与本文件主题相关的证据或方法部分 |
-| Relationship to repository layers | 与本文件主题相关的证据或方法部分 |
+| Reconciliation semantics | 历史对账语义 |
+| Temporal causality | 时间因果与证据可用性 |
+| Monthly boundary | 自然月与历史封存边界 |
+| Relationship to repository layers | 与仓库各责任层的关系 |
 | Consequences | 后果 |
 | Evidence boundary | 证据边界 |
-| 2026-10-04 special calibration — branch-relative visibility | 与本文件主题相关的证据或方法部分 |
+| 2026-10-04 special calibration — branch-relative visibility | 2026-10-04 特殊校准：分支相对可见性 |
 
 **交叉复核 / Cross-check:** 对当前实现使用 `SPECIFICATION.md` 与 `CODE/**`，对可复现性使用 `REPRODUCIBILITY.md`，对现存判断保留该文的证据级别 / Verify implementation and reproducibility in their owning layers without rewriting historic research
 

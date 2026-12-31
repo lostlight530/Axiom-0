@@ -28,7 +28,7 @@
 | Consequences | 后果与代价 |
 | Evidence boundary | 证据适用范围 |
 | External-effect boundary | 外部副作用边界 |
-| Current pipeline identity and failure surface (2026-11-15) | 专业原文对应边界 |
+| Current pipeline identity and failure surface (2026-11-15) | 当期流水线身份与失败范围（2026-11-15） |
 
 **保留原则 / Preservation:** 原有决策正文、状态、历史解释与例外保持不变，本双语章节仅提供当前可检验的阅读路径 / Existing decision text and historic states remain the owner; this is a language and navigation addition
 

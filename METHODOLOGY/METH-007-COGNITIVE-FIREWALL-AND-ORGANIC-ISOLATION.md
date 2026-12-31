@@ -29,7 +29,7 @@
 | Outputs | 结果和适用范围 |
 | Failure conditions | 失败条件 |
 | Evidence boundary | 证据边界 |
-| Concrete threat-model boundary | 相应方法的当前约束 |
+| Concrete threat-model boundary | 具体威胁模型边界 |
 
 **代码与证据 / Code and evidence:** 按 `SPECIFICATION.md`、相应 `CODE/**` 函数和运行收据确认功能范围；本补充不提高原有验证等级 / Use the exact implementation and receipts to verify actual capability, this reading layer does not raise evidence grade
 

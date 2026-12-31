@@ -27,9 +27,9 @@
 | Procedure | 方法步骤 |
 | Outputs | 结果和适用范围 |
 | Failure conditions | 失败条件 |
-| Interpretation boundary | 相应方法的当前约束 |
-| Verification boundary | 相应方法的当前约束 |
-| Numerical edge cases and integration boundary | 相应方法的当前约束 |
+| Interpretation boundary | KL 散度解释边界 |
+| Verification boundary | 数值核验适用边界 |
+| Numerical edge cases and integration boundary | 数值边界样例及集成责任 |
 
 **代码与证据 / Code and evidence:** 按 `SPECIFICATION.md`、相应 `CODE/**` 函数和运行收据确认功能范围；本补充不提高原有验证等级 / Use the exact implementation and receipts to verify actual capability, this reading layer does not raise evidence grade
 

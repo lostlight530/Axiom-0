@@ -24,13 +24,13 @@
 | Source heading / 英文原章 | 中文对应 / Chinese section |
 | --- | --- |
 | Objective | 目标 |
-| Repository surfaces | 相应方法的当前约束 |
+| Repository surfaces | 仓库相关数值测量表面 |
 | Procedure | 方法步骤 |
 | Inputs | 输入及前置条件 |
 | Outputs | 结果和适用范围 |
 | Failure conditions | 失败条件 |
 | Evidence boundary | 证据边界 |
-| Threshold precedence and unreachable caller-distribution gate | 相应方法的当前约束 |
+| Threshold precedence and unreachable caller-distribution gate | 阈值优先级及历史调用方分布门禁不可达 |
 
 **代码与证据 / Code and evidence:** 按 `SPECIFICATION.md`、相应 `CODE/**` 函数和运行收据确认功能范围；本补充不提高原有验证等级 / Use the exact implementation and receipts to verify actual capability, this reading layer does not raise evidence grade
 

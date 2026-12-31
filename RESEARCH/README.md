@@ -15,8 +15,8 @@
 | Status vocabulary | 状态词汇 |
 | Non-retroactivity | 历史不可追溯改写 |
 | Public evidence boundary | 公开证据边界 |
-| Current periodic-evidence pointer — 2026-09-23 | 与本文件主题相关的证据或方法部分 |
-| Current periodic-evidence pointer — 2026-09-24 | 与本文件主题相关的证据或方法部分 |
+| Current periodic-evidence pointer — 2026-09-23 | 2026-09-23 周期证据定位 |
+| Current periodic-evidence pointer — 2026-09-24 | 2026-09-24 周期证据定位 |
 
 **交叉复核 / Cross-check:** 对当前实现使用 `SPECIFICATION.md` 与 `CODE/**`，对可复现性使用 `REPRODUCIBILITY.md`，对现存判断保留该文的证据级别 / Verify implementation and reproducibility in their owning layers without rewriting historic research
 
