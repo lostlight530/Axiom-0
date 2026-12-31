@@ -22,15 +22,15 @@
 | Objective | 目标 |
 | Inputs | 输入 |
 | Procedure | 步骤 |
-| Delivery-state vocabulary | 具体证据与方法约束 |
-| Evidence-completeness vocabulary | 具体证据与方法约束 |
-| Temporal-provenance vocabulary | 具体证据与方法约束 |
+| Delivery-state vocabulary | 交付状态词汇 |
+| Evidence-completeness vocabulary | 证据完整性状态词汇 |
+| Temporal-provenance vocabulary | 时间溯源状态词汇 |
 | Failure conditions | 失败条件 |
-| Historical August 2026 calibration example | 具体证据与方法约束 |
+| Historical August 2026 calibration example | 2026年8月历史校准示例 |
 | Outputs | 结果 |
 | Evidence boundary | 证据约束 |
-| 2026-10-04 branch-snapshot reference case | 具体证据与方法约束 |
-| Code-claim reconciliation example unrelated to cadence | 具体证据与方法约束 |
+| 2026-10-04 branch-snapshot reference case | 2026-10-04 分支快照参考样例 |
+| Code-claim reconciliation example unrelated to cadence | 独立于周期的代码与主张对账示例 |
 
 **审查边界 / Review boundary:** 文本定义 groundedness 的检查口径，而不是在没有独立执行收据时宣称已验证，原有反例和历史状态不被覆盖 / A documented groundedness procedure is not an executed source or runtime validation
 

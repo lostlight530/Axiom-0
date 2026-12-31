@@ -27,7 +27,7 @@
 | Outputs | 结果和适用范围 |
 | Failure conditions | 失败条件 |
 | Evidence boundary | 证据边界 |
-| Worked source-to-decision example: T-09 data flow | 相应方法的当前约束 |
+| Worked source-to-decision example: T-09 data flow | 来源到决策示例：T-09 数据流 |
 | Original architectural research and local decisions — 2026-12-30 review | 原始架构研究与当前决策核对 |
 
 **代码与证据 / Code and evidence:** 按 `SPECIFICATION.md`、相应 `CODE/**` 函数和运行收据确认功能范围；本补充不提高原有验证等级 / Use the exact implementation and receipts to verify actual capability, this reading layer does not raise evidence grade

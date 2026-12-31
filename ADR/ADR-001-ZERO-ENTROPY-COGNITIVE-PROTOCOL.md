@@ -28,7 +28,7 @@
 | Consequences | 后果与代价 |
 | Evidence boundary | 证据适用范围 |
 | Non-implementation boundary | 未实现的能力 |
-| Current data-flow implication (2026-11-15) | 专业原文对应边界 |
+| Current data-flow implication (2026-11-15) | 当期数据流含义（2026-11-15） |
 
 **保留原则 / Preservation:** 原有决策正文、状态、历史解释与例外保持不变，本双语章节仅提供当前可检验的阅读路径 / Existing decision text and historic states remain the owner; this is a language and navigation addition
 

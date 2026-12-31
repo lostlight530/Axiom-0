@@ -25,7 +25,7 @@
 | Decision | 已接受的决策 |
 | Consequences | 后果与代价 |
 | Evidence boundary | 证据适用范围 |
-| Temporal boundary | 专业原文对应边界 |
+| Temporal boundary | 来源与决策的时间边界 |
 | Historical source-to-decision boundary — 2026-12-30 review | 7月5日来源与决策的历史边界 |
 
 **保留原则 / Preservation:** 原有决策正文、状态、历史解释与例外保持不变，本双语章节仅提供当前可检验的阅读路径 / Existing decision text and historic states remain the owner; this is a language and navigation addition
