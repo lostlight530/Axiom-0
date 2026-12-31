@@ -10,3 +10,6 @@
 *.tsv text eol=lf
 *.sh text eol=lf
 *.bat text eol=crlf
+
+# Preserve exact archived blobs; do not normalize historical evidence.
+/RESEARCH/daily/2026-10-27-pipeline-manifest.md -text -eol
