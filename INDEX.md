@@ -326,3 +326,11 @@ The canonical `RESEARCH/daily/` artifacts exist for Nov01–Nov11; entries below
 ## 2026-12-31 Native Daily navigation / 当前索引补充
 
 - [Plasma repeat-gate and trace identity](RESEARCH/daily/2026-12-31-pipeline-manifest.md) — actual local bounded reference checks; W53 WEEK_IN_PROGRESS / NO_WEEKLY_CLOSURE and December MONTH_OPEN
+
+
+## 2026-12-31 W53 and December AS_OF archive navigation / 周月研究导航
+
+- [2026-W53 A5 evidence synthesis](RESEARCH/weekly/2026-W53-weekly-manifest.md) — December 28–31 observed portion, W53 period open
+- [2026-12 A6 documentary synthesis](RESEARCH/monthly/2026-12-monthly-manifest.md) — 31 dated manifests retained; `MONTH_OPEN`, calendar cutoff partial
+
+The frozen 2026 document set is bounded to actual source read 2026-12-31T06:37:30+00:00 UTC; no January 1–3 records or future natural-month results are inferred.
