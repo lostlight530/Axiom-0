@@ -76,3 +76,7 @@ Future original production should preserve the emitted JSON exactly when availab
 No previous manifest, formal runtime, scheduler or original scientific acceptance is changed.
 
 W52 and the natural month remain open.
+
+## 2027 path continuity | 2027 年路径接续
+
+The existing date-based Daily files remain in this directory, with no yearly subdirectory or changed producer identity. The 2026-W53 Weekly record spans 2027-01-01 through 2027-01-03; do not create a second week at the year boundary. December remains tied to its original evidence cutoff until its actual close is recorded. See [January independent archive routing](../../historical-audits/2027-01/README.md) for separate A1/A2 and D-series delivery paths. This navigation does not establish any new Daily execution or period closure.
