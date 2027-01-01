@@ -48,3 +48,7 @@ Maintenance review may inspect this contract, schema, sample, and retained execu
 A justified contract repair follows `GOVERNANCE/MAINTENANCE.md`: fresh `main`, bounded owning-file change, actual validation where available, aggregate diff review, one Draft PR, then maintainer review.
 
 Final doctrine and merge authority remains with the maintainer.
+
+## Directory role
+
+This directory owns the schedule contract and disabled example only. Operational GitHub workflow definitions are separate in [.github/workflows](../.github/workflows/); schedule semantics changes require agreement and matched schema/example review, not inferred execution or a new scheduler.

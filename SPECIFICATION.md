@@ -279,3 +279,9 @@ This section describes the checked source path, **not** a newly executed test. A
 **Minimal falsification design (not executed in this documentation revision):** run two `run_continuum` calls with identical serializable structure but different user-supplied `distribution` fields; capture T-09 `kl_nats`, then separately call `calculate_kl_divergence` on the two distinct vector pairs. Compare the external numeric function with the orchestration result. Record revision, fixture, stdout, exception/exit and environment before calling this an observed test. Changing orchestration to consume supplied vectors would be a separate behavior change requiring code, tests and an updated specification, not a documentation-only correction.
 
 **Proof boundary:** the path and data-flow observations above are based on source inspection. No command was executed as part of this prose correction; runtime replay status remains `NOT_EXECUTED`.
+
+## Directory reading boundaries
+
+[CODE](CODE/) is the Python implementation package; see the directory-local guide for module responsibilities. [Schemas](schemas/) contains machine-readable JSON Schema contracts, with schema-specific roles above. [Tests](tests/) contains executable checks whose names identify their exercised surface. Directory-local guides describe responsibilities without becoming runtime, schema or validation inputs. Use this specification and [reproducibility](REPRODUCIBILITY.md) as their owning reading routes.
+
+[Compatibility tests](tests/compat/) retain specific legacy entrypoints separately from the canonical current unittest suite; see [REPRODUCIBILITY](REPRODUCIBILITY.md) for invocation and compatibility boundaries.
