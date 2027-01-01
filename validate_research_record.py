@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Validate Axiom-0 daily and weekly research records on demand.
 
-The validator is intentionally local and explicit: Jules can call it after writing a
-manifest, but nothing in the repository schedules or auto-triggers it.
+The validator accepts explicit manifest paths. The reference-contract workflow uses
+it for new canonical Daily and Weekly records and reports revisions separately as
+advisory checks; it does not run research.
 """
 
 from __future__ import annotations
