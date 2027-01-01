@@ -340,3 +340,10 @@ The frozen 2026 document set is bounded to actual source read 2026-12-31T06:37:3
 - [January 1 Plasma Daily manifest](RESEARCH/daily/2027-01-01-pipeline-manifest.md) — retained bounded local divergence-gate and morph-history observations
 - [January independent archive](historical-audits/2027-01/README.md) — links to the original A1/A2 records, separately from the Native manifest
 - W53 remains open through January 3; prior December and 2026 release cutoffs are not changed by these navigation links
+
+## Dated commemorative records / 一次性纪念记录
+
+- [2026-10-28 disciplinary study](RESEARCH/CS_COMMEMORATION_2026-10-28_COGNITIVE_FORMAL_ARCHITECTURE.md) — independent bilingual static research note
+- [2026-11-30 ChatGPT anniversary reflection](CHATGPT_4TH_ANNIVERSARY.md) — dated commemorative narrative
+
+These links preserve discoverability, not periodic task identity, current implementation authority, new evidence or recurring maintenance obligations
