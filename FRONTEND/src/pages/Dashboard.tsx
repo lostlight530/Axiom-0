@@ -392,7 +392,7 @@ export default function HistoricalTrafficPage() {
                 <TabsTrigger value="method" className="min-h-11 shrink-0 flex-1 rounded-lg px-2 py-2 text-xs aria-selected:underline underline-offset-4 data-[state=active]:bg-slate-800 data-[state=active]:text-purple-300 text-slate-300 sm:px-4">
                   <BookOpen className="mr-2 inline-block h-4 w-4 shrink-0" aria-hidden="true" />{t.methodTab}
                 </TabsTrigger>
-                <TabsTrigger value="annual" className="min-h-11 shrink-0 flex-1 rounded-lg px-2 py-2 text-xs aria-selected:underline underline-offset-4 data-[state=active]:bg-slate-800 data-[state=active]:text-cyan-300 text-slate-300 sm:px-4">
+                <TabsTrigger value="annual" className="min-h-11 shrink-0 flex-1 rounded-lg border border-cyan-500/50 bg-cyan-950/40 px-2 py-2 text-xs font-semibold aria-selected:underline underline-offset-4 data-[state=active]:bg-cyan-900/60 data-[state=active]:text-cyan-100 text-cyan-200 sm:px-4">
                   <CalendarDays className="mr-2 inline-block h-4 w-4 shrink-0" aria-hidden="true" />{lang === "en" ? "2026 annual monitoring" : "2026 年度监测"}
                 </TabsTrigger>
               </TabsList>

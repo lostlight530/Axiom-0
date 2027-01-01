@@ -96,6 +96,21 @@ try {
     const panel = document.querySelector('[role="tabpanel"]:not([hidden])');
     return document.activeElement?.textContent?.includes('annual monitoring') && panel?.textContent.includes('130,200') && panel?.textContent.includes('71,700') && !panel?.textContent.includes('50,750') && document.querySelector('h1').textContent.includes('annual monitoring');
   })()`));
+  // The annual explorer is a reading control over the existing normalized values.
+  await evalOnPage(`document.querySelector('[data-annual-metric="2"]').click()`);
+  await retry('annual repository-view metric selection',async()=>await evalOnPage(`document.querySelector('[data-annual-metric="2"]').getAttribute('aria-pressed')==='true'`));
+  await evalOnPage(`document.querySelectorAll('[data-annual-window]')[1].click()`);
+  await retry('annual selected window links exact table row and value',async()=>await evalOnPage(`(() => {
+    const panel=document.querySelector('[role="tabpanel"]:not([hidden])');
+    const row=panel.querySelector('tr[aria-current="true"]');
+    const selected=panel.querySelector('[data-annual-window][aria-pressed="true"]');
+    return panel.querySelectorAll('[data-annual-window]').length===7 &&
+      row?.querySelector('th')?.textContent===selected?.getAttribute('data-annual-window') &&
+      row?.querySelectorAll('td')[2]?.textContent==='60' &&
+      panel.querySelector('[aria-live="polite"]')?.textContent.includes('60') &&
+      selected.querySelector('span[aria-hidden="true"] span').getBoundingClientRect().width>0;
+  })()`));
+  await evalOnPage(`document.querySelector('[role="tab"][aria-selected="true"]').focus()`);
   await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Home',code:'Home',windowsVirtualKeyCode:36});
   await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Home',code:'Home',windowsVirtualKeyCode:36});
   await retry('Home selects traffic panel',async()=>await evalOnPage(`document.activeElement?.getAttribute('aria-selected')==='true' && document.activeElement?.textContent?.includes('traffic')`));
