@@ -54,6 +54,10 @@ python -m unittest discover -s tests -v
 
 **[EN]** [`FRONTEND/`](FRONTEND/) is a separate React/Vite presentation layer and is not a runtime dependency of the Python reference library. The current Pages deployment workflow uses Node 24 and the committed lockfile, writes the `docs/` build output during deployment, and publishes it to [GitHub Pages](https://lostlight530.github.io/Axiom-0/). This deployment build is not test evidence for the Python runtime or research claims.
 
+**[CN]** 主页的 2026 年度监测入口与独立历史流量展品明确区分；年度页通过七期真实窗口的指标选择、窗口条形图及对应表格高亮阅读 98 天已核验子集，不改变任何冻结数据、归一化口径或全年分仓边界
+
+**[EN]** The annual monitoring tab remains separate from the historical exhibit. Its metric selector and window bars highlight exact table rows for the verified 98-day subset without changing frozen values, normalization or the annual repository-coverage boundary.
+
 ```bash
 cd FRONTEND
 npm ci

@@ -71,7 +71,7 @@ The annual Path B display is closed at **2026-12-25**, using the project window 
 
 [Annual normalized data](src/data/annual-traffic-2026.ts) retains only 35 normalized repository-window records derived from the maintainer-retained screenshot header ledger, seven non-overlapping 14-day periods from 2026-09-19 to 2026-12-25, reconciled on 2026-12-27. Totals: **71,700 / 17,600 / 469 / 297**. Each metric is floored per repository per window only if >=10; single digits are preserved. Unique observations are sums, not globally distinct people. The underlying private screenshots and raw values are not published; the published derived record is reproducible from the displayed normalized values but not an independent raw-evidence reproduction. No polling, new dependencies or changes to the historical series.
 
-年度页提供七期与五仓的 98 天子集对账，非全年分仓数据；原始截图由维护者留存，年度汇总与历史展品独立，不能用于推断实际用户人数或采用
+年度页提供七期与五仓的 98 天子集对账，非全年分仓数据；顶部年度入口保持独立，指标和窗口可通过键盘或点击选中，条形图直接取用已归一化的七期合计并高亮对应表格行与指标列，不推断日均值或全年趋势；原始截图由维护者留存，年度汇总与历史展品独立，不能用于推断实际用户人数或采用
 
 ## On-demand dependency and asset review
 
