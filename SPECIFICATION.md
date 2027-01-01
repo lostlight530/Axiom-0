@@ -52,6 +52,16 @@ It is not a foundation model, autonomous safety system, authorization layer, san
 
 These surfaces do not establish distributed correctness, durable workflow semantics, external authorization, or universal convergence.
 
+## Machine-readable contract ownership
+
+| Contract | Subject and owner | Evidence boundary |
+| --- | --- | --- |
+| [Claim record](schemas/claim.schema.json) | Claim identity, text, status, scope, owner, review date and disconfirming condition | Documentary declaration, not proof of claim correctness |
+| [Run event](schemas/run-event.schema.json) | The T-01–T-10 event shape emitted by [the orchestrator](CODE/nexus_core.py) | Schema describes event fields, not a complete run, successful transition or whole-pipeline rollback receipt |
+| [Schedule](schemas/schedule.schema.json) | Repository-owned automation input; [Automation Contract](AUTOMATION/CONTRACT.md) owns its use | Disabled [example](AUTOMATION/sample-schedule.yml), not an active scheduler or an execution receipt |
+
+Update the specific schema only when its owning representation changes or a reproducible contract discrepancy is confirmed. [Schema tests](tests/test_schema.py) inspect declarations, closed top-level shape and the selected schedule example predicates; they do not run a Draft 2020-12 instance validator or establish producer consumption. Runtime behavior remains owned by current code and revision-bound execution evidence.
+
 ## Repository validation surfaces
 
 Every validator has a separate contract. A result from one utility proves only the property that utility actually checks.

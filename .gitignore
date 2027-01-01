@@ -16,3 +16,5 @@ build/
 Thumbs.db
 FRONTEND/node_modules/
 FRONTEND/dist/
+# Generated Vite Pages output; workflow uploads it directly
+/docs/
