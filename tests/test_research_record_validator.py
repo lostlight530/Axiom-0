@@ -3,10 +3,11 @@ from __future__ import annotations
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import validate_research_record as validator
-from tests.changed_record_gate import canonical_manifest_paths, changed_paths, core_changed
+from tests.changed_record_gate import canonical_manifest_paths, changed_paths, core_changed, main as changed_record_main
 
 
 def daily_record(a3: str, *, pipeline: str = "SUCCESS", calibration: str = "") -> str:
@@ -173,6 +174,8 @@ class ChangedRecordGateTests(unittest.TestCase):
             git("commit", "-qm", "fixture additions")
             added = changed_paths(base, root=root, added_only=True)
             self.assertEqual(set(canonical_manifest_paths(added)), {daily, weekly})
+            revised = changed_paths(base, root=root, modified_only=True)
+            self.assertEqual(canonical_manifest_paths(revised), [old])
             self.assertFalse(core_changed(changed_paths(base, root=root)))
             self.assertTrue(core_changed(["CODE/new_module.py"]))
             self.assertEqual(canonical_manifest_paths([old.replace("daily/", "daily/archive/")]), [])
@@ -190,6 +193,17 @@ class ChangedRecordGateTests(unittest.TestCase):
         self.assertEqual(validator.validate_daily(Path(path), "2027-01-02", valid), [])
         invalid = valid.replace("Pipeline Status:** BLOCKED", "Pipeline Status:** SUCCESS")
         self.assertTrue(validator.validate_daily(Path(path), "2027-01-02", invalid))
+
+
+    def test_revised_record_failure_is_advisory(self) -> None:
+        revised = "RESEARCH/daily/2026-08-28-pipeline-manifest.md"
+        with patch("tests.changed_record_gate.changed_paths", side_effect=[[revised], [], [revised]]), patch(
+            "tests.changed_record_gate.subprocess.run",
+            return_value=subprocess.CompletedProcess([], 1),
+        ) as invoke:
+            changed_record_main("fixture")
+        self.assertEqual(invoke.call_count, 1)
+        self.assertFalse(invoke.call_args.kwargs["check"])
 
 
 if __name__ == "__main__":

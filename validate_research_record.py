@@ -2,7 +2,8 @@
 """Validate Axiom-0 daily and weekly research records on demand.
 
 The validator accepts explicit manifest paths. The reference-contract workflow uses
-it for newly added canonical Daily and Weekly records; it does not run research.
+it for new canonical Daily and Weekly records and reports revisions separately as
+advisory checks; it does not run research.
 """
 
 from __future__ import annotations

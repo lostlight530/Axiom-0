@@ -18,14 +18,18 @@ CORE_FILES = {
 }
 
 
-def changed_paths(base: str, *, root: Path = ROOT, added_only: bool = False) -> list[str]:
+def changed_paths(base: str, *, root: Path = ROOT, added_only: bool = False, modified_only: bool = False) -> list[str]:
     commit = subprocess.run(
         ["git", "rev-parse", "--verify", "--end-of-options", f"{base}^{{commit}}"],
         cwd=root, check=True, capture_output=True, text=True,
     ).stdout.strip()
     args = ["git", "diff", "--name-only", "--no-renames", "-z"]
+    if added_only and modified_only:
+        raise ValueError("select either added or modified paths")
     if added_only:
         args.append("--diff-filter=A")
+    if modified_only:
+        args.append("--diff-filter=M")
     raw = subprocess.run(
         [*args, commit, "HEAD", "--"], cwd=root, check=True, capture_output=True,
     ).stdout
@@ -54,6 +58,7 @@ def core_changed(paths: list[str]) -> bool:
 def main(base: str) -> None:
     changed = changed_paths(base)
     new_manifests = canonical_manifest_paths(changed_paths(base, added_only=True))
+    revised_manifests = canonical_manifest_paths(changed_paths(base, modified_only=True))
     if core_changed(changed):
         subprocess.run([sys.executable, "-m", "unittest", "discover", "-v"], cwd=ROOT, check=True)
     else:
@@ -64,7 +69,16 @@ def main(base: str) -> None:
             cwd=ROOT, check=True,
         )
     else:
-        print("No new canonical Daily or Weekly manifest; record-validator step not applicable.")
+        print("No new canonical Daily or Weekly manifest; blocking record check not applicable.")
+    if revised_manifests:
+        result = subprocess.run(
+            [sys.executable, "validate_research_record.py", *revised_manifests],
+            cwd=ROOT, check=False,
+        )
+        print(f"ADVISORY: revised record format check returned exit {result.returncode}; "
+              "this does not change historical or research-execution status.")
+    else:
+        print("No revised canonical Daily or Weekly manifest; advisory not applicable.")
 
 
 if __name__ == "__main__":
