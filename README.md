@@ -85,9 +85,9 @@ npm run build
 **[EN]** Passing fixtures and checks do not establish semantic truth, model or agent alignment, performance, general correctness, or production safety. Canonical digests establish a byte-level contract, not semantic equivalence; KL divergence describes differences between declared distributions, not factual truth; thresholds are caller policy. Integrators must provide and separately verify identity, authorization, isolation, network policy, quotas, secret management, durable idempotency, and incident response.
 
 
-## Current periodic evidence note — 2026-09-23
+## Archived periodic evidence note — 2026-09-23
 
-Research artifacts under RESEARCH/** currently include September Daily pipeline evidence through 2026-09-23 and an open month-to-date A6 manifest.
+At the 2026-09-23 cutoff, research artifacts under RESEARCH/** included September Daily pipeline evidence through that date and an open month-to-date A6 manifest.
 
 These artifacts are evidence/history surfaces, not additional implemented capability.
 
@@ -103,9 +103,9 @@ BOUNDED_RUN_RESULT
 ```
 
 The implemented-capability table above remains governed by current source and executable contracts.
-## Current periodic evidence note — 2026-09-24
+## Archived periodic evidence note — 2026-09-24
 
-The merged A1 review preserves the complete September evidence history through 2026-09-23. Current main now also retains the 2026-09-24 A1→A4 Daily pipeline manifest.
+The merged A1 review preserved the September evidence history through 2026-09-23. At the 2026-09-24 checkpoint, main also retained that day’s A1→A4 Daily pipeline manifest.
 
 ```text
 CURRENT_DAILY_PRESENT
