@@ -2,6 +2,8 @@
 
 The canonical Daily artifact is `YYYY-MM-DD-pipeline-manifest.md`. Earlier whitepaper/archive/hypotheses files are historical formats, not the current SOP.
 
+The retained [Daily whitepaper template](DAILY_WHITEPAPER_TEMPLATE.md) is classified as `NON_EVIDENTIARY_TEMPLATE_TEXT`: its unquestionable-conclusion guidance and literal entropy=0 footer are historical template text, not observations or current production instructions. For prospective research records, use the [current research template](../../RESEARCH_TEMPLATE.md) together with the Daily contract below; the original whitepaper template remains unchanged.
+
 ## A1–A4 contract
 
 | Stage | Required evidence | Failure/absence state |
