@@ -76,3 +76,11 @@ The annual Path B display is closed at **2026-12-25**, using the project window 
 ## On-demand dependency and asset review
 
 The static frontend currently renders interval charts as explicit SVG. A source-readback at main `84e8c3a74f8d054f8e47c78de92c18ceb4c4c953` found no application-source import of the retained direct Recharts dependency; the snapshot test checks that a Recharts responsive-container marker is absent. The retained [social icon sprite](public/icons.svg) and [Badge component](src/components/ui/badge.tsx) also have no current internal frontend source or test reference. These are review candidates, not proof of absent external consumers or approval to delete public URLs or shared components. Keep the files and dependency/lock state until a separate scoped retirement verifies the consumption boundary and the production build, snapshot test and browser smoke check.
+
+## Source subtree roles
+
+- [public](public/) contains deployment assets (.nojekyll, favicon and retained icon sprite). Do not put Markdown here because Vite copies public files into site output
+- [src](src/) is the application entry and style layer; [pages](src/pages/) owns Dashboard, [components](src/components/) renders traffic and annual panels, [components/ui](src/components/ui/) contains primitives, [lib](src/lib/) contains utilities, and [data](src/data/) owns frozen normalized records
+- [tests](tests/) contains snapshot and browser smoke verification, not traffic inputs or published assets
+
+The code/data/test subtrees have direct local navigation; Markdown is not imported as source code or included in the CSS content globs. The public directory alone stays asset-only because of deployment copying. Historical snapshot data is not extended by dependency maintenance, and public assets are not removed solely because no internal imports were found.

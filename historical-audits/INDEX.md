@@ -206,3 +206,7 @@ INDEX only. Original bodies/paths unchanged; no A1/A2 additions or new audit cre
 - Tracked transient-artifact inspection: PASS_SCOPED; no confirmed disposable cache, build, temporary or debug path requiring removal under the inspected name/extension rules. No deletion or rename justified; this is not an inspection of ignored/untracked files on the user's machine.
 - Observed main check runs at the preceding post-merge review: 5 success, 0 skipped, zero failed; skipped is not PASS. Native reruns and local full-suite reproduction not performed by this cloud review.
 - Final cloud delivery / archive-navigation / tracked-artifact disposition: PASS_SCOPED / NO_CHANGE_REQUIRED to underlying content. Original historical PARTIAL, FAILED, BLOCKED, UNKNOWN, NOT_DUE and numeric gates retain their recorded scope and clock. Whole-corpus semantic coverage and original A1/A2 acceptance are not promoted: the local delivery PR recorded IN_PROGRESS, and a complete final coverage receipt has not been established here. No new cadence, schema, scientific claim or historical task credit.
+
+## Directory-local navigation
+
+The archive-class directories and retained 2026 month directories contain local navigation pages, separate from original evidence. They identify source and relation records without adding an audit identity. The existing January routing remains the current period entrance; historical files retain their original bodies and cutoffs.
