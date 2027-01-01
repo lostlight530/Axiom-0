@@ -99,3 +99,7 @@ Follow `SECURITY.md` for sensitive reports. Do not publish credentials, private 
 AI assistance may support drafting, review, or research organization, but generated text is not evidence by itself. Contributors remain responsible for claims, code, tests, and citations.
 
 Contributions to repository-owned work are submitted under the current `LICENSE`. Third-party material retains its own attribution and licensing, and Git/PR history remains the source of contribution attribution.
+
+## Repository infrastructure
+
+See the [GitHub contribution and automation index](.github/INDEX.md) for the local template, workflow and maintenance boundaries. The repository-root README remains the public project entry point.
