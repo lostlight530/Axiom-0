@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
 import validate_research_record as validator
+from tests.changed_record_gate import canonical_manifest_paths, changed_paths, core_changed
 
 
 def daily_record(a3: str, *, pipeline: str = "SUCCESS", calibration: str = "") -> str:
@@ -135,6 +138,58 @@ class WeeklyHistoricalCalibrationTests(unittest.TestCase):
 > - Execution replayed for this annotation: `NO`
 """
         self.assertEqual(validator.validate_weekly(Path("record.md"), "2026-W31", text), [])
+
+
+class ChangedRecordGateTests(unittest.TestCase):
+    def test_added_manifest_selection_uses_actual_git_changes(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+
+            def git(*args: str) -> str:
+                return subprocess.run(
+                    ["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid", *args],
+                    cwd=root, check=True, capture_output=True, text=True,
+                ).stdout.strip()
+
+            def write(path: str, content: str) -> None:
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(content, encoding="utf-8")
+
+            git("init", "-q")
+            old = "RESEARCH/daily/2026-08-28-pipeline-manifest.md"
+            write(old, "historical format")
+            git("add", ".")
+            git("commit", "-qm", "base fixture")
+            base = git("rev-parse", "HEAD")
+            write(old, "retained historical correction")
+            daily = "RESEARCH/daily/2027-01-02-pipeline-manifest.md"
+            weekly = "RESEARCH/weekly/2027-W01-weekly-manifest.md"
+            write(daily, "new canonical date")
+            write(weekly, "new canonical week")
+            write("RESEARCH/daily/new-format.md", "independent future format")
+            write("RESEARCH/monthly/2027-01-monthly-manifest.md", "separate owner")
+            git("add", ".")
+            git("commit", "-qm", "fixture additions")
+            added = changed_paths(base, root=root, added_only=True)
+            self.assertEqual(set(canonical_manifest_paths(added)), {daily, weekly})
+            self.assertFalse(core_changed(changed_paths(base, root=root)))
+            self.assertTrue(core_changed(["CODE/new_module.py"]))
+            self.assertEqual(canonical_manifest_paths([old.replace("daily/", "daily/archive/")]), [])
+
+    def test_selected_daily_keeps_valid_unknown_and_rejects_false_pass(self) -> None:
+        path = "RESEARCH/daily/2027-01-02-pipeline-manifest.md"
+        self.assertEqual(canonical_manifest_paths([path]), [path])
+        valid = daily_record(
+            "- Executions: NOT_EXECUTED\n- Status: NOT_EXECUTED",
+            pipeline="BLOCKED",
+        ).replace("2026-08-28", "2027-01-02").replace(
+            "- Audit Status: CONSISTENCY_CHECK_PASS_WITHIN_SCOPE",
+            "- **A2 Evidence State:** NOT_COMPUTED",
+        )
+        self.assertEqual(validator.validate_daily(Path(path), "2027-01-02", valid), [])
+        invalid = valid.replace("Pipeline Status:** BLOCKED", "Pipeline Status:** SUCCESS")
+        self.assertTrue(validator.validate_daily(Path(path), "2027-01-02", invalid))
 
 
 if __name__ == "__main__":
