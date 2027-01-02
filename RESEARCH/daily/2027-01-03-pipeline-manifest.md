@@ -2,7 +2,7 @@
 
 ## ZECP Metadata
 
-- Date (UTC): 2027-01-03 — filename logical identity Asia/Shanghai; execution 2027-01-02T16:03Z, report prepared 2027-01-02T16:04:49.126Z
+- **Date (UTC):** 2027-01-03 — filename logical identity Asia/Shanghai; execution 2027-01-02T16:03Z, report prepared 2027-01-02T16:04:49.126Z
 - Source main `1484a1673cd99c5ac3eaa5c08a8291ec18f1d9ba`; CPython 3.12.16; exact public source loaded into Python modules in an isolated process, no persisted checkout, no scheduled producer impersonation
 - Pipeline Status: PARTIAL — native local controls; external scientific validation not established; W53 WEEK_IN_PROGRESS and January MONTH_OPEN
 
@@ -16,6 +16,8 @@ Question: does the implemented coherence gate accept equality and reject the adj
 
 ## A2 Algebraic Audit
 
+- A2 Evidence State: CONSISTENCY_CHECK_PASS_WITHIN_SCOPE
+
 For P=(0.2,0.3,0.5), Q=(0.1,0.2,0.7), repository kl_divergence returns 0.09203285023383187 nats. At the same P and Q, each fresh orchestrator uses a configured limit equal to the immediate predecessor, exact value, or immediate successor (Python math.nextafter). Actual outcomes:
 
 | Limit | Return | Completed stage count |
@@ -28,7 +30,7 @@ The strict greater-than comparison rejects only the lower limit in this fixture.
 
 ## A3 Sandbox Stress Test
 
-Actual tests.entrypoints.run_case('repeat',100) executed without exception: 100 fixed canonical-payload repeats, same digest predicate. Four fresh SystemMetrics / evaluate_morph calls returned as follows:
+Actual tests.entrypoints.run_case('repeat',100) executed without exception: Executions: 100; Successes: 100; Failures: 0; 100 / 100 specified executions passed for the fixed canonical-payload predicate. Four fresh SystemMetrics / evaluate_morph calls returned as follows:
 
 | CPU fraction | Queue depth | Entropy | Load score | Target |
 |---:|---:|---:|---:|---|
